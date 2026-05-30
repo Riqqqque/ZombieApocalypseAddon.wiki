@@ -19,7 +19,7 @@ Commands update the live server settings. Some settings may return to the config
 | Command | What it does |
 |---|---|
 | `/zhelp` | Shows built-in command help. |
-| `/zburn <true|false>` | Controls whether zombies burn in daylight. `true` means they burn, `false` means they do not. |
+| `/zburn <true/false>` | Controls whether zombies burn in daylight. `true` means they burn, `false` means they do not. |
 | `/zkill` | Removes loaded zombie-class entities from loaded levels. |
 | `/zcleanup` | Removes loaded zombie leftovers and resets apocalypse event state. |
 | `/zcleanup uninstall` | Runs cleanup and disables custom spawning, hordes, blood moons, scaling, and attribute tuning for the current server session. |
@@ -61,7 +61,7 @@ Examples:
 
 | Command | What it does |
 |---|---|
-| `/zdayspawn enabled <true|false>` | Turns custom spawning on or off. |
+| `/zdayspawn enabled <true/false>` | Turns custom spawning on or off. |
 | `/zdayspawn chance <0.0-1.0>` | Spawn-wave chance each interval. `0.0` means never, `1.0` means every check. |
 | `/zdayspawn interval <ticks>` | Normal spawn check interval. `20` ticks = 1 second. |
 | `/zdayspawn eventinterval <ticks>` | Spawn interval during hordes and blood moons. |
@@ -72,25 +72,25 @@ Examples:
 | `/zdayspawn mindist <8-64>` | Minimum spawn distance from players. |
 | `/zdayspawn daylightstart <day>` | Delays daytime custom spawning until a chosen day. |
 | `/zdayspawn maxlight <-1-15>` | Maximum block light for custom spawns. `-1` ignores block light. |
-| `/zdayspawn sky <true|false>` | Requires open sky for overworld custom spawns. |
+| `/zdayspawn sky <true/false>` | Requires open sky for overworld custom spawns. |
 | `/zdayspawn babychance <0.0-1.0>` | Baby zombie chance. `0.0` disables new baby zombie-class spawns. |
-| `/zdayspawn daycounter <true|false>` | Toggles morning day-counter titles. |
-| `/zdayspawn horde <true|false>` | Toggles scheduled horde events. |
+| `/zdayspawn daycounter <true/false>` | Toggles morning day-counter titles. |
+| `/zdayspawn horde <true/false>` | Toggles scheduled horde events. |
 | `/zdayspawn hordechance <0.0-1.0>` | Scheduled horde chance. |
-| `/zdayspawn bloodmoon <true|false>` | Toggles random blood moons. |
-| `/zdayspawn scaling <true|false>` | Toggles day-based scaling. |
-| `/zdayspawn attributes <true|false>` | Toggles advanced attribute modifiers. |
-| `/zdayspawn attributescaling <true|false>` | Toggles whether attributes scale with world day difficulty. |
-| `/zdayspawn variantprofiles <true|false>` | Toggles per-zombie-type attribute profiles. |
-| `/zdayspawn contextprofiles <true|false>` | Toggles biome and dimension attribute multipliers. |
-| `/zdayspawn nightboost <true|false>` | Toggles night spawn chance boost. |
-| `/zdayspawn variants <true|false>` | Toggles zombie variants. |
-| `/zdayspawn biomes <true|false>` | Toggles biome spawn modifiers. |
-| `/zdayspawn nether <true|false>` | Allows custom spawning in the Nether. |
-| `/zdayspawn end <true|false>` | Allows custom spawning in the End. |
-| `/zdayspawn cooldown <true|false>` | Toggles death cooldown spawn relief. |
-| `/zdayspawn effects <true|false>` | Toggles spawn particles and sounds. |
-| `/zdayspawn debug <true|false>` | Toggles debug logging. Keep off unless troubleshooting. |
+| `/zdayspawn bloodmoon <true/false>` | Toggles random blood moons. |
+| `/zdayspawn scaling <true/false>` | Toggles day-based scaling. |
+| `/zdayspawn attributes <true/false>` | Toggles advanced attribute modifiers. |
+| `/zdayspawn attributescaling <true/false>` | Toggles whether attributes scale with world day difficulty. |
+| `/zdayspawn variantprofiles <true/false>` | Toggles per-zombie-type attribute profiles. |
+| `/zdayspawn contextprofiles <true/false>` | Toggles biome and dimension attribute multipliers. |
+| `/zdayspawn nightboost <true/false>` | Toggles night spawn chance boost. |
+| `/zdayspawn variants <true/false>` | Toggles zombie variants. |
+| `/zdayspawn biomes <true/false>` | Toggles biome spawn modifiers. |
+| `/zdayspawn nether <true/false>` | Allows custom spawning in the Nether. |
+| `/zdayspawn end <true/false>` | Allows custom spawning in the End. |
+| `/zdayspawn cooldown <true/false>` | Toggles death cooldown spawn relief. |
+| `/zdayspawn effects <true/false>` | Toggles spawn particles and sounds. |
+| `/zdayspawn debug <true/false>` | Toggles debug logging. Keep off unless troubleshooting. |
 
 ## Attribute Tuning
 
@@ -103,7 +103,7 @@ Advanced attributes are for fine balancing. If you are new, you can ignore this 
 | `/zattr keys all` | Shows every supported numeric and toggle key. |
 | `/zattr get <key>` | Reads a numeric value. |
 | `/zattr set <key> <value>` | Sets a numeric value. |
-| `/zattr toggle <key> <true|false>` | Changes a supported boolean toggle. |
+| `/zattr toggle <key> <true/false>` | Changes a supported boolean toggle. |
 
 Simple examples:
 
