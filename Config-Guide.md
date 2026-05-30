@@ -1,52 +1,174 @@
 # Config Guide
 
-The generated config is `zombieapocalypseaddon-common.toml`.
+The config file is:
 
-The config includes comments, safe ranges, and plain descriptions for each setting. Most gameplay settings can also be changed live with commands.
+```text
+config/zombieapocalypseaddon-common.toml
+```
 
-## Good Starting Points
+Start the server once to generate the file. Stop the server before editing it.
 
-For a lighter survival world:
+## Simple Presets
 
-- Lower `daySpawnChance`.
-- Increase `daySpawnInterval`.
-- Set `daylightSpawnStartDay` to `10` or `15`.
-- Keep `babyZombieChance` low or set it to `0.0`.
-- Keep horde and blood moon chances low.
+These are not separate files. They are suggested values to copy into the config or apply with commands.
 
-For a harder apocalypse server:
+### Easy Apocalypse
 
-- Keep day and night custom spawning enabled.
-- Enable hordes and blood moons.
-- Enable difficulty scaling and advanced attributes.
-- Raise event wave sizes slowly.
-- Test with multiple players before raising caps too high.
+Good for casual servers.
 
-## Light Protection
+```toml
+daySpawnInterval = 180
+daySpawnChance = 0.25
+zombiesPerSpawn = 1
+maxDayZombiesPerPlayer = 30
+daylightSpawnStartDay = 10
+babyZombieChance = 0.0
+maxBlockLightForSpawning = 7
+```
 
-`maxBlockLightForSpawning` controls whether torches, lanterns, glowstone, and similar block light can protect areas from custom waves.
+### Normal Apocalypse
 
-- `-1` ignores block light.
-- `0` only allows custom spawns in complete block darkness.
-- `7` is similar to classic hostile mob light behavior.
-- Sunlight is ignored on purpose so daytime apocalypse spawning can still work.
+Good first default for most survival servers.
 
-## Baby Zombies
+```toml
+daySpawnInterval = 120
+daySpawnChance = 0.5
+zombiesPerSpawn = 2
+maxDayZombiesPerPlayer = 50
+daylightSpawnStartDay = 0
+babyZombieChance = 0.05
+maxBlockLightForSpawning = -1
+```
 
-`babyZombieChance` controls new baby zombie-class spawns.
+### Hardcore Apocalypse
 
-- `0.0` disables new baby zombie-class spawns.
-- Higher values allow more baby zombies.
+Use only after testing.
+
+```toml
+daySpawnInterval = 80
+daySpawnChance = 0.75
+zombiesPerSpawn = 3
+maxDayZombiesPerPlayer = 80
+daylightSpawnStartDay = 0
+babyZombieChance = 0.08
+maxBlockLightForSpawning = -1
+```
+
+## Settings New Players Usually Want
+
+### Make Daytime Safer At The Start
+
+Use:
+
+```toml
+daylightSpawnStartDay = 10
+```
+
+This means custom daytime spawning starts on day 10. Night spawning can still happen before then.
+
+### Make Torches Protect Bases
+
+Use:
+
+```toml
+maxBlockLightForSpawning = 7
+```
+
+This makes custom spawns respect block light from torches, lanterns, glowstone, campfires, and similar blocks.
+
+Important: sunlight is ignored on purpose. Daytime apocalypse spawning still works.
+
+### Disable Baby Zombies
+
+Use:
+
+```toml
+babyZombieChance = 0.0
+```
+
+This disables new baby zombie-class spawns from this mod.
+
+### Reduce Lag
+
+Change these first:
+
+```toml
+daySpawnInterval = 180
+zombiesPerSpawn = 1
+maxDayZombiesPerPlayer = 30
+spawnAttemptsPerZombie = 5
+enableDebugLogging = false
+```
+
+## What The Big Systems Mean
+
+### Custom Spawning
+
+The mod checks nearby survival players every interval. If the chance roll passes, it tries to place zombie-class mobs nearby.
+
+### Hordes
+
+Hordes are timed events with stronger spawn pressure and bigger waves.
+
+### Blood Moons
+
+Blood moons happen at night and raise spawn pressure heavily.
+
+### Difficulty Scaling
+
+Scaling makes zombies stronger as the world day increases.
+
+### Advanced Attributes
+
+The attribute system lets you tune health, attack, speed, armor, follow range, and knockback resistance. New users should leave this alone until the basic spawn settings feel good.
+
+## Other Useful Settings
+
+### Zombie Sun Burning
+
+`preventSunBurn` controls whether zombie-class mobs are protected from burning in daylight.
+
+- `true` means zombies do not burn in sunlight.
+- `false` means zombies burn like vanilla.
+
+### Extra Drops
+
+`enableExtraDrops` turns bonus zombie drops on or off.
+
+Useful drop chances include:
+
+- `boneChance`
+- `stringChance`
+- `gunpowderChance`
+- `enderPearlChance`
+- `phantomMembraneChance`
+
+Set a chance to `0.0` to disable that drop.
+
+### Event Notifications
+
+`enableEventNotifications` controls horde and blood moon screen alerts.
+
+`enableDayCounterAnnouncements` controls the morning day counter title.
+
+### Statistics
+
+`enableStatistics` controls zombie kill tracking and milestone progress.
+
+Milestone advancements are awarded at:
+
+- 250 zombie kills
+- 1000 zombie kills
+- 3000 zombie kills
 
 ## Performance Tips
 
-The most expensive spawn settings are low intervals, high wave size, high caps, and high spawn attempts.
+The most expensive settings are:
 
-If a server lags:
+- low `daySpawnInterval`
+- high `zombiesPerSpawn`
+- high `maxDayZombiesPerPlayer`
+- high `spawnAttemptsPerZombie`
+- debug logging left on
 
-- Increase `daySpawnInterval`.
-- Lower `zombiesPerSpawn`.
-- Lower `maxDayZombiesPerPlayer`.
-- Lower `spawnAttemptsPerZombie`.
-- Keep debug logging off unless troubleshooting.
-
+For weak servers, keep spawn checks slower and caps lower.

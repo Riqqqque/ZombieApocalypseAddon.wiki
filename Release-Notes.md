@@ -6,7 +6,7 @@
 
 - Added `/zcleanup`.
 - Added `/zcleanup uninstall`.
-- Added GitHub wiki documentation for commands, config basics, safe uninstall, and release notes.
+- Added GitHub wiki documentation for commands, config basics, safe uninstall, troubleshooting, and release notes.
 
 ### Fixes and Improvements
 
@@ -15,3 +15,12 @@
 - NeoForge metadata now marks the mod as safe for server-side-only multiplayer use.
 - Modrinth description and docs now list the cleanup commands.
 
+## 2.2.22 NeoForge / 1.5.16 Forge
+
+### Fixes
+
+- Fixed custom zombie spawns being too picky about terrain.
+- Custom spawns now use safer vanilla-style spawn placement checks while still allowing daylight apocalypse spawning.
+- Light sources no longer look like they attract spawns.
+- Added clearer debug logging showing block light and max block light for successful custom spawns.
+- Updated config wording to explain that light can only block spawns, not increase them.
