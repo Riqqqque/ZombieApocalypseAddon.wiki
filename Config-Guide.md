@@ -153,7 +153,9 @@ Set a chance to `0.0` to disable that drop.
 
 ### Statistics
 
-`enableStatistics` controls zombie kill tracking and milestone progress.
+`enableStatistics` controls the kill totals shown by `/zstats`.
+
+Milestone advancements keep their own progress so achievements can still work if `/zstats` totals are disabled.
 
 Milestone advancements are awarded at:
 

@@ -8,8 +8,8 @@ This wiki is written for server owners who just want to know what to install, wh
 
 | Loader | Minecraft | Mod version | Use this file when... |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.2.23 | Your server runs NeoForge 1.21.1. |
-| Forge | 1.20.1 | 1.5.17 | Your server runs Forge 1.20.1. |
+| NeoForge | 1.21.1 | 2.2.24 | Your server runs NeoForge 1.21.1. |
+| Forge | 1.20.1 | 1.5.18 | Your server runs Forge 1.20.1. |
 
 ## Install Rules
 

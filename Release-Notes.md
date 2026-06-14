@@ -1,5 +1,18 @@
 # Release Notes
 
+## 2.2.24 NeoForge / 1.5.18 Forge
+
+### Fixes
+
+- Custom spawn placement now skips unloaded spawn columns before reading height, block, biome, or light data.
+- Nether custom spawning is safer under higher spawn ranges and spawn-attempt settings because it no longer probes unloaded chunks.
+
+### Docs and Build
+
+- Corrected the wiki explanation for `enableStatistics`.
+- Added live wiki Markdown table validation to the main build workflow.
+- Added scheduled and manual build workflow runs so docs checks can catch wiki formatting problems outside normal code pushes.
+
 ## 2.2.23 NeoForge / 1.5.17 Forge
 
 ### Features
