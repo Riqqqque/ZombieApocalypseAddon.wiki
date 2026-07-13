@@ -1,5 +1,27 @@
 # Release Notes
 
+## 2.2.26 NeoForge 1.21.1 / 1.5.20 Minecraft 1.20.1
+
+### Fixes and Performance
+
+- Zombies no longer break blocks through protected or unbreakable walls.
+- Canceled entity spawns are no longer counted as successful waves.
+- Reduced per-zombie block-breaking config work by reading full settings only on scheduled attempts.
+- Expired death cooldown and fire-tracking data is cleaned automatically.
+- Kill counters no longer overflow or load invalid negative totals.
+- Fixed blood moon, horde, sunrise, and day-counter notification edge cases.
+- Expanded `/zcleanup uninstall` to disable all gameplay systems that should be paused before removal.
+- Improved `/zbloodmoon` feedback so it says whether the event started now or was queued for tonight.
+- Updated Forge 1.20.1 compilation to Forge 47.4.21 while keeping Forge 47.4.18 as the minimum.
+
+## 2.2.25 NeoForge 1.21.1 / 1.5.19 Minecraft 1.20.1
+
+### Features
+
+- Added configurable zombie block breaking, disabled by default.
+- Added `/zblockbreak` controls for timing, chance, range, hardness, drops, targets, obstacles, and protected block types.
+- Added a dedicated NeoForge 1.20.1 build alongside NeoForge 1.21.1 and Forge 1.20.1.
+
 ## 2.2.24 NeoForge / 1.5.18 Forge
 
 ### Fixes

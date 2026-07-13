@@ -12,7 +12,8 @@ Commands update the live server settings. Some settings may return to the config
 | `/zdayspawn status` | Shows current spawn settings. | First troubleshooting step. |
 | `/zscaling status` | Shows day scaling status. | Check how strong zombies should be. |
 | `/zhorde status` | Shows event status. | Check hordes, blood moons, and multipliers. |
-| `/zcleanup uninstall` | Clears leftovers and pauses core systems. | Before removing the mod temporarily. |
+| `/zcleanup uninstall` | Clears leftovers and disables gameplay systems. | Before removing the mod temporarily. |
+| `/zblockbreak status` | Shows zombie block-breaking rules. | Check whether zombies can damage bases. |
 
 ## General
 
@@ -22,7 +23,7 @@ Commands update the live server settings. Some settings may return to the config
 | `/zburn <true/false>` | Controls whether zombies burn in daylight. `true` means they burn, `false` means they do not. |
 | `/zkill` | Removes loaded zombie-class entities from loaded levels. |
 | `/zcleanup` | Removes loaded zombie leftovers and resets apocalypse event state. |
-| `/zcleanup uninstall` | Runs cleanup and disables custom spawning, hordes, blood moons, scaling, and attribute tuning for the current server session. |
+| `/zcleanup uninstall` | Runs cleanup and disables spawning, events, scaling, attributes, block breaking, day titles, sunlight immunity, extra drops, and death cooldowns for the current server session. |
 
 ## Day Control
 
@@ -91,6 +92,39 @@ Examples:
 | `/zdayspawn cooldown <true/false>` | Toggles death cooldown spawn relief. |
 | `/zdayspawn effects <true/false>` | Toggles spawn particles and sounds. |
 | `/zdayspawn debug <true/false>` | Toggles debug logging. Keep off unless troubleshooting. |
+
+## Zombie Block Breaking
+
+Block breaking is disabled by default. The safe defaults also protect containers, modded machines, light sources, tool-required blocks, and unbreakable blocks.
+
+| Command | What it does |
+|---|---|
+| `/zblockbreak` | Shows all current block-breaking settings. |
+| `/zblockbreak status` | Shows all current block-breaking settings. |
+| `/zblockbreak dayone` | Enables block breaking and sets its start day to `0`. |
+| `/zblockbreak enabled <true/false>` | Turns zombie block breaking on or off. |
+| `/zblockbreak startday <0-3650>` | Sets the first day zombies may break blocks. |
+| `/zblockbreak interval <20-72000>` | Sets ticks between attempts for each zombie. `20` ticks = 1 second. |
+| `/zblockbreak chance <0.0-1.0>` | Sets the chance that a scheduled attempt runs. |
+| `/zblockbreak range <1-4>` | Sets how far ahead a zombie checks. `1` is safest. |
+| `/zblockbreak hardness <0.0-50.0>` | Sets the maximum block hardness zombies can break. |
+| `/zblockbreak drops <true/false>` | Controls whether broken blocks drop items. |
+| `/zblockbreak target <true/false>` | Requires a living target before breaking. |
+| `/zblockbreak obstacle <true/false>` | Requires a collision or blocked line of sight. |
+| `/zblockbreak mobgriefing <true/false>` | Makes `mobGriefing` and loader protection events control breaking. |
+| `/zblockbreak containers <true/false>` | Allows or protects containers and block entities. |
+| `/zblockbreak toolblocks <true/false>` | Allows or protects blocks that require the correct tool. |
+| `/zblockbreak lights <true/false>` | Allows or protects light-emitting blocks. |
+
+Safer example for a world where zombies start damaging soft walls on day 20:
+
+```mcfunction
+/zblockbreak enabled true
+/zblockbreak startday 20
+/zblockbreak range 1
+/zblockbreak hardness 2.0
+/zblockbreak drops false
+```
 
 ## Attribute Tuning
 

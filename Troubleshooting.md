@@ -113,6 +113,22 @@ Best prevention:
 
 Run it before removing the jar.
 
+## Zombies Are Breaking Player Builds
+
+Block breaking is disabled by default. Check the live state:
+
+```mcfunction
+/zblockbreak status
+```
+
+Disable it immediately with:
+
+```mcfunction
+/zblockbreak enabled false
+```
+
+If you want block breaking but need safer rules, use range `1`, lower the hardness limit, protect containers, tool-required blocks, and lights, and keep `mobGriefing` protection enabled.
+
 ## Server Lag
 
 Use safer values:

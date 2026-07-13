@@ -28,6 +28,11 @@ It:
 - disables blood moons for the current server session
 - disables difficulty scaling for the current server session
 - disables advanced attribute tuning for the current server session
+- disables zombie block breaking for the current server session
+- disables morning day-counter titles for the current server session
+- disables sunlight immunity for the current server session
+- disables bonus drops for the current server session
+- disables death cooldown behavior for the current server session
 
 ## Why This Matters
 
@@ -53,4 +58,5 @@ You can also pause the mod without removing it:
 /zdayspawn bloodmoon false
 /zdayspawn scaling false
 /zdayspawn attributes false
+/zblockbreak enabled false
 ```

@@ -88,6 +88,32 @@ babyZombieChance = 0.0
 
 This disables new baby zombie-class spawns from this mod.
 
+### Zombie Block Breaking
+
+Block breaking is disabled by default. Leave it off if you do not want zombies damaging player builds.
+
+The important settings are under `[blockbreaking]`:
+
+```toml
+enableZombieBlockBreaking = false
+zombieBlockBreakingStartDay = 10
+zombieBlockBreakingInterval = 100
+zombieBlockBreakingChance = 0.2
+zombieBlockBreakingRange = 1
+zombieBlockBreakingMaxHardness = 3.0
+zombieBlockBreakingDropBlocks = false
+zombieBlockBreakingRequireTarget = true
+zombieBlockBreakingRequireObstacle = true
+zombieBlockBreakingRespectMobGriefing = true
+zombieBlockBreakingAllowBlockEntities = false
+zombieBlockBreakingAllowToolRequiredBlocks = false
+zombieBlockBreakingAllowLightBlocks = false
+```
+
+Default `100` ticks means each zombie checks at most once every 5 seconds, then has a 20% chance to try. Containers, machines, light sources, blocks requiring tools, unloaded areas, world-border blocks, and unbreakable blocks remain protected by default.
+
+For the safest setup, keep range at `1`, keep drops disabled, and keep all three `Allow` settings false. Protection mods can cancel the loader block-break event when `zombieBlockBreakingRespectMobGriefing` is true.
+
 ### Reduce Lag
 
 Change these first:
@@ -171,6 +197,8 @@ The most expensive settings are:
 - high `zombiesPerSpawn`
 - high `maxDayZombiesPerPlayer`
 - high `spawnAttemptsPerZombie`
+- low `zombieBlockBreakingInterval` when block breaking is enabled
+- high `zombieBlockBreakingRange` when block breaking is enabled
 - debug logging left on
 
 For weak servers, keep spawn checks slower and caps lower.
