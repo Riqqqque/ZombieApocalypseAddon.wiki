@@ -1,5 +1,21 @@
 # Release Notes
 
+## 2.2.27 NeoForge 1.21.1 / 1.5.21 Minecraft 1.20.1
+
+### Fixes and Performance
+
+- Fixed a horde ending at dawn immediately rolling and starting another horde in the same scheduling window.
+- Combined simultaneous dawn, horde-end, and blood-moon-end titles so alerts no longer replace each other.
+- Invalid spawn distance settings now show a clear `/zdayspawn status` warning and a one-time server log warning instead of silently producing no custom spawns.
+- Disabled zombie block breaking now exits before doing day and start-day work on every zombie tick.
+- Cleaned up Forge 1.20.1 advancement resource lookup compatibility.
+
+### Compatibility
+
+- Updated the NeoForge 1.21.1 compile baseline to 21.1.244 while retaining NeoForge 21.1.218 as the minimum.
+- Updated the Forge 1.20.1 compile baseline to 47.4.22 while retaining Forge 47.4.18 as the minimum.
+- Updated the Gradle wrapper to 9.6.1, ModDevGradle to 2.0.142, and JUnit to 5.14.4.
+
 ## 2.2.26 NeoForge 1.21.1 / 1.5.20 Minecraft 1.20.1
 
 ### Fixes and Performance

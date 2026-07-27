@@ -9,7 +9,7 @@ Commands update the live server settings. Some settings may return to the config
 | Command | What it does | When to use it |
 |---|---|---|
 | `/zhelp` | Shows in-game command help. | When you forget the command list. |
-| `/zdayspawn status` | Shows current spawn settings. | First troubleshooting step. |
+| `/zdayspawn status` | Shows current spawn settings and warns when spawn distances are impossible. | First troubleshooting step. |
 | `/zscaling status` | Shows day scaling status. | Check how strong zombies should be. |
 | `/zhorde status` | Shows event status. | Check hordes, blood moons, and multipliers. |
 | `/zcleanup uninstall` | Clears leftovers and disables gameplay systems. | Before removing the mod temporarily. |

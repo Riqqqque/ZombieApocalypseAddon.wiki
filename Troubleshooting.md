@@ -20,7 +20,12 @@ Common causes:
 - `daylightSpawnStartDay` is delaying daytime spawns
 - `maxBlockLightForSpawning` is blocking lit areas
 - `requireOpenSkyForOverworldSpawns` is blocking covered areas
+- minimum spawn distance is too large to fit inside the spawn range
 - the server is on Peaceful
+
+`/zdayspawn status` prints a warning when the distance settings are impossible.
+For example, range `30` supports a maximum horizontal distance of about `42`
+blocks at the square's corners. A minimum of `43` or more pauses custom spawning.
 
 Quick test settings:
 

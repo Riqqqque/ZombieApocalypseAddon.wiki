@@ -126,6 +126,20 @@ spawnAttemptsPerZombie = 5
 enableDebugLogging = false
 ```
 
+### Fix An Invalid Spawn Distance
+
+`minSpawnDistance` must fit inside the square created by `spawnRange`.
+For example, range `30` reaches about `42` blocks at its farthest corners.
+Setting the minimum above `42` pauses custom spawning because no valid point exists.
+
+Run this to see a clear warning and the maximum valid minimum:
+
+```mcfunction
+/zdayspawn status
+```
+
+Either lower `minSpawnDistance` or raise `spawnRange`.
+
 ## What The Big Systems Mean
 
 ### Custom Spawning
