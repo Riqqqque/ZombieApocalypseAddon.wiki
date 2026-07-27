@@ -14,6 +14,7 @@ Commands update the live server settings. Some settings may return to the config
 | `/zhorde status` | Shows event status. | Check hordes, blood moons, and multipliers. |
 | `/zcleanup uninstall` | Clears leftovers and disables gameplay systems. | Before removing the mod temporarily. |
 | `/zblockbreak status` | Shows zombie block-breaking rules. | Check whether zombies can damage bases. |
+| `/zblockplace status` | Shows zombie block-placing rules. | Check whether zombies can build steps or bridges. |
 
 ## General
 
@@ -23,7 +24,7 @@ Commands update the live server settings. Some settings may return to the config
 | `/zburn <true/false>` | Controls whether zombies burn in daylight. `true` means they burn, `false` means they do not. |
 | `/zkill` | Removes loaded zombie-class entities from loaded levels. |
 | `/zcleanup` | Removes loaded zombie leftovers and resets apocalypse event state. |
-| `/zcleanup uninstall` | Runs cleanup and disables spawning, events, scaling, attributes, block breaking, day titles, sunlight immunity, extra drops, and death cooldowns for the current server session. |
+| `/zcleanup uninstall` | Runs cleanup and disables spawning, events, scaling, attributes, block breaking, block placing, day titles, sunlight immunity, extra drops, and death cooldowns for the current server session. |
 
 ## Day Control
 
@@ -125,6 +126,43 @@ Safer example for a world where zombies start damaging soft walls on day 20:
 /zblockbreak hardness 2.0
 /zblockbreak drops false
 ```
+
+## Zombie Block Placing
+
+Block placing is disabled by default. When enabled, zombies can fill a one-block-deep gap or place a one-block step. They cannot place floating blocks, blocks with inventories, unsafe materials, blocks in unloaded chunks, or blocks on top of entities.
+
+| Command | What it does |
+|---|---|
+| `/zblockplace` | Shows all current block-placing settings. |
+| `/zblockplace status` | Shows all current block-placing settings. |
+| `/zblockplace dayone` | Enables block placing and sets its start day to `0`. |
+| `/zblockplace enabled <true/false>` | Turns zombie block placing on or off. |
+| `/zblockplace startday <0-3650>` | Sets the first day zombies may place blocks. |
+| `/zblockplace interval <20-72000>` | Sets ticks between attempts for each zombie. `20` ticks = 1 second. |
+| `/zblockplace chance <0.0-1.0>` | Sets the chance that a scheduled attempt runs. |
+| `/zblockplace block <namespace:id>` | Chooses the safe solid block zombies place. |
+| `/zblockplace limit <0-256>` | Sets the lifetime placement limit per zombie. `0` is unlimited. |
+| `/zblockplace distance <4-128>` | Sets the farthest target distance that permits placement. |
+| `/zblockplace target <true/false>` | Requires a valid living target before placing. |
+| `/zblockplace obstacle <true/false>` | Requires a collision, covered/raised target, or gap. |
+| `/zblockplace mobgriefing <true/false>` | Makes `mobGriefing` and loader protection events control placement. |
+| `/zblockplace bridges <true/false>` | Allows or blocks filling one-block-deep gaps. |
+| `/zblockplace steps <true/false>` | Allows or blocks one-block steps. |
+| `/zblockplace fluids <true/false>` | Allows or protects replaceable fluid blocks. |
+| `/zblockplace replaceable <true/false>` | Allows or protects plants, snow, and similar replaceable blocks. |
+| `/zblockplace resetcounts` | Resets placement limits for loaded zombie-class mobs. |
+
+Safer example where zombies begin building with cobblestone on day 20:
+
+```mcfunction
+/zblockplace enabled true
+/zblockplace startday 20
+/zblockplace block minecraft:cobblestone
+/zblockplace limit 6
+/zblockplace mobgriefing true
+```
+
+Claim and protection mods can cancel the normal Forge/NeoForge block-place event. Keep `mobgriefing` enabled unless you deliberately want this feature to ignore the vanilla gamerule.
 
 ## Attribute Tuning
 

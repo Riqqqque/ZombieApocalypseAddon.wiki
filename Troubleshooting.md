@@ -134,6 +134,22 @@ Disable it immediately with:
 
 If you want block breaking but need safer rules, use range `1`, lower the hardness limit, protect containers, tool-required blocks, and lights, and keep `mobGriefing` protection enabled.
 
+## Zombies Are Placing Blocks
+
+Block placing is disabled by default. Check the live state:
+
+```mcfunction
+/zblockplace status
+```
+
+Disable it immediately with:
+
+```mcfunction
+/zblockplace enabled false
+```
+
+If it should be enabled but nothing is placed, check the start day, chance, interval, per-zombie limit, target distance, target/obstacle requirements, bridge/step toggles, `mobGriefing`, and any claim or protection mod. The selected block must also be a stable solid block such as `minecraft:cobblestone`.
+
 ## Server Lag
 
 Use safer values:

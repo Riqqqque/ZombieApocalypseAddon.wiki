@@ -114,6 +114,35 @@ Default `100` ticks means each zombie checks at most once every 5 seconds, then 
 
 For the safest setup, keep range at `1`, keep drops disabled, and keep all three `Allow` settings false. Protection mods can cancel the loader block-break event when `zombieBlockBreakingRespectMobGriefing` is true.
 
+### Zombie Block Placing
+
+Block placing is separate from block breaking and is also disabled by default. It only makes one-block steps and fills one-block-deep gaps.
+
+The settings are under `[blockplacing]`:
+
+```toml
+enableZombieBlockPlacing = false
+zombieBlockPlacingStartDay = 15
+zombieBlockPlacingInterval = 100
+zombieBlockPlacingChance = 0.15
+zombieBlockPlacingBlock = "minecraft:cobblestone"
+zombieBlockPlacingMaxPerZombie = 8
+zombieBlockPlacingMaxTargetDistance = 32
+zombieBlockPlacingRequireTarget = true
+zombieBlockPlacingRequireObstacle = true
+zombieBlockPlacingRespectMobGriefing = true
+zombieBlockPlacingAllowBridges = true
+zombieBlockPlacingAllowSteps = true
+zombieBlockPlacingReplaceFluids = false
+zombieBlockPlacingReplaceReplaceableBlocks = false
+```
+
+Default `100` ticks means each zombie checks at most once every 5 seconds. The 15% chance is checked only after the timing, target, distance, and obstacle rules pass.
+
+The block ID must name a stable, solid, breakable block without a block entity. Good choices include `minecraft:cobblestone`, `minecraft:dirt`, and `minecraft:oak_planks`. Air, sand, gravel, fluids, unbreakable blocks, chests, machines, and non-solid blocks are rejected.
+
+For the safest setup, keep the lifetime limit low, require a target and obstacle, protect fluids and replaceable blocks, and keep `zombieBlockPlacingRespectMobGriefing` true. The normal loader block-place event is always fired so claim and protection mods can cancel placement.
+
 ### Reduce Lag
 
 Change these first:

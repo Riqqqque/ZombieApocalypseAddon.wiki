@@ -1,5 +1,19 @@
 # Release Notes
 
+## 2.2.28 NeoForge 1.21.1 / 1.5.22 Minecraft 1.20.1
+
+### Features
+
+- Added optional zombie block placing for one-block bridges and steps.
+- Added `/zblockplace` live controls for the material, start day, chance, interval, lifetime limit, target distance, target/obstacle rules, bridge/step behavior, replacement rules, and `mobGriefing`.
+- Added placement-count persistence per zombie and `/zblockplace resetcounts`.
+
+### Safety
+
+- Block placing is disabled by default, begins on day 15 when enabled, and defaults to eight blocks per zombie.
+- Unsafe materials, occupied positions, unloaded chunks, world-border positions, and unsupported or floating placements are rejected.
+- Forge and NeoForge block-place events are always fired so claim and protection mods can cancel placement.
+
 ## 2.2.27 NeoForge 1.21.1 / 1.5.21 Minecraft 1.20.1
 
 ### Fixes and Performance

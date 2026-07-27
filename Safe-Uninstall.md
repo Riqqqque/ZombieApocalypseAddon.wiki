@@ -29,6 +29,7 @@ It:
 - disables difficulty scaling for the current server session
 - disables advanced attribute tuning for the current server session
 - disables zombie block breaking for the current server session
+- disables zombie block placing for the current server session
 - disables morning day-counter titles for the current server session
 - disables sunlight immunity for the current server session
 - disables bonus drops for the current server session
@@ -59,4 +60,5 @@ You can also pause the mod without removing it:
 /zdayspawn scaling false
 /zdayspawn attributes false
 /zblockbreak enabled false
+/zblockplace enabled false
 ```
