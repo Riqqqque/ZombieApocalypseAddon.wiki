@@ -8,6 +8,39 @@ config/zombieapocalypseaddon-common.toml
 
 Start the server once to generate the file. Stop the server before editing it.
 
+## Compatibility Defaults
+
+The `[compatibility]` section is safe to leave unchanged. Its defaults recognize modded zombies while avoiding the most common conflicts:
+
+```toml
+enableModdedZombieCompatibility = true
+applyDifficultyToModdedZombies = true
+applyAiFeaturesToModdedZombies = true
+respectExternalSpawnRules = true
+respectExternalZombieAi = true
+respectExternalDifficulty = true
+respectZombieDoorBreakingAbility = true
+additionalZombieEntityTypes = ""
+excludedZombieEntityTypes = ""
+preserveExistingZombieEquipment = true
+```
+
+Keep every `respect...` option and `preserveExistingZombieEquipment` enabled unless you deliberately want systems from multiple mods to stack. Use `/zcompat status` to see the live state.
+
+Most modded zombies need no entity list because they extend Minecraft's normal `Zombie` class. For an unusual mob that does not, use a comma-separated exact ID such as:
+
+```toml
+additionalZombieEntityTypes = "examplemod:infected,examplemod:walker"
+```
+
+To keep a boss or friendly zombie completely outside this addon:
+
+```toml
+excludedZombieEntityTypes = "examplemod:zombie_boss,examplemod:friendly_zombie"
+```
+
+Exclusions always win. Invalid or missing IDs are ignored and reported when debug logging is enabled. See [[Mod Compatibility|Compatibility]] before changing these fields.
+
 ## Simple Presets
 
 These are not separate files. They are suggested values to copy into the config or apply with commands.
@@ -143,6 +176,30 @@ The block ID must name a stable, solid, breakable block without a block entity. 
 
 For the safest setup, keep the lifetime limit low, require a target and obstacle, protect fluids and replaceable blocks, and keep `zombieBlockPlacingRespectMobGriefing` true. The normal loader block-place event is always fired so claim and protection mods can cancel placement.
 
+### Zombie Towering
+
+Towering is separate from block placing and block breaking. It is disabled by default and only changes zombie movement.
+
+The settings are under `[towering]`:
+
+```toml
+enableZombieTowering = false
+zombieToweringStartDay = 20
+zombieToweringInterval = 20
+zombieToweringChance = 0.45
+zombieToweringMaxTargetDistance = 32
+zombieToweringMinNearbyZombies = 2
+zombieToweringCrowdRadius = 2.25
+zombieToweringVerticalBoost = 0.48
+zombieToweringForwardBoost = 0.18
+zombieToweringMaxHeightAboveTarget = 8
+zombieToweringRequireObstacle = true
+```
+
+Default `20` ticks means each zombie checks at most once per second, with checks staggered by entity ID. The chance roll runs before the nearby-entity lookup. A successful boost still requires a valid target, enough nearby zombie-class mobs, block clearance, and either a collision, barrier, raised target, or covered target.
+
+For the safest setup, keep the feature disabled or use a late start day. If enabled, keep the crowd radius small, require at least two nearby zombies, leave the obstacle requirement on, and keep the height limit bounded.
+
 ### Reduce Lag
 
 Change these first:
@@ -242,6 +299,8 @@ The most expensive settings are:
 - high `spawnAttemptsPerZombie`
 - low `zombieBlockBreakingInterval` when block breaking is enabled
 - high `zombieBlockBreakingRange` when block breaking is enabled
+- low `zombieToweringInterval` when towering is enabled
+- high `zombieToweringCrowdRadius` when towering is enabled
 - debug logging left on
 
 For weak servers, keep spawn checks slower and caps lower.

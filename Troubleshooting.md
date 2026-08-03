@@ -92,6 +92,18 @@ To temporarily turn off scaling:
 /zdayspawn attributes false
 ```
 
+## A Modded Zombie Is Missing Or Conflicting
+
+Start with:
+
+```mcfunction
+/zcompat status
+```
+
+Automatic recognition covers entities that extend Minecraft's normal `Zombie` class. A nonstandard infected mob may need its exact `namespace:path` ID in `additionalZombieEntityTypes`. A boss or friendly zombie can be removed from all addon handling with `excludedZombieEntityTypes`.
+
+Keep external AI, external difficulty, spawn rules, door protection, and equipment preservation enabled unless you intentionally want the systems to stack. If another mod's special zombie loses its weapon, confirm `/zcompat equipment true`. See [[Mod Compatibility|Compatibility]] for details.
+
 ## Baby Zombies Are Annoying
 
 Disable new baby zombie-class spawns:
@@ -149,6 +161,22 @@ Disable it immediately with:
 ```
 
 If it should be enabled but nothing is placed, check the start day, chance, interval, per-zombie limit, target distance, target/obstacle requirements, bridge/step toggles, `mobGriefing`, and any claim or protection mod. The selected block must also be a stable solid block such as `minecraft:cobblestone`.
+
+## Zombies Are Towering
+
+Towering is disabled by default. Check the live state and day gate:
+
+```mcfunction
+/ztower status
+```
+
+Disable it immediately with:
+
+```mcfunction
+/ztower enabled false
+```
+
+If it should be enabled but nothing happens, confirm that the start day has been reached, the zombie has a valid target within range, enough zombie-class mobs are inside the crowd radius, and the target is obstructed, covered, or raised. The zombie also needs clearance above it. Riders, passenger carriers, swimmers, lava-bound mobs, and no-AI mobs are intentionally excluded.
 
 ## Server Lag
 

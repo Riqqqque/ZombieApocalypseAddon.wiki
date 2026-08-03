@@ -1,5 +1,34 @@
 # Release Notes
 
+## 2.2.29 NeoForge 1.21.1 / 1.5.23 Minecraft 1.20.1
+
+### Features
+
+- Added optional World War Z-style zombie towering without block placement or permanent passenger stacks.
+- Added `/ztower` live controls for enablement, start day, interval, chance, target distance, crowd size/radius, movement strength, maximum height, and obstacle rules.
+- Added automatic modded `Zombie` subclass recognition plus optional entity tags and exact config include/exclude lists.
+- Added `/zcompat` controls for modded difficulty, optional AI features, external spawn rules, external AI/difficulty ownership, door protection, and equipment preservation.
+- Added built-in handling for Zombie Awareness, Zombie Horse Spawn, Mo' Zombies Wave, More Zombie Villagers, Zombies Reworked, Zombie Villagers From Spawner, Zombie Variants, Zombies+, Zombie Proof Doors, Undead Nights, The Hordes, Improved Mobs, In Control!, Bad Mobs, and Giant Spawn.
+- Added the same feature and command surface to NeoForge 1.21.1, NeoForge 1.20.1, and Forge 1.20.1.
+
+### Compatibility Fixes
+
+- Recognized modded zombies now participate in nearby caps, cleanup, kill tracking, milestone advancements, optional drops, and configured difficulty scaling.
+- Existing modded weapons and armor are preserved by default instead of being replaced by the difficulty equipment roll.
+- Custom waves now fire both official spawn-rule phases and finalization hooks, allowing spawn-control mods to reject spawns without restoring vanilla darkness requirements.
+- Supported external AI and difficulty systems are not duplicated by default.
+- Addon block breaking can respect per-zombie door-breaking permission for door-protection mods.
+- Forge and NeoForge 1.20.1 jars now package only the correct 1.20.1 entity-tag layout.
+
+### Safety and Performance
+
+- Towering is disabled by default and begins on day 20 when enabled.
+- A valid target and nearby zombie crowd are required; creative and spectator players do not qualify.
+- Riding, passenger-carrying, swimming, lava-bound, and no-AI zombies are excluded.
+- Block headroom is checked before movement, horizontal velocity is capped, and maximum height above the target prevents runaway towers.
+- Checks are staggered by entity ID, and the chance roll happens before the bounded nearby-entity lookup.
+- `/zcleanup uninstall` now disables towering with the other gameplay systems.
+
 ## 2.2.28 NeoForge 1.21.1 / 1.5.22 Minecraft 1.20.1
 
 ### Features

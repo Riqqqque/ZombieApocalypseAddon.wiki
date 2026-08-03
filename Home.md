@@ -8,9 +8,9 @@ This wiki is written for server owners who just want to know what to install, wh
 
 | Loader | Minecraft | Mod version | Use this file when... |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.2.28 | Your server runs NeoForge 1.21.1. |
-| NeoForge | 1.20.1 | 1.5.22 | Your server runs NeoForge 1.20.1. |
-| Forge | 1.20.1 | 1.5.22 | Your server runs Forge 1.20.1. |
+| NeoForge | 1.21.1 | 2.2.29 | Your server runs NeoForge 1.21.1. |
+| NeoForge | 1.20.1 | 1.5.23 | Your server runs NeoForge 1.20.1. |
+| Forge | 1.20.1 | 1.5.23 | Your server runs Forge 1.20.1. |
 
 ## Install Rules
 
@@ -34,6 +34,7 @@ This wiki is written for server owners who just want to know what to install, wh
 
 ```mcfunction
 /zhelp
+/zcompat status
 /zdayspawn status
 /zscaling status
 /zhorde status
@@ -66,6 +67,12 @@ Zombie block placing is also disabled by default. It can build limited one-block
 /zblockplace status
 ```
 
+World War Z-style zombie towering is disabled by default and starts on day 20 when enabled:
+
+```mcfunction
+/ztower status
+```
+
 If you want to safely remove the mod for a while:
 
 ```mcfunction
@@ -75,6 +82,7 @@ If you want to safely remove the mod for a while:
 ## Main Pages
 
 - [[Commands]]
+- [[Mod Compatibility|Compatibility]]
 - [[Config Guide|Config-Guide]]
 - [[Safe Uninstall|Safe-Uninstall]]
 - [[Troubleshooting]]

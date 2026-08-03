@@ -9,12 +9,14 @@ Commands update the live server settings. Some settings may return to the config
 | Command | What it does | When to use it |
 |---|---|---|
 | `/zhelp` | Shows in-game command help. | When you forget the command list. |
+| `/zcompat status` | Shows detected supported mods and compatibility safeguards. | First check for a mixed zombie modpack. |
 | `/zdayspawn status` | Shows current spawn settings and warns when spawn distances are impossible. | First troubleshooting step. |
 | `/zscaling status` | Shows day scaling status. | Check how strong zombies should be. |
 | `/zhorde status` | Shows event status. | Check hordes, blood moons, and multipliers. |
 | `/zcleanup uninstall` | Clears leftovers and disables gameplay systems. | Before removing the mod temporarily. |
 | `/zblockbreak status` | Shows zombie block-breaking rules. | Check whether zombies can damage bases. |
 | `/zblockplace status` | Shows zombie block-placing rules. | Check whether zombies can build steps or bridges. |
+| `/ztower status` | Shows zombie towering rules and its day gate. | Check whether a zombie crowd can climb over defenses. |
 
 ## General
 
@@ -24,7 +26,26 @@ Commands update the live server settings. Some settings may return to the config
 | `/zburn <true/false>` | Controls whether zombies burn in daylight. `true` means they burn, `false` means they do not. |
 | `/zkill` | Removes loaded zombie-class entities from loaded levels. |
 | `/zcleanup` | Removes loaded zombie leftovers and resets apocalypse event state. |
-| `/zcleanup uninstall` | Runs cleanup and disables spawning, events, scaling, attributes, block breaking, block placing, day titles, sunlight immunity, extra drops, and death cooldowns for the current server session. |
+| `/zcleanup uninstall` | Runs cleanup and disables spawning, events, scaling, attributes, block breaking, block placing, towering, day titles, sunlight immunity, extra drops, and death cooldowns for the current server session. |
+
+## Mod Compatibility
+
+The defaults are the safest choice for most modpacks. Run `/zcompat status` before changing them.
+
+| Command | What it does |
+|---|---|
+| `/zcompat` | Shows detected supported mods and active safeguards. |
+| `/zcompat status` | Shows the same compatibility status. |
+| `/zcompat modded <true/false>` | Toggles automatic recognition of modded `Zombie` subclasses. |
+| `/zcompat difficulty <true/false>` | Toggles addon difficulty scaling for recognized modded zombies. |
+| `/zcompat ai <true/false>` | Toggles addon block breaking, placing, and towering for recognized modded `Zombie` subclasses. |
+| `/zcompat spawnrules <true/false>` | Lets external spawn-control mods approve or reject addon spawns. |
+| `/zcompat externalai <true/false>` | Avoids duplicate addon AI where a supported mod owns zombie AI. |
+| `/zcompat externaldifficulty <true/false>` | Avoids stacking addon difficulty with a supported difficulty mod. |
+| `/zcompat doors <true/false>` | Respects each zombie's door-breaking permission. |
+| `/zcompat equipment <true/false>` | Preserves weapons and armor already supplied by Minecraft or another mod. |
+
+See [[Mod Compatibility|Compatibility]] for the supported-mod list, behavior details, and safe overrides.
 
 ## Day Control
 
@@ -163,6 +184,38 @@ Safer example where zombies begin building with cobblestone on day 20:
 ```
 
 Claim and protection mods can cancel the normal Forge/NeoForge block-place event. Keep `mobgriefing` enabled unless you deliberately want this feature to ignore the vanilla gamerule.
+
+## Zombie Towering
+
+Towering is disabled by default. When enabled, it starts on day 20 and lets crowded zombie-class mobs climb over each other toward an obstructed, covered, or raised target. It does not place or break blocks.
+
+| Command | What it does |
+|---|---|
+| `/ztower` | Shows all current towering settings. |
+| `/ztower status` | Shows all current towering settings and the active day gate. |
+| `/ztower dayone` | Enables towering and sets its start day to `0`. |
+| `/ztower enabled <true/false>` | Turns zombie towering on or off. |
+| `/ztower startday <0-3650>` | Sets the first day zombies may tower. |
+| `/ztower interval <5-72000>` | Sets ticks between towering checks for each zombie. |
+| `/ztower chance <0.0-1.0>` | Sets the chance that a scheduled check continues. |
+| `/ztower distance <4-128>` | Sets the farthest target distance that permits towering. |
+| `/ztower crowd <1-16>` | Sets how many other nearby zombies are required. |
+| `/ztower radius <0.75-6.0>` | Sets the nearby-crowd search radius. |
+| `/ztower vertical <0.1-1.0>` | Sets upward velocity. |
+| `/ztower forward <0.0-0.6>` | Sets target-facing horizontal velocity. |
+| `/ztower height <1-32>` | Sets the maximum height above the target. |
+| `/ztower obstacle <true/false>` | Requires a collision, barrier, covered target, or raised target. |
+
+Safer example where swarms begin towering on day 30:
+
+```mcfunction
+/ztower enabled true
+/ztower startday 30
+/ztower crowd 2
+/ztower obstacle true
+```
+
+The defaults require a valid survival target, two nearby zombie-class mobs, enough block clearance, and an obstacle or raised/covered target. Riding, passenger-carrying, swimming, lava-bound, and no-AI zombies cannot tower.
 
 ## Attribute Tuning
 
