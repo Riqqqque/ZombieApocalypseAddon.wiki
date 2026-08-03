@@ -8,84 +8,66 @@ config/zombieapocalypseaddon-common.toml
 
 Start the server once to generate the file. Stop the server before editing it.
 
-## Compatibility Defaults
+## Easiest Setup
 
-The `[compatibility]` section is safe to leave unchanged. Its defaults recognize modded zombies while avoiding the most common conflicts:
+You do not need to edit TOML for a normal setup. Run one of these in game:
 
-```toml
-enableModdedZombieCompatibility = true
-applyDifficultyToModdedZombies = true
-applyAiFeaturesToModdedZombies = true
-respectExternalSpawnRules = true
-respectExternalZombieAi = true
-respectExternalDifficulty = true
-respectZombieDoorBreakingAbility = true
-additionalZombieEntityTypes = ""
-excludedZombieEntityTypes = ""
-preserveExistingZombieEquipment = true
+```mcfunction
+/za preset casual
+/za preset standard
+/za preset hardcore
 ```
 
-Keep every `respect...` option and `preserveExistingZombieEquipment` enabled unless you deliberately want systems from multiple mods to stack. Use `/zcompat status` to see the live state.
+- `casual` lowers pressure, delays daytime waves until day 10, disables baby zombies, and lets bright bases stop custom waves.
+- `standard` restores the recommended core balance.
+- `hardcore` increases wave pressure, event pressure, and scaling speed.
 
-Most modded zombies need no entity list because they extend Minecraft's normal `Zombie` class. For an unusual mob that does not, use a comma-separated exact ID such as:
+Presets change spawning, events, and basic scaling. They never enable block breaking, block placing, or towering, and they do not overwrite advanced attribute values.
+
+Check the result with `/za status`.
+
+## What to Edit First
+
+Normal servers should focus on these sections:
+
+1. `[dayspawning]`: wave timing, chance, size, cap, distance, daylight grace, and light protection.
+2. `[variants]`: Husk, Drowned, baby zombie, and Zombie Villager chances.
+3. `[horde]`: scheduled high-pressure events.
+4. `[bloodmoon]`: random high-pressure nights.
+5. `[scaling]`: basic difficulty growth over world days.
+
+Usually leave these alone:
+
+- `[compatibility]`
+- `[attributes]`
+- `[attributes.variants]`
+- `[attributes.contexts]`
+
+## How Values Work
+
+- `20` ticks equals one second.
+- Chances use `0.0` through `1.0`. For example, `0.25` means 25%.
+- A multiplier of `1.0` means no change, `1.25` means 25% stronger, and `0.8` means 20% weaker.
+- A start day of `0` means the feature can work immediately when enabled.
+- Change one performance-heavy setting at a time and test with the expected player count.
+
+## Compatibility Defaults
+
+The `[compatibility]` section is already configured for the safest mixed-mod behavior. Keep every `respect...` option and `preserveExistingZombieEquipment` enabled unless you deliberately want systems to stack.
+
+Most modded zombies work automatically. Only unusual infected mobs that do not extend Minecraft's `Zombie` class need an exact ID:
 
 ```toml
 additionalZombieEntityTypes = "examplemod:infected,examplemod:walker"
 ```
 
-To keep a boss or friendly zombie completely outside this addon:
+Exclude a boss or friendly zombie from every addon system with:
 
 ```toml
 excludedZombieEntityTypes = "examplemod:zombie_boss,examplemod:friendly_zombie"
 ```
 
-Exclusions always win. Invalid or missing IDs are ignored and reported when debug logging is enabled. See [[Mod Compatibility|Compatibility]] before changing these fields.
-
-## Simple Presets
-
-These are not separate files. They are suggested values to copy into the config or apply with commands.
-
-### Easy Apocalypse
-
-Good for casual servers.
-
-```toml
-daySpawnInterval = 180
-daySpawnChance = 0.25
-zombiesPerSpawn = 1
-maxDayZombiesPerPlayer = 30
-daylightSpawnStartDay = 10
-babyZombieChance = 0.0
-maxBlockLightForSpawning = 7
-```
-
-### Normal Apocalypse
-
-Good first default for most survival servers.
-
-```toml
-daySpawnInterval = 120
-daySpawnChance = 0.5
-zombiesPerSpawn = 2
-maxDayZombiesPerPlayer = 50
-daylightSpawnStartDay = 0
-babyZombieChance = 0.05
-maxBlockLightForSpawning = -1
-```
-
-### Hardcore Apocalypse
-
-Use only after testing.
-
-```toml
-daySpawnInterval = 80
-daySpawnChance = 0.75
-zombiesPerSpawn = 3
-maxDayZombiesPerPlayer = 80
-daylightSpawnStartDay = 0
-babyZombieChance = 0.08
-maxBlockLightForSpawning = -1
-```
+Exclusions always win. See [[Mod Compatibility|Compatibility]] before changing this section.
 
 ## Settings New Players Usually Want
 

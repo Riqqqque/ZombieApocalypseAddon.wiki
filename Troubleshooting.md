@@ -5,9 +5,10 @@
 Check these first:
 
 ```mcfunction
-/zdayspawn status
-/zhorde status
-/zscaling status
+/za status
+/zdayspawn
+/zhorde
+/zscaling
 ```
 
 Common causes:
@@ -23,14 +24,14 @@ Common causes:
 - minimum spawn distance is too large to fit inside the spawn range
 - the server is on Peaceful
 
-`/zdayspawn status` prints a warning when the distance settings are impossible.
+`/za` and `/zdayspawn` print a warning when the distance settings are impossible.
 For example, range `30` supports a maximum horizontal distance of about `42`
 blocks at the square's corners. A minimum of `43` or more pauses custom spawning.
 
 Quick test settings:
 
 ```mcfunction
-/zdayspawn enabled true
+/zdayspawn on
 /zdayspawn chance 1.0
 /zdayspawn interval 20
 /zdayspawn amount 3
@@ -141,7 +142,7 @@ Block breaking is disabled by default. Check the live state:
 Disable it immediately with:
 
 ```mcfunction
-/zblockbreak enabled false
+/zblockbreak off
 ```
 
 If you want block breaking but need safer rules, use range `1`, lower the hardness limit, protect containers, tool-required blocks, and lights, and keep `mobGriefing` protection enabled.
@@ -157,7 +158,7 @@ Block placing is disabled by default. Check the live state:
 Disable it immediately with:
 
 ```mcfunction
-/zblockplace enabled false
+/zblockplace off
 ```
 
 If it should be enabled but nothing is placed, check the start day, chance, interval, per-zombie limit, target distance, target/obstacle requirements, bridge/step toggles, `mobGriefing`, and any claim or protection mod. The selected block must also be a stable solid block such as `minecraft:cobblestone`.
@@ -173,7 +174,7 @@ Towering is disabled by default. Check the live state and day gate:
 Disable it immediately with:
 
 ```mcfunction
-/ztower enabled false
+/ztower off
 ```
 
 If it should be enabled but nothing happens, confirm that the start day has been reached, the zombie has a valid target within range, enough zombie-class mobs are inside the crowd radius, and the target is obstructed, covered, or raised. The zombie also needs clearance above it. Riders, passenger carriers, swimmers, lava-bound mobs, and no-AI mobs are intentionally excluded.

@@ -1,89 +1,147 @@
-# ZombieApocalypseAddon Wiki
+# Zombie Apocalypse Addon Wiki
 
-ZombieApocalypseAddon turns Minecraft into a configurable zombie survival world. Zombies can keep pressure on players during the day, hordes and blood moons can spike the danger, and zombie-class mobs can get stronger as the world gets older.
+Zombie Apocalypse Addon turns Minecraft into a configurable zombie survival world. It can add daytime zombie pressure, hordes, blood moons, long-term difficulty growth, optional base attacks, and support for modded zombies.
 
-This wiki is written for server owners who just want to know what to install, what commands matter, and what settings to change first.
+You can use the recommended preset and never touch the advanced settings.
+
+[Download on Modrinth](https://modrinth.com/mod/apocolypseaddon/versions) | [Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files) | [Report a problem](https://github.com/Riqqqque/ZombieApocalypseAddon/issues/new/choose)
 
 ## Current Builds
 
-| Loader | Minecraft | Mod version | Use this file when... |
+| Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.2.29 | Your server runs NeoForge 1.21.1. |
-| NeoForge | 1.20.1 | 1.5.23 | Your server runs NeoForge 1.20.1. |
-| Forge | 1.20.1 | 1.5.23 | Your server runs Forge 1.20.1. |
+| NeoForge | 1.21.1 | 2.2.30 | `zombieapocalypseaddon-2.2.30.jar` |
+| NeoForge | 1.20.1 | 1.5.24 | `zombieapocalypseaddon-neoforge-1.20.1-1.5.24.jar` |
+| Forge | 1.20.1 | 1.5.24 | `zombieapocalypseaddon-forge-1.20.1-1.5.24.jar` |
 
-## Install Rules
+Do not install more than one loader version.
 
-- Multiplayer server: install the mod on the server.
-- Players: do not need the mod installed to join a multiplayer server.
-- Singleplayer: install the mod on the client because singleplayer runs a local server.
-- Do not install both Forge and NeoForge files at the same time.
-- Back up the world before major config changes.
+## Install
 
-## First Setup
+1. Back up the world.
+2. Put the correct jar in the server `mods` folder.
+3. Start the server.
+4. Join as an operator.
+5. Run `/za`.
 
-1. Install the correct jar in the server `mods` folder.
-2. Start the server once.
-3. Stop the server.
-4. Open `config/zombieapocalypseaddon-common.toml`.
-5. Adjust the easy settings first: spawn chance, spawn interval, daytime start day, baby zombie chance, and block light protection.
-6. Start the server again.
-7. In game, run `/zdayspawn status` to confirm the live settings.
+Multiplayer players do not need the mod on their clients. Singleplayer users install it on the client because singleplayer runs a local server.
 
-## Good First Commands
+## Fast Setup
+
+Run one preset:
 
 ```mcfunction
-/zhelp
-/zcompat status
-/zdayspawn status
-/zscaling status
-/zhorde status
+/za preset casual
+/za preset standard
+/za preset hardcore
 ```
 
-If your world feels too hard:
+| Preset | Use it when... |
+|---|---|
+| Casual | You want fewer zombies, a day-10 daylight grace period, no baby zombies, and torch-protected bases. |
+| Standard | You want the recommended default balance. |
+| Hardcore | You want faster waves, larger events, and quicker difficulty growth. |
+
+Presets change the main spawning, event, and basic scaling settings. They never enable block breaking, block placing, or towering.
+
+Check the result with:
+
+```mcfunction
+/za status
+```
+
+## Commands to Remember
+
+```mcfunction
+/za
+/za help
+/zdayspawn
+/zhorde
+/zscaling
+/zcompat
+```
+
+- `/za` is the main dashboard.
+- `/za help` lists short help topics. `/zhelp` is a shorter alias.
+- Bare feature commands show status.
+- `/za help start` explains first setup again.
+- `/za help all` lists every command family.
+
+## If the World Is Too Hard
+
+Use the Casual preset first:
+
+```mcfunction
+/za preset casual
+```
+
+Or change only one setting:
 
 ```mcfunction
 /zdayspawn chance 0.25
 /zdayspawn interval 180
 /zdayspawn daylightstart 10
-/zdayspawn babychance 0.0
-```
-
-If bases should be protected by torches:
-
-```mcfunction
+/zdayspawn babychance 0
 /zdayspawn maxlight 7
 ```
 
-Zombie block breaking is disabled by default. Check its settings with:
+`0.25` means 25%. `180` ticks means 9 seconds. A max light of `7` lets brighter bases block custom waves.
+
+## Optional Base Pressure
+
+These features are separate and disabled by default:
 
 ```mcfunction
-/zblockbreak status
+/zblockbreak
+/zblockplace
+/ztower
 ```
 
-Zombie block placing is also disabled by default. It can build limited one-block steps and bridges when enabled:
+Each bare command shows its status. Use `on`, `off`, `startday <day>`, or `dayone` for simple control. Read the command page before enabling block breaking or placing on an important world.
 
-```mcfunction
-/zblockplace status
+## Config
+
+The config file is:
+
+```text
+config/zombieapocalypseaddon-common.toml
 ```
 
-World War Z-style zombie towering is disabled by default and starts on day 20 when enabled:
+Stop the server before editing it. The file begins with a **START HERE** section.
 
-```mcfunction
-/ztower status
-```
+Normal servers should focus on:
 
-If you want to safely remove the mod for a while:
+- `[dayspawning]`
+- `[variants]`
+- `[horde]`
+- `[bloodmoon]`
+- `[scaling]`
+
+Leave compatibility and advanced attributes at their defaults unless you have a specific reason to change them.
+
+## Safe Removal
+
+Before removing the mod, run:
 
 ```mcfunction
 /zcleanup uninstall
 ```
 
-## Main Pages
+Then stop the server and remove the jar. See [[Safe Uninstall|Safe-Uninstall]] for details.
 
-- [[Commands]]
-- [[Mod Compatibility|Compatibility]]
-- [[Config Guide|Config-Guide]]
-- [[Safe Uninstall|Safe-Uninstall]]
-- [[Troubleshooting]]
-- [[Release Notes|Release-Notes]]
+## Getting Help
+
+1. Check [[Troubleshooting]] for the common spawning, difficulty, protection, compatibility, and performance fixes.
+2. Run `/za status` and the bare command for the affected system.
+3. Use the matching [GitHub issue form](https://github.com/Riqqqque/ZombieApocalypseAddon/issues/new/choose) if the problem remains.
+
+Include the exact Minecraft version, loader, mod version, config, complete mod list, and `logs/latest.log`. Remove server addresses, tokens, and private player information before posting.
+
+## Wiki Pages
+
+- [[Commands]]: every command, example, and valid range
+- [[Config Guide|Config-Guide]]: important settings and safe examples
+- [[Mod Compatibility|Compatibility]]: supported mods and conflict safeguards
+- [[Troubleshooting]]: common symptoms and fixes
+- [[Safe Uninstall|Safe-Uninstall]]: remove the mod cleanly
+- [[Release Notes|Release-Notes]]: version changes

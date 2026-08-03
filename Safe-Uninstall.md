@@ -23,18 +23,11 @@ It:
 - removes loaded zombie-class mobs
 - resets horde and blood moon event state
 - clears runtime fire-tracking state
-- disables custom spawning for the current server session
-- disables hordes for the current server session
-- disables blood moons for the current server session
-- disables difficulty scaling for the current server session
-- disables advanced attribute tuning for the current server session
-- disables zombie block breaking for the current server session
-- disables zombie block placing for the current server session
-- disables zombie towering for the current server session
-- disables morning day-counter titles for the current server session
-- disables sunlight immunity for the current server session
-- disables bonus drops for the current server session
-- disables death cooldown behavior for the current server session
+- saves custom spawning, hordes, blood moons, and difficulty scaling as OFF
+- saves advanced attributes, block breaking, block placing, and towering as OFF
+- saves morning day titles, sunlight immunity, bonus drops, and death cooldowns as OFF
+
+These changes are written to the config. They stay disabled after a restart unless an admin turns them back on.
 
 ## Why This Matters
 
@@ -55,12 +48,12 @@ Use one of these:
 You can also pause the mod without removing it:
 
 ```mcfunction
-/zdayspawn enabled false
+/zdayspawn off
 /zdayspawn horde false
 /zdayspawn bloodmoon false
 /zdayspawn scaling false
 /zdayspawn attributes false
-/zblockbreak enabled false
-/zblockplace enabled false
-/ztower enabled false
+/zblockbreak off
+/zblockplace off
+/ztower off
 ```

@@ -1,5 +1,37 @@
 # Release Notes
 
+## 2.2.30 (NeoForge 1.21.1) / 1.5.24 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.2.30) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Usability
+
+- Added `/za` and `/zombieapocalypse` as a short main dashboard.
+- Added safe `casual`, `standard`, and `hardcore` gameplay presets.
+- Replaced the oversized `/zhelp` output with focused help topics.
+- Added the same help topics under `/za help <topic>`.
+- Made the read-only `/za`, `/zombieapocalypse`, `/zhelp`, and `/zstats` commands available without OP while keeping every setting change and `/zstats clear` protected.
+- Bare `/zdayspawn`, `/zhorde`, and `/zscaling` commands now show useful status.
+- Added `on` and `off` shortcuts for custom waves, block breaking, block placing, and towering.
+- Split `/zdayspawn` into a short default status and `/zdayspawn status all` for advanced details.
+- Command timing now shows ticks and normal seconds.
+- Live command changes are now saved as one transaction, preventing rapid presets or toggles from overwriting each other.
+- Advanced attribute commands now reject out-of-range values immediately instead of waiting for the config loader to correct them.
+
+### Config and Documentation
+
+- Added a START HERE config header with the shortest setup path, value examples, and beginner sections.
+- Simplified advanced config subheadings so profile sections are easier to scan.
+- Rewrote the README, Modrinth description, and wiki home around installation, presets, common tasks, and safe defaults.
+- Kept every existing command and config key compatible.
+- Renamed the displayed mod title to `Zombie Apocalypse Addon` without changing its mod ID.
+
+### Safety
+
+- Presets never enable block breaking, block placing, or towering.
+- Presets do not overwrite advanced attribute profile values.
+- Existing safe compatibility behavior remains enabled.
+
 ## 2.2.29 NeoForge 1.21.1 / 1.5.23 Minecraft 1.20.1
 
 ### Features
@@ -105,7 +137,7 @@
 ### Fixes and Improvements
 
 - Cleanup now removes loaded zombie-class leftovers and resets apocalypse event state.
-- Uninstall cleanup disables custom spawning, hordes, blood moons, scaling, and attribute tuning for the current server session.
+- Uninstall cleanup disables custom spawning, hordes, blood moons, scaling, and attribute tuning in the saved config.
 - NeoForge metadata now marks the mod as safe for server-side-only multiplayer use.
 - Modrinth description and docs now list the cleanup commands.
 
