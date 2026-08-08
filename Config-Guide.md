@@ -22,7 +22,7 @@ You do not need to edit TOML for a normal setup. Run one of these in game:
 - `standard` restores the recommended core balance.
 - `hardcore` increases wave pressure, event pressure, and scaling speed.
 
-Presets change spawning, events, and basic scaling. They never enable block breaking, block placing, or towering, and they do not overwrite advanced attribute values.
+Presets change spawning, events, and basic scaling. They also restore a safe spawn range, minimum distance, attempt count, and open-sky rule, so an old impossible distance setup cannot break a preset. They never enable block breaking, block placing, or towering, and they do not overwrite advanced attribute values.
 
 Check the result with `/za status`.
 
@@ -92,6 +92,16 @@ maxBlockLightForSpawning = 7
 This makes custom spawns respect block light from torches, lanterns, glowstone, campfires, and similar blocks.
 
 Important: sunlight is ignored on purpose. Daytime apocalypse spawning still works.
+
+### Allow Covered And Cave Spawns
+
+Use:
+
+```toml
+requireOpenSkyForOverworldSpawns = false
+```
+
+The mod then searches near each player's height for valid interiors, caves, and covered spaces before falling back to the surface. `maxBlockLightForSpawning` still protects bright covered areas.
 
 ### Disable Baby Zombies
 
@@ -212,15 +222,17 @@ Either lower `minSpawnDistance` or raise `spawnRange`.
 
 ### Custom Spawning
 
-The mod checks nearby survival players every interval. If the chance roll passes, it tries to place zombie-class mobs nearby.
+The mod checks living survival players every interval. Dead, Creative, and Spectator players do not attract custom waves. If the chance roll passes, it tries to place zombie-class mobs nearby.
 
 ### Hordes
 
-Hordes are timed events with stronger spawn pressure and bigger waves.
+Hordes are timed events with stronger spawn pressure and bigger waves. They require custom waves to be enabled.
 
 ### Blood Moons
 
-Blood moons happen at night and raise spawn pressure heavily.
+Blood moons happen at night and raise spawn pressure heavily. They require custom waves to be enabled. If a horde and blood moon overlap, both multipliers apply and the larger configured event wave size is used.
+
+Turning custom waves off cancels active or queued horde and blood-moon pressure. The morning day counter and unrelated systems remain independent.
 
 ### Difficulty Scaling
 
@@ -251,7 +263,13 @@ Useful drop chances include:
 - `enderPearlChance`
 - `phantomMembraneChance`
 
-Set a chance to `0.0` to disable that drop.
+Set a chance to `0.0` to disable that drop. The vanilla `doMobLoot` gamerule controls both normal mob drops and these bonus drops.
+
+### Night Boost And Safe Biomes
+
+Night boost only applies in dimensions with a real day/night cycle. Fixed-time dimensions such as the Nether and End do not receive a permanent boost.
+
+`mushroomSafeZone` is independent of `enableBiomeModifiers`. Turning off biome-based Husk and Drowned weighting does not accidentally enable custom waves in mushroom fields.
 
 ### Event Notifications
 

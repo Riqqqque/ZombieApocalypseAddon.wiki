@@ -106,6 +106,8 @@ Examples:
 | `/zhorde status` | Shows horde, blood moon, and multiplier state. |
 | `/zbloodmoon` | Starts a blood moon now if it is night, or queues one for tonight. |
 
+Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/zbloodmoon` will explain what to enable if custom waves are off.
+
 ## Stats
 
 | Command | What it does |
@@ -123,8 +125,8 @@ Examples:
 | `/zdayspawn status` | Shows the same short status. |
 | `/zdayspawn status all` | Shows every spawn-related toggle and advanced profile state. |
 | `/zdayspawn on` | Enables custom zombie waves. |
-| `/zdayspawn off` | Pauses custom zombie waves. |
-| `/zdayspawn enabled <true/false>` | Turns custom spawning on or off. |
+| `/zdayspawn off` | Stops custom zombie waves and cancels active or queued horde/blood-moon pressure. |
+| `/zdayspawn enabled <true/false>` | Turns custom spawning on or off. Turning it off also cancels spawn-pressure events. |
 | `/zdayspawn chance <0.0-1.0>` | Spawn-wave chance each interval. `0.0` means never, `1.0` means every check. |
 | `/zdayspawn interval <ticks>` | Normal spawn check interval. `20` ticks = 1 second. |
 | `/zdayspawn eventinterval <ticks>` | Spawn interval during hordes and blood moons. |
@@ -135,7 +137,7 @@ Examples:
 | `/zdayspawn mindist <8-64>` | Minimum spawn distance from players. |
 | `/zdayspawn daylightstart <day>` | Delays daytime custom spawning until a chosen day. |
 | `/zdayspawn maxlight <-1-15>` | Maximum block light for custom spawns. `-1` ignores block light. |
-| `/zdayspawn sky <true/false>` | Requires open sky for overworld custom spawns. |
+| `/zdayspawn sky <true/false>` | Requires open sky for Overworld custom spawns. `false` searches caves and covered spaces near the player. |
 | `/zdayspawn babychance <0.0-1.0>` | Baby zombie chance. `0.0` disables new baby zombie-class spawns. |
 | `/zdayspawn daycounter <true/false>` | Toggles morning day-counter titles. |
 | `/zdayspawn horde <true/false>` | Toggles scheduled horde events. |

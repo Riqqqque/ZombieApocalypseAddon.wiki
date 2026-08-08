@@ -23,6 +23,7 @@ Common causes:
 - `requireOpenSkyForOverworldSpawns` is blocking covered areas
 - minimum spawn distance is too large to fit inside the spawn range
 - the server is on Peaceful
+- the player is dead, still on the death screen, in Creative, or in Spectator
 
 `/za` and `/zdayspawn` print a warning when the distance settings are impossible.
 For example, range `30` supports a maximum horizontal distance of about `42`
@@ -60,6 +61,19 @@ Try:
 /zdayspawn attempts 40
 /zdayspawn range 40
 ```
+
+With `sky false`, the mod searches near the player's height for covered spaces and caves. Block-light protection still applies there.
+
+## Horde Or Blood Moon Commands Do Nothing
+
+Check:
+
+```mcfunction
+/zdayspawn
+/zhorde
+```
+
+Hordes and blood moons use custom waves. Turn them on first with `/zdayspawn on`, then start or queue the event again. Turning custom waves off intentionally cancels active and queued spawn-pressure events.
 
 ## Torches Do Not Protect Bases
 

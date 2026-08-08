@@ -61,6 +61,8 @@ The addon fires the official loader spawn-placement, position, and finalization 
 
 Block breaking and placing also use the official mob-griefing and loader protection hooks so claim or protection mods can reject changes.
 
+No-AI zombies never run the addon's optional siege behavior. When breaking, placing, and towering are enabled together, one zombie can complete at most one of those actions in the same tick, which prevents stacked movement and world changes.
+
 ## Add An Unusual Zombie
 
 Most modded zombies are automatic. If an infected mob does not extend Minecraft's `Zombie` class, add its exact entity ID in the config:

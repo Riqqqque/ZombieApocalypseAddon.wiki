@@ -10,9 +10,9 @@ You can use the recommended preset and never touch the advanced settings.
 
 | Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.2.30 | `zombieapocalypseaddon-2.2.30.jar` |
-| NeoForge | 1.20.1 | 1.5.24 | `zombieapocalypseaddon-neoforge-1.20.1-1.5.24.jar` |
-| Forge | 1.20.1 | 1.5.24 | `zombieapocalypseaddon-forge-1.20.1-1.5.24.jar` |
+| NeoForge | 1.21.1 | 2.2.31 | `zombieapocalypseaddon-2.2.31.jar` |
+| NeoForge | 1.20.1 | 1.5.25 | `zombieapocalypseaddon-neoforge-1.20.1-1.5.25.jar` |
+| Forge | 1.20.1 | 1.5.25 | `zombieapocalypseaddon-forge-1.20.1-1.5.25.jar` |
 
 Do not install more than one loader version.
 
@@ -42,7 +42,7 @@ Run one preset:
 | Standard | You want the recommended default balance. |
 | Hardcore | You want faster waves, larger events, and quicker difficulty growth. |
 
-Presets change the main spawning, event, and basic scaling settings. They never enable block breaking, block placing, or towering.
+Presets change the main spawning, event, and basic scaling settings. They also repair the spawn range, minimum distance, attempt count, and open-sky rule so an old impossible setup cannot break the preset. They never enable block breaking, block placing, or towering.
 
 Check the result with:
 
