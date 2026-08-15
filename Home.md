@@ -10,9 +10,9 @@ You can use the recommended preset and never touch the advanced settings.
 
 | Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.2.32 | `zombieapocalypseaddon-2.2.32.jar` |
-| NeoForge | 1.20.1 | 1.5.26 | `zombieapocalypseaddon-neoforge-1.20.1-1.5.26.jar` |
-| Forge | 1.20.1 | 1.5.26 | `zombieapocalypseaddon-forge-1.20.1-1.5.26.jar` |
+| NeoForge | 1.21.1 | 2.2.33 | `zombieapocalypseaddon-2.2.33.jar` |
+| NeoForge | 1.20.1 | 1.5.27 | `zombieapocalypseaddon-neoforge-1.20.1-1.5.27.jar` |
+| Forge | 1.20.1 | 1.5.27 | `zombieapocalypseaddon-forge-1.20.1-1.5.27.jar` |
 
 Do not install more than one loader version.
 
@@ -55,15 +55,17 @@ Check the result with:
 ```mcfunction
 /za
 /za help
-/zdayspawn
-/zhorde
-/zscaling
-/zcompat
+/za spawn
+/za events
+/za scaling
+/za compatibility
 ```
 
 - `/za` is the main dashboard.
 - `/za help` lists short help topics. `/zhelp` is a shorter alias.
-- Bare feature commands show status.
+- Press Tab after `/za` to browse every feature, valid value, player, key, and block choice.
+- Run a setting without a value to read its current value.
+- Use `on` and `off` for switches. `true` and `false` still work in existing scripts.
 - `/za help start` explains first setup again.
 - `/za help all` lists every command family.
 
@@ -78,15 +80,15 @@ Use the Casual preset first:
 Or change only one setting:
 
 ```mcfunction
-/zdayspawn chance 0.25
-/zdayspawn interval 180
-/zdayspawn daylightstart 10
-/zdayspawn daytime false
-/zdayspawn babychance 0
-/zdayspawn maxlight 7
+/za spawn chance 0.25
+/za spawn interval 180
+/za spawn daylightstart 10
+/za spawn daytime off
+/za spawn babychance 0
+/za spawn maxlight 7
 ```
 
-`0.25` means 25%. `180` ticks means 9 seconds. A max light of `7` lets brighter bases block custom waves. Use `daytime false` for permanent night-only custom spawning; use `daylightstart` only for a temporary grace period.
+`0.25` means 25%. `180` ticks means 9 seconds. A max light of `7` lets brighter bases block custom waves. Use `daytime off` for permanent night-only custom spawning; use `daylightstart` only for a temporary grace period.
 
 ## Optional Base Pressure
 

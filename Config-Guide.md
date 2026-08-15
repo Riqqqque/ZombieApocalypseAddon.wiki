@@ -84,7 +84,7 @@ This permanently blocks the addon's custom waves during daytime in the Overworld
 The matching live command is:
 
 ```mcfunction
-/zdayspawn daytime false
+/za spawn daytime off
 ```
 
 ### Make Daytime Safer At The Start
@@ -229,7 +229,7 @@ Setting the minimum above `42` pauses custom spawning because no valid point exi
 Run this to see a clear warning and the maximum valid minimum:
 
 ```mcfunction
-/zdayspawn status
+/za spawn status
 ```
 
 Either lower `minSpawnDistance` or raise `spawnRange`.

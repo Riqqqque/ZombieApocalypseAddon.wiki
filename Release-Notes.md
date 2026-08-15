@@ -1,5 +1,24 @@
 # Release Notes
 
+## 2.2.33 (NeoForge 1.21.1) / 1.5.27 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.2.33) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Features
+
+- Added every command family below one `/za` command tree while keeping all original `/z...` commands working.
+- Added Tab suggestions for command routes, on/off states, current and common numeric values, online players, attribute keys and values, and registered block IDs.
+- Running a setting without a value now shows its current value instead of stopping at an incomplete command.
+- Added readable `on` and `off` input everywhere; `true` and `false` remain compatible with existing scripts and command blocks.
+- Read-only dashboards, status commands, and setting lookups are available without operator permission. Changes and admin actions still require permission level 2.
+- `/zattr get <key>` now reads both numeric values and on/off attribute settings.
+
+### Fixes
+
+- Standardized every mutation command on one permission policy and preserved those permissions through `/za` redirects.
+- Added useful default output to command roots that previously required users to guess the next argument.
+- Updated in-game help, error messages, README, wiki, and store documentation around the same command paths and terminology.
+
 ## 2.2.32 (NeoForge 1.21.1) / 1.5.26 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.2.32) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)

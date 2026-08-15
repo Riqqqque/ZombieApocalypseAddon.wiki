@@ -34,7 +34,7 @@ Quick test settings:
 
 ```mcfunction
 /zdayspawn on
-/zdayspawn daytime true
+/za spawn daytime on
 /zdayspawn chance 1.0
 /zdayspawn interval 20
 /zdayspawn amount 3
@@ -42,14 +42,14 @@ Quick test settings:
 /zdayspawn max 100
 /zdayspawn daylightstart 0
 /zdayspawn maxlight -1
-/zdayspawn sky false
-/zdayspawn debug true
+/za spawn sky off
+/za spawn debug on
 ```
 
 After testing, turn debug off:
 
 ```mcfunction
-/zdayspawn debug false
+/za spawn debug off
 ```
 
 ## Zombies Only Spawn Near Villages Or Cleared Areas
@@ -59,12 +59,12 @@ This usually means the terrain around the player has fewer valid spawn spaces. S
 Try:
 
 ```mcfunction
-/zdayspawn sky false
+/za spawn sky off
 /zdayspawn attempts 40
 /zdayspawn range 40
 ```
 
-With `sky false`, the mod searches near the player's height for covered spaces and caves. Block-light protection still applies there.
+With `sky off`, the mod searches near the player's height for covered spaces and caves. Block-light protection still applies there.
 
 ## Horde Or Blood Moon Commands Do Nothing
 
@@ -77,7 +77,7 @@ Check:
 
 Hordes and blood moons use custom waves. Turn them on first with `/zdayspawn on`, then start or queue the event again. Turning custom waves off intentionally cancels active and queued spawn-pressure events.
 
-If `/zhorde start` says daytime waves are off, either wait until night or run `/zdayspawn daytime true`. Permanent night-only mode intentionally pauses scheduled dawn hordes. `/zbloodmoon` still queues normally during the day and begins at night.
+If `/za events start` says daytime waves are off, either wait until night or run `/za spawn daytime on`. Permanent night-only mode intentionally pauses scheduled dawn hordes. `/za bloodmoon` still queues normally during the day and begins at night.
 
 ## Torches Do Not Protect Bases
 
@@ -107,8 +107,8 @@ Check:
 To temporarily turn off scaling:
 
 ```mcfunction
-/zdayspawn scaling false
-/zdayspawn attributes false
+/za spawn scaling off
+/za spawn attributes off
 ```
 
 ## A Modded Zombie Is Missing Or Conflicting
@@ -121,7 +121,7 @@ Start with:
 
 Automatic recognition covers entities that extend Minecraft's normal `Zombie` class. A nonstandard infected mob may need its exact `namespace:path` ID in `additionalZombieEntityTypes`. A boss or friendly zombie can be removed from all addon handling with `excludedZombieEntityTypes`.
 
-Keep external AI, external difficulty, spawn rules, door protection, and equipment preservation enabled unless you intentionally want the systems to stack. If another mod's special zombie loses its weapon, confirm `/zcompat equipment true`. See [[Mod Compatibility|Compatibility]] for details.
+Keep external AI, external difficulty, spawn rules, door protection, and equipment preservation enabled unless you intentionally want the systems to stack. If another mod's special zombie loses its weapon, confirm `/za compatibility equipment on`. See [[Mod Compatibility|Compatibility]] for details.
 
 ## Baby Zombies Are Annoying
 
@@ -206,5 +206,5 @@ Use safer values:
 /zdayspawn amount 1
 /zdayspawn max 30
 /zdayspawn attempts 5
-/zdayspawn debug false
+/za spawn debug off
 ```

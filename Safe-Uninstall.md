@@ -48,11 +48,11 @@ Use one of these:
 You can also pause the mod without removing it:
 
 ```mcfunction
-/zdayspawn off
-/zdayspawn horde false
-/zdayspawn bloodmoon false
-/zdayspawn scaling false
-/zdayspawn attributes false
+/za spawn off
+/za spawn horde off
+/za spawn bloodmoon off
+/za spawn scaling off
+/za spawn attributes off
 /zblockbreak off
 /zblockplace off
 /ztower off
