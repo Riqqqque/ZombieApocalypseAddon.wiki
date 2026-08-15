@@ -22,7 +22,7 @@ You do not need to edit TOML for a normal setup. Run one of these in game:
 - `standard` restores the recommended core balance.
 - `hardcore` increases wave pressure, event pressure, and scaling speed.
 
-Presets change spawning, events, and basic scaling. They also restore a safe spawn range, minimum distance, attempt count, and open-sky rule, so an old impossible distance setup cannot break a preset. They never enable block breaking, block placing, or towering, and they do not overwrite advanced attribute values.
+Presets turn daytime custom waves on and change spawning, events, and basic scaling. They also restore a safe spawn range, minimum distance, attempt count, and open-sky rule, so an old impossible distance setup cannot break a preset. They never enable block breaking, block placing, or towering, and they do not overwrite advanced attribute values.
 
 Check the result with `/za status`.
 
@@ -30,7 +30,7 @@ Check the result with `/za status`.
 
 Normal servers should focus on these sections:
 
-1. `[dayspawning]`: wave timing, chance, size, cap, distance, daylight grace, and light protection.
+1. `[dayspawning]`: wave timing, chance, size, cap, distance, daytime/night-only mode, daylight grace, and light protection.
 2. `[variants]`: Husk, Drowned, baby zombie, and Zombie Villager chances.
 3. `[horde]`: scheduled high-pressure events.
 4. `[bloodmoon]`: random high-pressure nights.
@@ -71,6 +71,22 @@ Exclusions always win. See [[Mod Compatibility|Compatibility]] before changing t
 
 ## Settings New Players Usually Want
 
+### Make Custom Spawning Night-Only
+
+Use:
+
+```toml
+enableDaytimeSpawning = false
+```
+
+This permanently blocks the addon's custom waves during daytime in the Overworld and other dimensions with a normal day/night cycle. Normal night waves and blood moons still work. Scheduled dawn hordes pause, and manual hordes can only be started at night. The Nether, End, and other fixed-time dimensions still use `netherSpawning` and `endSpawning`.
+
+The matching live command is:
+
+```mcfunction
+/zdayspawn daytime false
+```
+
 ### Make Daytime Safer At The Start
 
 Use:
@@ -79,7 +95,7 @@ Use:
 daylightSpawnStartDay = 10
 ```
 
-This means custom daytime spawning starts on day 10. Night spawning can still happen before then.
+This means custom daytime spawning starts on day 10. Night spawning can still happen before then. This is a temporary grace period, not permanent night-only mode, and it is ignored while `enableDaytimeSpawning` is false.
 
 ### Make Torches Protect Bases
 
@@ -91,7 +107,7 @@ maxBlockLightForSpawning = 7
 
 This makes custom spawns respect block light from torches, lanterns, glowstone, campfires, and similar blocks.
 
-Important: sunlight is ignored on purpose. Daytime apocalypse spawning still works.
+Important: this setting only checks block light. It does not disable daytime waves; use `enableDaytimeSpawning = false` for that.
 
 ### Allow Covered And Cave Spawns
 

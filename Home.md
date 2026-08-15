@@ -10,9 +10,9 @@ You can use the recommended preset and never touch the advanced settings.
 
 | Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.2.31 | `zombieapocalypseaddon-2.2.31.jar` |
-| NeoForge | 1.20.1 | 1.5.25 | `zombieapocalypseaddon-neoforge-1.20.1-1.5.25.jar` |
-| Forge | 1.20.1 | 1.5.25 | `zombieapocalypseaddon-forge-1.20.1-1.5.25.jar` |
+| NeoForge | 1.21.1 | 2.2.32 | `zombieapocalypseaddon-2.2.32.jar` |
+| NeoForge | 1.20.1 | 1.5.26 | `zombieapocalypseaddon-neoforge-1.20.1-1.5.26.jar` |
+| Forge | 1.20.1 | 1.5.26 | `zombieapocalypseaddon-forge-1.20.1-1.5.26.jar` |
 
 Do not install more than one loader version.
 
@@ -42,7 +42,7 @@ Run one preset:
 | Standard | You want the recommended default balance. |
 | Hardcore | You want faster waves, larger events, and quicker difficulty growth. |
 
-Presets change the main spawning, event, and basic scaling settings. They also repair the spawn range, minimum distance, attempt count, and open-sky rule so an old impossible setup cannot break the preset. They never enable block breaking, block placing, or towering.
+Presets turn daytime custom waves on and change the main spawning, event, and basic scaling settings. They also repair the spawn range, minimum distance, attempt count, and open-sky rule so an old impossible setup cannot break the preset. They never enable block breaking, block placing, or towering.
 
 Check the result with:
 
@@ -81,11 +81,12 @@ Or change only one setting:
 /zdayspawn chance 0.25
 /zdayspawn interval 180
 /zdayspawn daylightstart 10
+/zdayspawn daytime false
 /zdayspawn babychance 0
 /zdayspawn maxlight 7
 ```
 
-`0.25` means 25%. `180` ticks means 9 seconds. A max light of `7` lets brighter bases block custom waves.
+`0.25` means 25%. `180` ticks means 9 seconds. A max light of `7` lets brighter bases block custom waves. Use `daytime false` for permanent night-only custom spawning; use `daylightstart` only for a temporary grace period.
 
 ## Optional Base Pressure
 

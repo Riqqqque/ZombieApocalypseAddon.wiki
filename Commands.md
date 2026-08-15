@@ -20,7 +20,7 @@ Run `/za` first. It is the shortest way to understand the current setup.
 | `/za help <topic>` | Shows focused help for one system. |
 | `/za commands` | Lists every command family. |
 
-Presets change custom spawning, events, and basic difficulty scaling. They do not enable block breaking, block placing, or towering, and they do not overwrite advanced attribute values.
+Presets turn daytime custom waves on and change custom spawning, events, and basic difficulty scaling. They do not enable block breaking, block placing, or towering, and they do not overwrite advanced attribute values.
 
 ## Help Topics
 
@@ -106,7 +106,7 @@ Examples:
 | `/zhorde status` | Shows horde, blood moon, and multiplier state. |
 | `/zbloodmoon` | Starts a blood moon now if it is night, or queues one for tonight. |
 
-Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/zbloodmoon` will explain what to enable if custom waves are off.
+Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/zbloodmoon` will explain what to enable if custom waves are off. In night-only mode, scheduled dawn hordes pause and `/zhorde start` must be used at night; blood moons still work normally.
 
 ## Stats
 
@@ -127,6 +127,7 @@ Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/
 | `/zdayspawn on` | Enables custom zombie waves. |
 | `/zdayspawn off` | Stops custom zombie waves and cancels active or queued horde/blood-moon pressure. |
 | `/zdayspawn enabled <true/false>` | Turns custom spawning on or off. Turning it off also cancels spawn-pressure events. |
+| `/zdayspawn daytime <true/false>` | Controls daytime custom waves. `false` is permanent night-only mode; night waves and blood moons continue. |
 | `/zdayspawn chance <0.0-1.0>` | Spawn-wave chance each interval. `0.0` means never, `1.0` means every check. |
 | `/zdayspawn interval <ticks>` | Normal spawn check interval. `20` ticks = 1 second. |
 | `/zdayspawn eventinterval <ticks>` | Spawn interval during hordes and blood moons. |
@@ -135,7 +136,7 @@ Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/
 | `/zdayspawn max <1-500>` | Nearby zombie-class cap per player. |
 | `/zdayspawn range <16-128>` | Horizontal spawn range around players. |
 | `/zdayspawn mindist <8-64>` | Minimum spawn distance from players. |
-| `/zdayspawn daylightstart <day>` | Delays daytime custom spawning until a chosen day. |
+| `/zdayspawn daylightstart <day>` | Sets a temporary grace period before daytime custom spawning begins. It is saved but ignored in night-only mode. |
 | `/zdayspawn maxlight <-1-15>` | Maximum block light for custom spawns. `-1` ignores block light. |
 | `/zdayspawn sky <true/false>` | Requires open sky for Overworld custom spawns. `false` searches caves and covered spaces near the player. |
 | `/zdayspawn babychance <0.0-1.0>` | Baby zombie chance. `0.0` disables new baby zombie-class spawns. |

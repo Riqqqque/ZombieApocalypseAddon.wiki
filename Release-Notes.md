@@ -1,5 +1,28 @@
 # Release Notes
 
+## 2.2.32 (NeoForge 1.21.1) / 1.5.26 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.2.32) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Features
+
+- Added `/zdayspawn daytime <true|false>` for permanent night-only custom spawning without using an artificial future start day.
+- Added `enableDaytimeSpawning` to the generated config with plain-language behavior and interaction notes.
+- Night-only mode keeps normal night waves and blood moons working while blocking daytime custom waves.
+
+### Event Behavior
+
+- Scheduled dawn hordes pause while night-only mode is enabled.
+- Manual hordes can still start at night and now give a clear message when attempted during daytime.
+- Hordes that cross dawn remain active for fixed-time dimensions, while Overworld daytime waves stay blocked.
+- Nether, End, and other fixed-time dimensions remain controlled by their existing dimension toggles.
+- Gameplay presets intentionally turn daytime custom waves back on and now say so.
+
+### Fixes
+
+- Replaced the misleading day-3650 night-only workaround with a permanent setting.
+- Clarified command status, dashboard output, config comments, README, store description, and wiki so the master wave switch, permanent night-only mode, and temporary daylight grace are not confused.
+
 ## 2.2.31 (NeoForge 1.21.1) / 1.5.25 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.2.31) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)

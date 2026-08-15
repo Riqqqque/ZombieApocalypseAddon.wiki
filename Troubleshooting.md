@@ -18,6 +18,7 @@ Common causes:
 - spawn interval is too high
 - nearby zombie cap is already full
 - player is in Creative or Spectator
+- `enableDaytimeSpawning` is off while testing during the day
 - `daylightSpawnStartDay` is delaying daytime spawns
 - `maxBlockLightForSpawning` is blocking lit areas
 - `requireOpenSkyForOverworldSpawns` is blocking covered areas
@@ -33,6 +34,7 @@ Quick test settings:
 
 ```mcfunction
 /zdayspawn on
+/zdayspawn daytime true
 /zdayspawn chance 1.0
 /zdayspawn interval 20
 /zdayspawn amount 3
@@ -74,6 +76,8 @@ Check:
 ```
 
 Hordes and blood moons use custom waves. Turn them on first with `/zdayspawn on`, then start or queue the event again. Turning custom waves off intentionally cancels active and queued spawn-pressure events.
+
+If `/zhorde start` says daytime waves are off, either wait until night or run `/zdayspawn daytime true`. Permanent night-only mode intentionally pauses scheduled dawn hordes. `/zbloodmoon` still queues normally during the day and begins at night.
 
 ## Torches Do Not Protect Bases
 
