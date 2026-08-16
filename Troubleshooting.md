@@ -197,6 +197,16 @@ Disable it immediately with:
 
 If it should be enabled but nothing happens, confirm that the start day has been reached, the zombie has a valid target within range, enough zombie-class mobs are inside the crowd radius, and the target is obstructed, covered, or raised. The zombie also needs clearance above it. Riders, passenger carriers, swimmers, lava-bound mobs, and no-AI mobs are intentionally excluded.
 
+If a tower stops below `stacksize`, remember that the value is a maximum. The tower can stop early after reaching the player, when no loose zombie is close enough to the tower base, when the next rider has no clear space, or when the per-player tower limit redirects pressure elsewhere. Check:
+
+```mcfunction
+/za towering stacksize
+/za towering maxperplayer
+/za towering obstacle
+```
+
+If top zombies leave too quickly, raise `/za towering jumpcooldown 20` or use `/za towering jumping off` to keep towers stacked. Version 2.2.35/1.5.29 also fixes brief AI target loss and same-tick jump cascades that could make a valid tower appear to break apart.
+
 ## Server Lag
 
 Use safer values:

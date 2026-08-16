@@ -162,6 +162,13 @@ Examples:
 | `/zscaling` or `/zscaling status` | Shows the current world day, scaling factor, and related systems. |
 | `/zscaling on` | Enables balanced progression from day 3 through day 50. |
 | `/zscaling off` | Disables day-based difficulty progression. |
+| `/zscaling enabled <on/off>` | Compatibility form of the main scaling switch. `on` loads balanced defaults. |
+| `/zscaling startday <0-1000000>` | Sets the first day where scaling begins to rise. |
+| `/zscaling maxday <1-1000000>` | Sets the day where scaling reaches full strength. If it is not later than `startday`, scaling reaches full strength immediately at the start day. |
+| `/zscaling speed <0.0-1.0>` | Sets the full-strength legacy movement-speed bonus. `0.2` means 20%. |
+| `/zscaling health <0-40>` | Sets the full-strength legacy health bonus in health points. Two points equal one heart. |
+| `/zscaling armorchance <0.0-1.0>` | Sets the full-strength armor chance. |
+| `/zscaling weaponchance <0.0-1.0>` | Sets the full-strength weapon chance. |
 
 ## Events
 
@@ -173,11 +180,25 @@ Examples:
 | `/zhorde stop` | Stops the active horde. |
 | `/zhorde` | Shows horde, blood moon, and multiplier state. |
 | `/zhorde status` | Shows horde, blood moon, and multiplier state. |
+| `/zhorde enabled <on/off>` | Compatibility form of the scheduled-horde switch. |
+| `/zhorde interval <1-1000000>` | Sets the number of days between scheduled horde rolls. |
+| `/zhorde chance <0.0-1.0>` | Sets the chance a scheduled horde day starts a horde. |
+| `/zhorde duration <1-10080>` | Sets horde duration in real minutes. `10080` is seven days. |
+| `/zhorde multiplier <1.0-20.0>` | Multiplies horde spawn-wave chance. |
+| `/zhorde amount <1-100>` | Sets zombies attempted per horde wave. |
+| `/zhorde spawninterval <1-200>` | Sets event spawn-check timing in ticks. Shared with blood moons. |
+| `/zhorde notifications <on/off>` | Toggles horde and blood-moon title alerts. |
 | `/zbloodmoon` | Starts a blood moon now if it is night, or queues one for tonight. |
 | `/zbloodmoon on` | Enables random blood moons with balanced night-event and spawn defaults. |
 | `/zbloodmoon off` | Disables random blood moons and clears any active or queued blood moon. |
 | `/zbloodmoon start` | Explicit form of `/zbloodmoon`. |
 | `/zbloodmoon status` | Shows event status. This read-only route is available to all players. |
+| `/zbloodmoon enabled <on/off>` | Compatibility form of the random blood-moon switch. |
+| `/zbloodmoon chance <0.0-1.0>` | Sets the chance each night becomes a blood moon. |
+| `/zbloodmoon multiplier <1.0-50.0>` | Multiplies blood-moon spawn-wave chance. |
+| `/zbloodmoon amount <1-100>` | Sets zombies attempted per blood-moon wave. |
+| `/zbloodmoon spawninterval <1-200>` | Sets event spawn-check timing in ticks. Shared with hordes. |
+| `/zbloodmoon notifications <on/off>` | Toggles horde and blood-moon title alerts. |
 
 Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/zbloodmoon` will explain what to enable if custom waves are off. In night-only mode, scheduled dawn hordes pause and `/zhorde start` must be used at night; blood moons still work normally.
 
@@ -245,7 +266,7 @@ Block breaking is disabled by default. The safe defaults also protect containers
 | `/zblockbreak off` | Disables block breaking. |
 | `/zblockbreak dayone` | Compatibility alias for `/zblockbreak on`. |
 | `/zblockbreak enabled <on/off>` | Compatibility alias for the main feature switch. |
-| `/zblockbreak startday <0-3650>` | Sets the first day zombies may break blocks. |
+| `/zblockbreak startday <0-1000000>` | Sets the first day zombies may break blocks. |
 | `/zblockbreak interval <20-72000>` | Sets ticks between attempts for each zombie. `20` ticks = 1 second. |
 | `/zblockbreak chance <0.0-1.0>` | Sets the chance that a scheduled attempt runs. |
 | `/zblockbreak range <1-4>` | Sets how far ahead a zombie checks. `1` is safest. |
@@ -280,7 +301,7 @@ Block placing is disabled by default. When enabled, zombies can fill a one-block
 | `/zblockplace off` | Disables block placing. |
 | `/zblockplace dayone` | Compatibility alias for `/zblockplace on`. |
 | `/zblockplace enabled <on/off>` | Compatibility alias for the main feature switch. |
-| `/zblockplace startday <0-3650>` | Sets the first day zombies may place blocks. |
+| `/zblockplace startday <0-1000000>` | Sets the first day zombies may place blocks. |
 | `/zblockplace interval <20-72000>` | Sets ticks between attempts for each zombie. `20` ticks = 1 second. |
 | `/zblockplace chance <0.0-1.0>` | Sets the chance that a scheduled attempt runs. |
 | `/zblockplace block <namespace:id>` | Chooses the safe solid block zombies place. |
@@ -309,7 +330,7 @@ Claim and protection mods can cancel the normal Forge/NeoForge block-place event
 
 ## Zombie Towering
 
-Towering is disabled by default. `/ztower on` loads an immediate balanced preset that lets crowded zombie-class mobs form bounded moving passenger stacks toward an obstructed, covered, or raised target. It does not place or break blocks.
+Towering is disabled by default. `/ztower on` loads an immediate balanced preset that lets crowded zombie-class mobs grow the deepest nearby moving passenger stack toward an obstructed, covered, or raised target. It does not place or break blocks.
 
 | Command | What it does |
 |---|---|
@@ -319,13 +340,16 @@ Towering is disabled by default. `/ztower on` loads an immediate balanced preset
 | `/ztower off` | Disables towering and dismounts the addon's loaded stack riders. |
 | `/ztower dayone` | Compatibility alias for `/ztower on`. |
 | `/ztower enabled <on/off>` | Compatibility alias for the main feature switch. |
-| `/ztower startday <0-3650>` | Sets the first day zombies may tower. |
-| `/ztower interval <5-72000>` | Sets ticks between towering checks for each zombie. |
+| `/ztower startday <0-1000000>` | Sets the first day zombies may tower. |
+| `/ztower interval <1-72000>` | Sets ticks between towering checks for each zombie. `1` is every tick and is expensive in large hordes. |
 | `/ztower chance <0.0-1.0>` | Sets the chance that a scheduled check continues. |
 | `/ztower distance <4-128>` | Sets the farthest target distance that permits towering. |
 | `/ztower crowd <1-16>` | Sets how many other nearby zombies are required. |
 | `/ztower radius <0.75-6.0>` | Sets the nearby-crowd search radius. |
-| `/ztower stacksize <2-8>` | Sets the maximum zombies in one vertical stack. |
+| `/ztower stacksize <2-128>` | Sets the maximum zombies in one vertical stack. The 128 safety ceiling protects recursive passenger save/network depth. |
+| `/ztower maxperplayer <0-1000000>` | Sets separate loaded towers allowed to target one player. `0` means unlimited. |
+| `/ztower jumping <on/off>` | Controls whether the top zombie jumps from the tower toward its target. Turn it off to keep towers stacked. |
+| `/ztower jumpcooldown <1-1200>` | Sets ticks between jump attacks from the same tower. Default `10` prevents a whole stack from dismounting together. |
 | `/ztower dismount <1.0-8.0>` | Sets how close the top zombie must be before jumping off toward the target. |
 | `/ztower vertical <0.1-1.0>` | Sets upward velocity when the top zombie dismounts. |
 | `/ztower forward <0.0-0.6>` | Sets target-facing velocity when the top zombie dismounts. |
@@ -341,7 +365,9 @@ Safer example where swarms begin towering on day 30:
 /ztower obstacle on
 ```
 
-The defaults require a valid survival target, two nearby zombie-class mobs, enough block clearance, and an obstacle or raised/covered target. Towers stop at four zombies by default. Only the top zombie dismounts to attack, and disabling the feature safely releases loaded stack riders owned by this addon.
+The defaults require a valid survival target, two nearby zombie-class mobs, enough block clearance, and an obstacle or raised/covered target. Towers stop at four zombies by default, with at most three separate towers targeting each player. New zombies prefer the deepest nearby compatible tower, and the full chain uses the bottom zombie's remembered target so a rider briefly losing its own AI target does not split the stack. Only the top zombie can jump to attack, with a per-tower cooldown between jumps. Disabling the feature safely releases loaded stack riders owned by this addon.
+
+`stacksize` is a maximum, not a guaranteed height. A tower stops growing early when it reaches the target, lacks nearby loose zombies, has no clear space above it, or hits another configured safety rule. Lowering `stacksize` or `maxperplayer` through a command trims extra loaded riders immediately instead of leaving invalid towers behind.
 
 ## Attribute Tuning
 
@@ -354,7 +380,7 @@ Advanced attributes are for fine balancing. If you are new, you can ignore this 
 | `/zattr status` | Shows attribute system status. |
 | `/zattr keys` | Shows key format help. |
 | `/zattr keys all` | Shows every supported numeric and toggle key. |
-| `/zattr get <key>` | Reads any numeric or on/off attribute setting. |
+| `/zattr get <key>` | Reads any numeric or on/off attribute setting. Numeric output includes the exact allowed range. |
 | `/zattr set <key> <value>` | Sets a numeric value. |
 | `/zattr toggle <key> <on/off>` | Changes a supported on/off setting. Turning one on also loads the safe attribute preset and required dependencies. |
 

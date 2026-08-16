@@ -10,9 +10,9 @@ You can use the recommended preset and never touch the advanced settings.
 
 | Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.2.34 | `zombieapocalypseaddon-2.2.34.jar` |
-| NeoForge | 1.20.1 | 1.5.28 | `zombieapocalypseaddon-neoforge-1.20.1-1.5.28.jar` |
-| Forge | 1.20.1 | 1.5.28 | `zombieapocalypseaddon-forge-1.20.1-1.5.28.jar` |
+| NeoForge | 1.21.1 | 2.2.35 | `zombieapocalypseaddon-2.2.35.jar` |
+| NeoForge | 1.20.1 | 1.5.29 | `zombieapocalypseaddon-neoforge-1.20.1-1.5.29.jar` |
+| Forge | 1.20.1 | 1.5.29 | `zombieapocalypseaddon-forge-1.20.1-1.5.29.jar` |
 
 Do not install more than one loader version.
 
@@ -100,7 +100,7 @@ These features are separate and disabled by default:
 /ztower
 ```
 
-Each bare command shows its status. Use `on` to load a balanced immediate preset, `off` to disable and clean up the feature, or `startday <day>` afterward for a grace period. Towering now forms real bounded passenger stacks instead of only making zombies jump. Read the command page before enabling block breaking or placing on an important world.
+Each bare command shows its status. Use `on` to load a balanced immediate preset, `off` to disable and clean up the feature, or `startday <day>` afterward for a grace period. Towering forms real passenger stacks, supports up to 128 zombies per tower, limits separate towers per player, remembers the tower target, and spaces top-zombie jump attacks so the stack does not break apart at once. Read the command page before enabling block breaking or placing on an important world.
 
 ## Config
 

@@ -1,5 +1,30 @@
 # Release Notes
 
+## 2.2.35 (NeoForge 1.21.1) / 1.5.29 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.2.35) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Features
+
+- Raised the configurable tower size from 8 to an engine-safe maximum of 128 zombies.
+- Added `/za towering maxperplayer <count>` to limit separate loaded towers targeting each player; `0` is unlimited.
+- Added `/za towering jumping <on|off>` and `/za towering jumpcooldown <ticks>` for stack-preserving attack control.
+- Added live horde schedule, duration, pressure, and notification commands under `/za events`.
+- Added live blood-moon chance, pressure, interval, and notification commands under `/za bloodmoon`.
+- Added live scaling progression and basic bonus commands under `/za scaling`.
+- Expanded start-day and progression-day settings to support apocalypse days up to 1,000,000.
+
+### Fixes
+
+- Fixed tall towers stopping around three to five zombies because loose zombies could only see supports within 2.5 vertical blocks.
+- Fixed rider AI briefly losing its target and splitting the entire passenger chain.
+- Fixed all remaining riders jumping off during the same tick cycle after the top zombie dismounted.
+- Fixed towers joining nearby stacks that were targeting a different player.
+- Fixed malformed or externally modified passenger chains leaving tagged riders stuck indefinitely.
+- Fixed Forge and NeoForge 1.20.1 tower maintenance and siege-action priority differing from NeoForge 1.21.1.
+- Lowering stack-size, height, or per-player limits now trims loaded towers cleanly instead of breaking the whole chain or leaving invalid state.
+- Advanced attribute commands now show and enforce the exact range for the selected key before saving it.
+
 ## 2.2.34 (NeoForge 1.21.1) / 1.5.28 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.2.34) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)

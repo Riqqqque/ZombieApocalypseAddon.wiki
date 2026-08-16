@@ -201,6 +201,9 @@ zombieToweringMaxTargetDistance = 32
 zombieToweringMinNearbyZombies = 2
 zombieToweringCrowdRadius = 2.25
 zombieToweringMaxStackSize = 4
+zombieToweringMaxTowersPerPlayer = 3
+zombieToweringJumpingEnabled = true
+zombieToweringJumpCooldownTicks = 10
 zombieToweringDismountDistance = 2.75
 zombieToweringVerticalBoost = 0.48
 zombieToweringForwardBoost = 0.18
@@ -208,7 +211,11 @@ zombieToweringMaxHeightAboveTarget = 8
 zombieToweringRequireObstacle = true
 ```
 
-Default `20` ticks means each unstacked zombie checks at most once per second, with checks staggered by entity ID. The chance roll runs before the nearby-entity lookup. A stack still requires a valid target, enough nearby zombie-class mobs, block clearance, and either a collision, barrier, raised target, or covered target. Only the top zombie dismounts toward the target once it is close and high enough.
+Default `20` ticks means each unstacked zombie checks at most once per second, with checks staggered by entity ID. The chance roll runs before the nearby-entity lookup. A stack still requires a valid target, enough nearby zombie-class mobs, block clearance, and either a collision, barrier, raised target, or covered target. Loose zombies prefer the deepest nearby compatible stack and join its actual top, so taller limits can be reached without an increasingly tall entity search. The stack uses its bottom zombie's remembered target through brief AI target loss.
+
+`zombieToweringMaxStackSize` accepts `2-128`. The upper safety limit protects Minecraft's recursive passenger save/network depth. `zombieToweringMaxTowersPerPlayer` limits separate loaded towers targeting one player; `0` means unlimited. `zombieToweringJumpingEnabled = false` keeps zombies stacked. When jumping is enabled, `zombieToweringJumpCooldownTicks` spaces attacks from one tower so the whole chain does not dismount during the same tick cycle.
+
+The stack size is a maximum, not a forced height. A tower can stop early when it reaches the target, runs out of nearby zombies, has no clear block space above it, or reaches another safety rule. Lowering the stack or per-player limit with a command trims loaded towers immediately.
 
 For the safest setup, keep the feature disabled or use a late start day. If enabled, keep the crowd radius small, require at least two nearby zombies, leave the obstacle requirement on, and keep both stack size and height bounded. `/za towering on` loads the balanced immediate preset; use `/za towering startday <day>` afterward if the world needs a grace period.
 
@@ -246,17 +253,17 @@ The mod checks living survival players every interval. Dead, Creative, and Spect
 
 ### Hordes
 
-Hordes are timed events with stronger spawn pressure and bigger waves. They require custom waves to be enabled.
+Hordes are timed events with stronger spawn pressure and bigger waves. They require custom waves to be enabled. The schedule, chance, duration, multiplier, wave amount, event interval, and title notifications can all be changed live under `/za events`.
 
 ### Blood Moons
 
-Blood moons happen at night and raise spawn pressure heavily. They require custom waves to be enabled. If a horde and blood moon overlap, both multipliers apply and the larger configured event wave size is used.
+Blood moons happen at night and raise spawn pressure heavily. They require custom waves to be enabled. Chance, multiplier, wave amount, event interval, and notifications can be changed live under `/za bloodmoon`. If a horde and blood moon overlap, both multipliers apply and the larger configured event wave size is used.
 
 Turning custom waves off cancels active or queued horde and blood-moon pressure. The morning day counter and unrelated systems remain independent.
 
 ### Difficulty Scaling
 
-Scaling makes zombies stronger as the world day increases.
+Scaling makes zombies stronger as the world day increases. `/za scaling` can change the start day, full-strength day, speed, health, armor chance, and weapon chance without editing TOML. Start and full-strength days support values up to `1000000`. If the full-strength day is not later than the start day, scaling becomes 100% immediately at the start day.
 
 ### Advanced Attributes
 
