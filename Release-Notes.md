@@ -1,5 +1,29 @@
 # Release Notes
 
+## 2.2.34 (NeoForge 1.21.1) / 1.5.28 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.2.34) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Features
+
+- Reworked zombie towering into real bounded passenger stacks that move with the bottom zombie.
+- Added maximum stack size and top-zombie dismount distance controls.
+- Added balanced `on` presets for spawning, hordes, blood moons, scaling, attributes, compatibility, block breaking, block placing, and towering.
+- Added direct `on` and `off` commands for event, scaling, statistics, attribute, and compatibility systems.
+- Added subtle color styling to command dashboards, statuses, switches, commands, and warnings.
+- Simplified Tab completion to show `on` and `off`; `true` and `false` remain accepted for old scripts.
+
+### Fixes
+
+- Fixed towering behaving like repeated jumping instead of building a visible stack.
+- Fixed active tower riders remaining mounted after towering was disabled or its day gate changed.
+- Fixed middle stack members dismounting before the top zombie.
+- Fixed quick feature switches inheriting zero chances, impossible spawn distances, or future start days that made an enabled feature appear broken.
+- Fixed detailed horde and blood-moon toggles leaving active or queued event state behind when switched off.
+- Fixed the master custom-spawn switch leaving active or queued event state behind when switched off.
+- Fixed advanced attribute toggle keys bypassing the balanced preset and required dependencies.
+- Clarified command feedback, in-game help, and generated config descriptions for every quick preset and towering value.
+
 ## 2.2.33 (NeoForge 1.21.1) / 1.5.27 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.2.33) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)

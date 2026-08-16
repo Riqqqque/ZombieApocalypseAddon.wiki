@@ -60,6 +60,24 @@ Both forms run the same code. Existing server scripts and command blocks do not 
 
 Presets turn daytime custom waves on and change custom spawning, events, and basic difficulty scaling. They do not enable block breaking, block placing, or towering, and they do not overwrite advanced attribute values.
 
+## Quick Feature Switches
+
+These main `on` commands load a balanced working preset, including required parent settings and an immediate start day where applicable:
+
+```mcfunction
+/za spawn on
+/za events on
+/za bloodmoon on
+/za scaling on
+/za attributes on
+/za breaking on
+/za placing on
+/za towering on
+/za compatibility on
+```
+
+Use the matching `off` command to disable a feature. Old `enabled on`, `dayone`, `true`, and `false` inputs remain accepted for compatibility, but Tab completion shows the simpler `on` and `off` choices.
+
 ## Help Topics
 
 | Command | Topic |
@@ -109,6 +127,8 @@ The defaults are the safest choice for most modpacks. Run `/zcompat status` befo
 |---|---|
 | `/zcompat` | Shows detected supported mods and active safeguards. |
 | `/zcompat status` | Shows the same compatibility status. |
+| `/zcompat on` | Restores the recommended mixed-mod safeguards. |
+| `/zcompat off` | Disables automatic modded-zombie recognition. |
 | `/zcompat modded <on/off>` | Toggles automatic recognition of modded `Zombie` subclasses. |
 | `/zcompat difficulty <on/off>` | Toggles addon difficulty scaling for recognized modded zombies. |
 | `/zcompat ai <on/off>` | Toggles addon block breaking, placing, and towering for recognized modded `Zombie` subclasses. |
@@ -135,17 +155,29 @@ Examples:
 /zday set 10
 ```
 
+## Difficulty Scaling
+
+| Command | What it does |
+|---|---|
+| `/zscaling` or `/zscaling status` | Shows the current world day, scaling factor, and related systems. |
+| `/zscaling on` | Enables balanced progression from day 3 through day 50. |
+| `/zscaling off` | Disables day-based difficulty progression. |
+
 ## Events
 
 | Command | What it does |
 |---|---|
+| `/zhorde on` | Enables scheduled hordes and loads balanced event and spawn dependencies. |
+| `/zhorde off` | Disables scheduled hordes and stops an active horde. |
 | `/zhorde start` | Starts a horde immediately. |
 | `/zhorde stop` | Stops the active horde. |
 | `/zhorde` | Shows horde, blood moon, and multiplier state. |
 | `/zhorde status` | Shows horde, blood moon, and multiplier state. |
 | `/zbloodmoon` | Starts a blood moon now if it is night, or queues one for tonight. |
+| `/zbloodmoon on` | Enables random blood moons with balanced night-event and spawn defaults. |
+| `/zbloodmoon off` | Disables random blood moons and clears any active or queued blood moon. |
 | `/zbloodmoon start` | Explicit form of `/zbloodmoon`. |
-| `/zbloodmoon status` | Shows event status. This route remains admin-only because `/zbloodmoon` is an event-control command. |
+| `/zbloodmoon status` | Shows event status. This read-only route is available to all players. |
 
 Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/zbloodmoon` will explain what to enable if custom waves are off. In night-only mode, scheduled dawn hordes pause and `/zhorde start` must be used at night; blood moons still work normally.
 
@@ -154,6 +186,8 @@ Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/
 | Command | What it does |
 |---|---|
 | `/zstats` | Shows your stats, or server summary from console. |
+| `/zstats on` | Enables kill-stat tracking. Milestone advancements are independent. |
+| `/zstats off` | Pauses kill-stat tracking without deleting saved totals or milestone progress. |
 | `/zstats <player>` | Shows stats for a specific player. |
 | `/zstats all` | Shows server totals. |
 | `/zstats clear` | Admin-only. Clears tracked stats, cooldowns, and milestone advancement progress. |
@@ -165,10 +199,10 @@ Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/
 | `/zdayspawn` | Shows the important custom-spawn settings. |
 | `/zdayspawn status` | Shows the same short status. |
 | `/zdayspawn status all` | Shows every spawn-related toggle and advanced profile state. |
-| `/zdayspawn on` | Enables custom zombie waves. |
+| `/zdayspawn on` | Enables custom day/night waves with the standard safe spawn preset. |
 | `/zdayspawn off` | Stops custom zombie waves and cancels active or queued horde/blood-moon pressure. |
-| `/zdayspawn enabled <on/off>` | Turns custom spawning on or off. Turning it off also cancels spawn-pressure events. |
-| `/zdayspawn daytime <on/off>` | Controls daytime custom waves. `off` is permanent night-only mode; night waves and blood moons continue. |
+| `/zdayspawn enabled <on/off>` | Compatibility alias for the main spawn switch. `on` loads the same standard preset. |
+| `/zdayspawn daytime <on/off>` | Controls daytime custom waves. `on` starts daytime waves immediately; `off` is permanent night-only mode. |
 | `/zdayspawn chance <0.0-1.0>` | Spawn-wave chance each interval. `0.0` means never, `1.0` means every check. |
 | `/zdayspawn interval <ticks>` | Normal spawn check interval. `20` ticks = 1 second. |
 | `/zdayspawn eventinterval <ticks>` | Spawn interval during hordes and blood moons. |
@@ -207,10 +241,10 @@ Block breaking is disabled by default. The safe defaults also protect containers
 |---|---|
 | `/zblockbreak` | Shows all current block-breaking settings. |
 | `/zblockbreak status` | Shows all current block-breaking settings. |
-| `/zblockbreak on` | Enables block breaking while keeping its configured start day. |
+| `/zblockbreak on` | Enables a balanced block-breaking preset immediately with sensitive blocks protected. |
 | `/zblockbreak off` | Disables block breaking. |
-| `/zblockbreak dayone` | Enables block breaking and sets its start day to `0`. |
-| `/zblockbreak enabled <on/off>` | Turns zombie block breaking on or off. |
+| `/zblockbreak dayone` | Compatibility alias for `/zblockbreak on`. |
+| `/zblockbreak enabled <on/off>` | Compatibility alias for the main feature switch. |
 | `/zblockbreak startday <0-3650>` | Sets the first day zombies may break blocks. |
 | `/zblockbreak interval <20-72000>` | Sets ticks between attempts for each zombie. `20` ticks = 1 second. |
 | `/zblockbreak chance <0.0-1.0>` | Sets the chance that a scheduled attempt runs. |
@@ -242,10 +276,10 @@ Block placing is disabled by default. When enabled, zombies can fill a one-block
 |---|---|
 | `/zblockplace` | Shows all current block-placing settings. |
 | `/zblockplace status` | Shows all current block-placing settings. |
-| `/zblockplace on` | Enables block placing while keeping its configured start day. |
+| `/zblockplace on` | Enables a balanced cobblestone step-and-bridge preset immediately. |
 | `/zblockplace off` | Disables block placing. |
-| `/zblockplace dayone` | Enables block placing and sets its start day to `0`. |
-| `/zblockplace enabled <on/off>` | Turns zombie block placing on or off. |
+| `/zblockplace dayone` | Compatibility alias for `/zblockplace on`. |
+| `/zblockplace enabled <on/off>` | Compatibility alias for the main feature switch. |
 | `/zblockplace startday <0-3650>` | Sets the first day zombies may place blocks. |
 | `/zblockplace interval <20-72000>` | Sets ticks between attempts for each zombie. `20` ticks = 1 second. |
 | `/zblockplace chance <0.0-1.0>` | Sets the chance that a scheduled attempt runs. |
@@ -275,24 +309,26 @@ Claim and protection mods can cancel the normal Forge/NeoForge block-place event
 
 ## Zombie Towering
 
-Towering is disabled by default. When enabled, it starts on day 20 and lets crowded zombie-class mobs climb over each other toward an obstructed, covered, or raised target. It does not place or break blocks.
+Towering is disabled by default. `/ztower on` loads an immediate balanced preset that lets crowded zombie-class mobs form bounded moving passenger stacks toward an obstructed, covered, or raised target. It does not place or break blocks.
 
 | Command | What it does |
 |---|---|
 | `/ztower` | Shows all current towering settings. |
 | `/ztower status` | Shows all current towering settings and the active day gate. |
-| `/ztower on` | Enables towering while keeping its configured start day. |
-| `/ztower off` | Disables towering. |
-| `/ztower dayone` | Enables towering and sets its start day to `0`. |
-| `/ztower enabled <on/off>` | Turns zombie towering on or off. |
+| `/ztower on` | Enables real zombie stacks immediately with balanced values. |
+| `/ztower off` | Disables towering and dismounts the addon's loaded stack riders. |
+| `/ztower dayone` | Compatibility alias for `/ztower on`. |
+| `/ztower enabled <on/off>` | Compatibility alias for the main feature switch. |
 | `/ztower startday <0-3650>` | Sets the first day zombies may tower. |
 | `/ztower interval <5-72000>` | Sets ticks between towering checks for each zombie. |
 | `/ztower chance <0.0-1.0>` | Sets the chance that a scheduled check continues. |
 | `/ztower distance <4-128>` | Sets the farthest target distance that permits towering. |
 | `/ztower crowd <1-16>` | Sets how many other nearby zombies are required. |
 | `/ztower radius <0.75-6.0>` | Sets the nearby-crowd search radius. |
-| `/ztower vertical <0.1-1.0>` | Sets upward velocity. |
-| `/ztower forward <0.0-0.6>` | Sets target-facing horizontal velocity. |
+| `/ztower stacksize <2-8>` | Sets the maximum zombies in one vertical stack. |
+| `/ztower dismount <1.0-8.0>` | Sets how close the top zombie must be before jumping off toward the target. |
+| `/ztower vertical <0.1-1.0>` | Sets upward velocity when the top zombie dismounts. |
+| `/ztower forward <0.0-0.6>` | Sets target-facing velocity when the top zombie dismounts. |
 | `/ztower height <1-32>` | Sets the maximum height above the target. |
 | `/ztower obstacle <on/off>` | Requires a collision, barrier, covered target, or raised target. |
 
@@ -305,7 +341,7 @@ Safer example where swarms begin towering on day 30:
 /ztower obstacle on
 ```
 
-The defaults require a valid survival target, two nearby zombie-class mobs, enough block clearance, and an obstacle or raised/covered target. Riding, passenger-carrying, swimming, lava-bound, and no-AI zombies cannot tower.
+The defaults require a valid survival target, two nearby zombie-class mobs, enough block clearance, and an obstacle or raised/covered target. Towers stop at four zombies by default. Only the top zombie dismounts to attack, and disabling the feature safely releases loaded stack riders owned by this addon.
 
 ## Attribute Tuning
 
@@ -313,12 +349,14 @@ Advanced attributes are for fine balancing. If you are new, you can ignore this 
 
 | Command | What it does |
 |---|---|
+| `/zattr on` | Enables advanced attributes with conservative scaling and required dependencies. |
+| `/zattr off` | Disables the advanced attribute pipeline. |
 | `/zattr status` | Shows attribute system status. |
 | `/zattr keys` | Shows key format help. |
 | `/zattr keys all` | Shows every supported numeric and toggle key. |
 | `/zattr get <key>` | Reads any numeric or on/off attribute setting. |
 | `/zattr set <key> <value>` | Sets a numeric value. |
-| `/zattr toggle <key> <on/off>` | Changes a supported on/off setting. |
+| `/zattr toggle <key> <on/off>` | Changes a supported on/off setting. Turning one on also loads the safe attribute preset and required dependencies. |
 
 Simple examples:
 

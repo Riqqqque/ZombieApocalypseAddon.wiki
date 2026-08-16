@@ -26,6 +26,8 @@ Presets turn daytime custom waves on and change spawning, events, and basic scal
 
 Check the result with `/za status`.
 
+Individual feature switches also load usable defaults. For example, `/za towering on` starts a balanced four-zombie stack system immediately, while `/za events on`, `/za scaling on`, and the other top-level `on` commands repair required dependencies automatically.
+
 ## What to Edit First
 
 Normal servers should focus on these sections:
@@ -186,7 +188,7 @@ For the safest setup, keep the lifetime limit low, require a target and obstacle
 
 ### Zombie Towering
 
-Towering is separate from block placing and block breaking. It is disabled by default and only changes zombie movement.
+Towering is separate from block placing and block breaking. It is disabled by default and uses Minecraft's passenger system to form real moving zombie stacks without changing blocks.
 
 The settings are under `[towering]`:
 
@@ -198,15 +200,17 @@ zombieToweringChance = 0.45
 zombieToweringMaxTargetDistance = 32
 zombieToweringMinNearbyZombies = 2
 zombieToweringCrowdRadius = 2.25
+zombieToweringMaxStackSize = 4
+zombieToweringDismountDistance = 2.75
 zombieToweringVerticalBoost = 0.48
 zombieToweringForwardBoost = 0.18
 zombieToweringMaxHeightAboveTarget = 8
 zombieToweringRequireObstacle = true
 ```
 
-Default `20` ticks means each zombie checks at most once per second, with checks staggered by entity ID. The chance roll runs before the nearby-entity lookup. A successful boost still requires a valid target, enough nearby zombie-class mobs, block clearance, and either a collision, barrier, raised target, or covered target.
+Default `20` ticks means each unstacked zombie checks at most once per second, with checks staggered by entity ID. The chance roll runs before the nearby-entity lookup. A stack still requires a valid target, enough nearby zombie-class mobs, block clearance, and either a collision, barrier, raised target, or covered target. Only the top zombie dismounts toward the target once it is close and high enough.
 
-For the safest setup, keep the feature disabled or use a late start day. If enabled, keep the crowd radius small, require at least two nearby zombies, leave the obstacle requirement on, and keep the height limit bounded.
+For the safest setup, keep the feature disabled or use a late start day. If enabled, keep the crowd radius small, require at least two nearby zombies, leave the obstacle requirement on, and keep both stack size and height bounded. `/za towering on` loads the balanced immediate preset; use `/za towering startday <day>` afterward if the world needs a grace period.
 
 ### Reduce Lag
 

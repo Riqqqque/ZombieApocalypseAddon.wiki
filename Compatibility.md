@@ -61,7 +61,7 @@ The addon fires the official loader spawn-placement, position, and finalization 
 
 Block breaking and placing also use the official mob-griefing and loader protection hooks so claim or protection mods can reject changes.
 
-No-AI zombies never run the addon's optional siege behavior. When breaking, placing, and towering are enabled together, one zombie can complete at most one of those actions in the same tick, which prevents stacked movement and world changes.
+No-AI zombies never start the addon's optional siege behavior. When breaking, placing, and towering are enabled together, one zombie can complete at most one addon action in the same tick. Existing addon-owned tower riders are still maintained or safely released when settings change.
 
 ## Add An Unusual Zombie
 
