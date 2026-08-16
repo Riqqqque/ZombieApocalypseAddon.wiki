@@ -1,5 +1,22 @@
 # Release Notes
 
+## 2.2.37 (NeoForge 1.21.1) / 1.5.31 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.2.37) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Features
+
+- Added `/za towering pace <ticks>` as the clearer name for tower growth, safe-dismount, and jump timing. The old `jumpcooldown` command still works.
+- Tower growth and separation now happen at a steady configurable pace instead of several zombies changing the stack together.
+
+### Fixes
+
+- Fixed zombie crowds forming towers during ordinary flat-ground combat or because a running player briefly jumped.
+- Fixed riders being mounted into ceilings or released inside floors by validating the exact passenger position for each supported Minecraft version.
+- Fixed towers clipping through terrain after the bottom zombie was pushed into a block; the tower now moves to safe ground or separates safely.
+- Fixed path checks running every tick for active towers; reachable-ground checks are staggered and use a cheap clear-route fast path.
+- Smart dismounting now waits for the target to remain reachable and finds a collision-free supported position before releasing each rider.
+
 ## 2.2.36 (NeoForge 1.21.1) / 1.5.30 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.2.36) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)

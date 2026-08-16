@@ -330,7 +330,7 @@ Claim and protection mods can cancel the normal Forge/NeoForge block-place event
 
 ## Zombie Towering
 
-Towering is disabled by default. `/ztower on` loads a smart immediate preset that lets crowded zombie-class mobs form moving passenger stacks toward an obstructed, covered, or raised target. The stack follows the target's block height and returns to normal gradually when the target is back on reachable ground. It does not place or break blocks.
+Towering is disabled by default. `/ztower on` loads a smart immediate preset that lets crowded zombie-class mobs form moving passenger stacks when a raised target or genuinely blocked route makes climbing useful. Ordinary flat-ground combat and normal player jumps do not trigger towers. The stack follows the target's block height and returns to normal gradually using safe floor positions when the target stays reachable. It does not place or break blocks.
 
 | Command | What it does |
 |---|---|
@@ -351,14 +351,15 @@ Towering is disabled by default. `/ztower on` loads a smart immediate preset tha
 | `/ztower maxperplayer <0-1000000>` | Sets separate loaded towers allowed to target one player. `0` means unlimited. |
 | `/ztower dynamic <on/off>` | Uses the target's block Y level as the normal height limit. |
 | `/ztower offset <0-128>` | Adds block levels above the target while dynamic height is on. Default is `1`. |
-| `/ztower smartdismount <on/off>` | Releases one top rider at a time when the target returns to reachable ground. |
+| `/ztower smartdismount <on/off>` | Moves one top rider at a time to collision-free nearby ground after the target stays reachable. |
 | `/ztower jumping <on/off>` | Controls optional top-zombie jump attacks. Normal and unlimited presets leave this off. |
-| `/ztower jumpcooldown <1-1200>` | Sets ticks between jump attacks from the same tower. Default `10` prevents a whole stack from dismounting together. |
+| `/ztower pace <1-1200>` | Sets ticks between growth, safe dismounts, and jump attacks for one tower. Default is `10`. |
+| `/ztower jumpcooldown <1-1200>` | Compatibility alias for `/ztower pace`. |
 | `/ztower dismount <1.0-8.0>` | Sets how close the top zombie must be before jumping off toward the target. |
 | `/ztower vertical <0.1-1.0>` | Sets upward velocity when the top zombie dismounts. |
 | `/ztower forward <0.0-0.6>` | Sets target-facing velocity when the top zombie dismounts. |
 | `/ztower height <0-1000000>` | Sets the fallback height above the target when dynamic mode is off. `0` is unlimited. |
-| `/ztower obstacle <on/off>` | Requires a collision, barrier, covered target, or raised target. |
+| `/ztower obstacle <on/off>` | When on, requires a meaningfully raised target or a blocked normal route. Turn it off only to allow flat-ground towers. |
 
 Safer example where swarms begin towering on day 30:
 
@@ -369,7 +370,7 @@ Safer example where swarms begin towering on day 30:
 /ztower obstacle on
 ```
 
-The defaults require a valid survival target, two nearby zombie-class mobs, enough block clearance, and an obstacle or raised/covered target. The count cap is unlimited, but dynamic height stops the top at the target's block Y level plus one. At most three separate towers target each player. New zombies prefer the deepest compatible tower, and the full chain remembers the bottom zombie's target through brief AI target loss. When climbing is no longer useful, one rider dismounts every 10 ticks with zero upward launch velocity. Disabling the feature safely releases all loaded stack riders owned by this addon.
+The defaults require a valid survival target, two nearby zombie-class mobs, safe rider clearance, and either meaningful elevation or a route zombies cannot navigate normally. The count cap is unlimited, but dynamic height stops the top at the target's block Y level plus one. At most three separate towers target each player. New zombies prefer the deepest compatible tower, and the full chain remembers the bottom zombie's target through brief AI target loss. When climbing is no longer useful, one rider moves to nearby safe ground at each configured pace interval. Unsafe floor and ceiling positions are rejected. Disabling the feature safely releases all loaded stack riders owned by this addon.
 
 `stacksize` is only a count limit. Dynamic height, nearby zombie supply, block clearance, target state, and per-player limits can stop a tower earlier. `/ztower stacksize 0` keeps dynamic height; `/ztower unlimited` also removes the height cap and automatic collapse. Lowering a finite stack or per-player limit trims extra loaded riders immediately.
 

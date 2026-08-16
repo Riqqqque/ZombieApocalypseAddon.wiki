@@ -195,7 +195,9 @@ Disable it immediately with:
 /ztower off
 ```
 
-If it should be enabled but nothing happens, confirm that the start day has been reached, the zombie has a valid target within range, enough zombie-class mobs are inside the crowd radius, and the target is obstructed, covered, or raised. The zombie also needs clearance above it. Riders, passenger carriers, swimmers, lava-bound mobs, and no-AI mobs are intentionally excluded.
+If it should be enabled but nothing happens, confirm that the start day has been reached, the zombie has a valid target within range, enough zombie-class mobs are inside the crowd radius, and the target is meaningfully raised or the normal route is genuinely blocked. The zombie also needs collision-free rider space. Riders, passenger carriers, swimmers, lava-bound mobs, and no-AI mobs are intentionally excluded.
+
+With `/za towering obstacle on`, zombies should not stack around a player fighting or running on normal flat ground. A normal jump is ignored. Use `/za towering obstacle off` only if you deliberately want towers to form without a useful obstacle.
 
 If a tower stops below `stacksize`, remember that the value is a maximum. The tower can stop early after reaching the player, when no loose zombie is close enough to the tower base, when the next rider has no clear space, or when the per-player tower limit redirects pressure elsewhere. Check:
 
@@ -209,7 +211,7 @@ If a tower stops below `stacksize`, remember that the value is a maximum. The to
 
 The normal preset stops at the player's block Y level plus one even when `stacksize` is `0`, because `0` removes only the count cap. Use `/za towering dynamic off` plus a finite `/za towering height <blocks>` for a fixed height, or `/za towering unlimited` for no configured count or height cap.
 
-If a tower should remain assembled after the player returns to ground, use `/za towering smartdismount off`. If top zombies leap to attack, use `/za towering jumping off`; jump attacks are already off in the normal preset. Version 2.2.36/1.5.30 removes inherited hit velocity from every addon dismount, so hitting the stack cannot launch its riders.
+If a tower should remain assembled after the player returns to ground, use `/za towering smartdismount off`. If top zombies leap to attack, use `/za towering jumping off`; jump attacks are already off in the normal preset. Version 2.2.37/1.5.31 validates exact mount positions, waits for stable reachable ground, and finds a safe supported dismount location, so riders are not dropped into floors or ceilings. Use `/za towering pace <ticks>` to make growth and separation calmer or faster.
 
 ## Server Lag
 

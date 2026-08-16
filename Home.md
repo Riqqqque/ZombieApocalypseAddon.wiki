@@ -10,9 +10,9 @@ You can use the recommended preset and never touch the advanced settings.
 
 | Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.2.36 | `zombieapocalypseaddon-2.2.36.jar` |
-| NeoForge | 1.20.1 | 1.5.30 | `zombieapocalypseaddon-neoforge-1.20.1-1.5.30.jar` |
-| Forge | 1.20.1 | 1.5.30 | `zombieapocalypseaddon-forge-1.20.1-1.5.30.jar` |
+| NeoForge | 1.21.1 | 2.2.37 | `zombieapocalypseaddon-2.2.37.jar` |
+| NeoForge | 1.20.1 | 1.5.31 | `zombieapocalypseaddon-neoforge-1.20.1-1.5.31.jar` |
+| Forge | 1.20.1 | 1.5.31 | `zombieapocalypseaddon-forge-1.20.1-1.5.31.jar` |
 
 Do not install more than one loader version.
 
@@ -100,7 +100,7 @@ These features are separate and disabled by default:
 /ztower
 ```
 
-Each bare command shows its status. Use `on` to load a balanced immediate preset, `off` to disable and clean up the feature, or `startday <day>` afterward for a grace period. Smart towers follow the target's block height, dismount gradually on reachable ground, and discard inherited hit velocity. `/za towering unlimited` is available for intentionally unrestricted passenger chains. Read the command page before enabling destructive or unlimited behavior on an important world.
+Each bare command shows its status. Use `on` to load a balanced immediate preset, `off` to disable and clean up the feature, or `startday <day>` afterward for a grace period. Smart towers ignore ordinary ground combat and normal jumps, follow genuinely raised or blocked targets, and separate gradually onto safe floor positions when climbing is no longer useful. `/za towering unlimited` is available for intentionally unrestricted passenger chains. Read the command page before enabling destructive or unlimited behavior on an important world.
 
 ## Config
 
