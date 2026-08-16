@@ -330,15 +330,16 @@ Claim and protection mods can cancel the normal Forge/NeoForge block-place event
 
 ## Zombie Towering
 
-Towering is disabled by default. `/ztower on` loads an immediate balanced preset that lets crowded zombie-class mobs grow the deepest nearby moving passenger stack toward an obstructed, covered, or raised target. It does not place or break blocks.
+Towering is disabled by default. `/ztower on` loads a smart immediate preset that lets crowded zombie-class mobs form moving passenger stacks toward an obstructed, covered, or raised target. The stack follows the target's block height and returns to normal gradually when the target is back on reachable ground. It does not place or break blocks.
 
 | Command | What it does |
 |---|---|
 | `/ztower` | Shows all current towering settings. |
 | `/ztower status` | Shows all current towering settings and the active day gate. |
-| `/ztower on` | Enables real zombie stacks immediately with balanced values. |
+| `/ztower on` | Enables smart zombie stacks immediately. The default target is the player's block Y level plus one. |
 | `/ztower off` | Disables towering and dismounts the addon's loaded stack riders. |
 | `/ztower dayone` | Compatibility alias for `/ztower on`. |
+| `/ztower unlimited` | Enables unrestricted count and height, and disables smart collapse and jump attacks. Use carefully. |
 | `/ztower enabled <on/off>` | Compatibility alias for the main feature switch. |
 | `/ztower startday <0-1000000>` | Sets the first day zombies may tower. |
 | `/ztower interval <1-72000>` | Sets ticks between towering checks for each zombie. `1` is every tick and is expensive in large hordes. |
@@ -346,14 +347,17 @@ Towering is disabled by default. `/ztower on` loads an immediate balanced preset
 | `/ztower distance <4-128>` | Sets the farthest target distance that permits towering. |
 | `/ztower crowd <1-16>` | Sets how many other nearby zombies are required. |
 | `/ztower radius <0.75-6.0>` | Sets the nearby-crowd search radius. |
-| `/ztower stacksize <2-128>` | Sets the maximum zombies in one vertical stack. The 128 safety ceiling protects recursive passenger save/network depth. |
+| `/ztower stacksize <0-1000000>` | Sets the zombie-count cap. `0` is unlimited and `1` prevents a stack. Dynamic height still applies. |
 | `/ztower maxperplayer <0-1000000>` | Sets separate loaded towers allowed to target one player. `0` means unlimited. |
-| `/ztower jumping <on/off>` | Controls whether the top zombie jumps from the tower toward its target. Turn it off to keep towers stacked. |
+| `/ztower dynamic <on/off>` | Uses the target's block Y level as the normal height limit. |
+| `/ztower offset <0-128>` | Adds block levels above the target while dynamic height is on. Default is `1`. |
+| `/ztower smartdismount <on/off>` | Releases one top rider at a time when the target returns to reachable ground. |
+| `/ztower jumping <on/off>` | Controls optional top-zombie jump attacks. Normal and unlimited presets leave this off. |
 | `/ztower jumpcooldown <1-1200>` | Sets ticks between jump attacks from the same tower. Default `10` prevents a whole stack from dismounting together. |
 | `/ztower dismount <1.0-8.0>` | Sets how close the top zombie must be before jumping off toward the target. |
 | `/ztower vertical <0.1-1.0>` | Sets upward velocity when the top zombie dismounts. |
 | `/ztower forward <0.0-0.6>` | Sets target-facing velocity when the top zombie dismounts. |
-| `/ztower height <1-32>` | Sets the maximum height above the target. |
+| `/ztower height <0-1000000>` | Sets the fallback height above the target when dynamic mode is off. `0` is unlimited. |
 | `/ztower obstacle <on/off>` | Requires a collision, barrier, covered target, or raised target. |
 
 Safer example where swarms begin towering on day 30:
@@ -365,9 +369,9 @@ Safer example where swarms begin towering on day 30:
 /ztower obstacle on
 ```
 
-The defaults require a valid survival target, two nearby zombie-class mobs, enough block clearance, and an obstacle or raised/covered target. Towers stop at four zombies by default, with at most three separate towers targeting each player. New zombies prefer the deepest nearby compatible tower, and the full chain uses the bottom zombie's remembered target so a rider briefly losing its own AI target does not split the stack. Only the top zombie can jump to attack, with a per-tower cooldown between jumps. Disabling the feature safely releases loaded stack riders owned by this addon.
+The defaults require a valid survival target, two nearby zombie-class mobs, enough block clearance, and an obstacle or raised/covered target. The count cap is unlimited, but dynamic height stops the top at the target's block Y level plus one. At most three separate towers target each player. New zombies prefer the deepest compatible tower, and the full chain remembers the bottom zombie's target through brief AI target loss. When climbing is no longer useful, one rider dismounts every 10 ticks with zero upward launch velocity. Disabling the feature safely releases all loaded stack riders owned by this addon.
 
-`stacksize` is a maximum, not a guaranteed height. A tower stops growing early when it reaches the target, lacks nearby loose zombies, has no clear space above it, or hits another configured safety rule. Lowering `stacksize` or `maxperplayer` through a command trims extra loaded riders immediately instead of leaving invalid towers behind.
+`stacksize` is only a count limit. Dynamic height, nearby zombie supply, block clearance, target state, and per-player limits can stop a tower earlier. `/ztower stacksize 0` keeps dynamic height; `/ztower unlimited` also removes the height cap and automatic collapse. Lowering a finite stack or per-player limit trims extra loaded riders immediately.
 
 ## Attribute Tuning
 

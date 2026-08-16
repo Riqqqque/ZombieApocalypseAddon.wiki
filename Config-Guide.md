@@ -26,7 +26,7 @@ Presets turn daytime custom waves on and change spawning, events, and basic scal
 
 Check the result with `/za status`.
 
-Individual feature switches also load usable defaults. For example, `/za towering on` starts a balanced four-zombie stack system immediately, while `/za events on`, `/za scaling on`, and the other top-level `on` commands repair required dependencies automatically.
+Individual feature switches also load usable defaults. For example, `/za towering on` starts a smart target-height stack system immediately, while `/za events on`, `/za scaling on`, and the other top-level `on` commands repair required dependencies automatically.
 
 ## What to Edit First
 
@@ -200,9 +200,12 @@ zombieToweringChance = 0.45
 zombieToweringMaxTargetDistance = 32
 zombieToweringMinNearbyZombies = 2
 zombieToweringCrowdRadius = 2.25
-zombieToweringMaxStackSize = 4
+zombieToweringMaxStackSize = 0
 zombieToweringMaxTowersPerPlayer = 3
-zombieToweringJumpingEnabled = true
+zombieToweringDynamicHeightEnabled = true
+zombieToweringTargetHeightOffset = 1
+zombieToweringSmartDismountEnabled = true
+zombieToweringJumpingEnabled = false
 zombieToweringJumpCooldownTicks = 10
 zombieToweringDismountDistance = 2.75
 zombieToweringVerticalBoost = 0.48
@@ -213,11 +216,11 @@ zombieToweringRequireObstacle = true
 
 Default `20` ticks means each unstacked zombie checks at most once per second, with checks staggered by entity ID. The chance roll runs before the nearby-entity lookup. A stack still requires a valid target, enough nearby zombie-class mobs, block clearance, and either a collision, barrier, raised target, or covered target. Loose zombies prefer the deepest nearby compatible stack and join its actual top, so taller limits can be reached without an increasingly tall entity search. The stack uses its bottom zombie's remembered target through brief AI target loss.
 
-`zombieToweringMaxStackSize` accepts `2-128`. The upper safety limit protects Minecraft's recursive passenger save/network depth. `zombieToweringMaxTowersPerPlayer` limits separate loaded towers targeting one player; `0` means unlimited. `zombieToweringJumpingEnabled = false` keeps zombies stacked. When jumping is enabled, `zombieToweringJumpCooldownTicks` spaces attacks from one tower so the whole chain does not dismount during the same tick cycle.
+`zombieToweringMaxStackSize` accepts `0-1000000`. `0` means no zombie-count cap and `1` prevents a stack. The default remains bounded by `zombieToweringDynamicHeightEnabled`: the top may reach the target's block Y level plus `zombieToweringTargetHeightOffset`. `zombieToweringMaxTowersPerPlayer` limits separate towers per player; `0` means unlimited.
 
-The stack size is a maximum, not a forced height. A tower can stop early when it reaches the target, runs out of nearby zombies, has no clear block space above it, or reaches another safety rule. Lowering the stack or per-player limit with a command trims loaded towers immediately.
+`zombieToweringSmartDismountEnabled` gradually releases top riders when the target is grounded, visible, and reachable without a wall. Each release discards inherited knockback and adds no upward velocity. Optional jump attacks are off by default; when enabled, their configured motion also replaces inherited hit velocity instead of adding to it.
 
-For the safest setup, keep the feature disabled or use a late start day. If enabled, keep the crowd radius small, require at least two nearby zombies, leave the obstacle requirement on, and keep both stack size and height bounded. `/za towering on` loads the balanced immediate preset; use `/za towering startday <day>` afterward if the world needs a grace period.
+When dynamic height is off, `zombieToweringMaxHeightAboveTarget` is the fallback height cap; `0` removes it. `/za towering unlimited` sets count and fallback height to `0`, disables dynamic height and smart collapse, and leaves jump attacks off. Minecraft passenger chains become expensive when extremely tall, so unrestricted mode is an expert option. For normal play, use `/za towering on` and change only the start day or per-player tower cap.
 
 ### Reduce Lag
 
@@ -277,6 +280,8 @@ The attribute system lets you tune health, attack, speed, armor, follow range, a
 
 - `true` means zombies do not burn in sunlight.
 - `false` means zombies burn like vanilla.
+
+Sunlight protection is applied after vanilla's sun check so exposed tower riders do not briefly appear on fire. Fire from lava, campfires, projectiles, and players is still allowed.
 
 ### Extra Drops
 

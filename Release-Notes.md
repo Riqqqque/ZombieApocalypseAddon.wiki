@@ -1,5 +1,23 @@
 # Release Notes
 
+## 2.2.36 (NeoForge 1.21.1) / 1.5.30 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.2.36) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Features
+
+- Towering now uses a smart default height that follows the target's block Y level plus one.
+- Added gradual smart dismounting when the target returns to visible, reachable ground.
+- Added `/za towering unlimited`, `/za towering dynamic`, `/za towering offset`, and `/za towering smartdismount` controls.
+- Tower count and fallback height settings now accept `0` for intentionally unlimited towers.
+
+### Fixes
+
+- Fixed tower riders inheriting hit or knockback velocity and launching when they reached the player.
+- Fixed overlapping jump dismounts and made optional jump attacks replace inherited motion instead of adding to it.
+- Fixed height changes dropping several riders at once instead of returning them to normal gradually.
+- Fixed exposed tower riders briefly appearing to burn when sunlight immunity was enabled, without suppressing external fire.
+
 ## 2.2.35 (NeoForge 1.21.1) / 1.5.29 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.2.35) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)

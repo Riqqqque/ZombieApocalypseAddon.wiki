@@ -202,10 +202,14 @@ If a tower stops below `stacksize`, remember that the value is a maximum. The to
 ```mcfunction
 /za towering stacksize
 /za towering maxperplayer
+/za towering dynamic
+/za towering offset
 /za towering obstacle
 ```
 
-If top zombies leave too quickly, raise `/za towering jumpcooldown 20` or use `/za towering jumping off` to keep towers stacked. Version 2.2.35/1.5.29 also fixes brief AI target loss and same-tick jump cascades that could make a valid tower appear to break apart.
+The normal preset stops at the player's block Y level plus one even when `stacksize` is `0`, because `0` removes only the count cap. Use `/za towering dynamic off` plus a finite `/za towering height <blocks>` for a fixed height, or `/za towering unlimited` for no configured count or height cap.
+
+If a tower should remain assembled after the player returns to ground, use `/za towering smartdismount off`. If top zombies leap to attack, use `/za towering jumping off`; jump attacks are already off in the normal preset. Version 2.2.36/1.5.30 removes inherited hit velocity from every addon dismount, so hitting the stack cannot launch its riders.
 
 ## Server Lag
 
