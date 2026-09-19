@@ -10,9 +10,9 @@ You can use the recommended preset and never touch the advanced settings.
 
 | Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.2.37 | `zombieapocalypseaddon-2.2.37.jar` |
-| NeoForge | 1.20.1 | 1.5.31 | `zombieapocalypseaddon-neoforge-1.20.1-1.5.31.jar` |
-| Forge | 1.20.1 | 1.5.31 | `zombieapocalypseaddon-forge-1.20.1-1.5.31.jar` |
+| NeoForge | 1.21.1 | 2.3.0 | `zombieapocalypseaddon-2.3.0.jar` |
+| NeoForge | 1.20.1 | 1.6.0 | `zombieapocalypseaddon-neoforge-1.20.1-1.6.0.jar` |
+| Forge | 1.20.1 | 1.6.0 | `zombieapocalypseaddon-forge-1.20.1-1.6.0.jar` |
 
 Do not install more than one loader version.
 

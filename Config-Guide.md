@@ -81,7 +81,7 @@ Use:
 enableDaytimeSpawning = false
 ```
 
-This permanently blocks the addon's custom waves during daytime in the Overworld and other dimensions with a normal day/night cycle. Normal night waves and blood moons still work. Scheduled dawn hordes pause, and manual hordes can only be started at night. The Nether, End, and other fixed-time dimensions still use `netherSpawning` and `endSpawning`.
+This permanently blocks the addon's custom waves during daytime in the Overworld and other dimensions with a normal day/night cycle. Normal night waves and blood moons still work. Scheduled dawn hordes pause, and manual hordes can only be started at night. Set `hordeStartsAtDusk = true` in `[horde]` to keep scheduled hordes running in night-only mode; they roll at dusk and arrive as night begins. The Nether, End, and other fixed-time dimensions still use `netherSpawning` and `endSpawning`.
 
 The matching live command is:
 
@@ -258,7 +258,7 @@ The mod checks living survival players every interval. Dead, Creative, and Spect
 
 ### Hordes
 
-Hordes are timed events with stronger spawn pressure and bigger waves. They require custom waves to be enabled. The schedule, chance, duration, multiplier, wave amount, event interval, and title notifications can all be changed live under `/za events`.
+Hordes are timed events with stronger spawn pressure and bigger waves. They require custom waves to be enabled. The schedule, chance, duration, multiplier, wave amount, event interval, and title notifications can all be changed live under `/za events`. Scheduled hordes roll at dawn by default; set `hordeStartsAtDusk = true` or run `/za events dusk on` to roll at dusk instead.
 
 ### Blood Moons
 

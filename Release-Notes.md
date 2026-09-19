@@ -1,5 +1,20 @@
 # Release Notes
 
+## 2.3.0 (NeoForge 1.21.1) / 1.6.0 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.3.0) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Features
+
+- Scheduled hordes can now roll their start chance at dusk instead of dawn. Enable it with `/za events dusk on`, `/zhorde dusk on`, or `hordeStartsAtDusk = true` in `[horde]`.
+- Dusk-start hordes also work in night-only mode (`/za spawn daytime off`), so servers that keep daytime waves disabled can still run scheduled hordes that arrive as night begins.
+- `/zhorde status` now shows whether scheduled hordes roll at dawn or dusk, and no longer reports dusk hordes as paused by night-only mode.
+
+### Fixes
+
+- Fixed the Forge 1.20.1 `/zscaling` output missing the progression window and full-strength armor and weapon chances that the NeoForge version already reported.
+- Scheduled hordes that start outside the morning window now show the HORDE INCOMING title instead of starting silently.
+
 ## 2.2.37 (NeoForge 1.21.1) / 1.5.31 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.2.37) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)

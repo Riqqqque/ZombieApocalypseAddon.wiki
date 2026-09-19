@@ -183,6 +183,7 @@ Examples:
 | `/zhorde enabled <on/off>` | Compatibility form of the scheduled-horde switch. |
 | `/zhorde interval <1-1000000>` | Sets the number of days between scheduled horde rolls. |
 | `/zhorde chance <0.0-1.0>` | Sets the chance a scheduled horde day starts a horde. |
+| `/zhorde dusk <on/off>` | Moves the scheduled horde roll from dawn to dusk so hordes arrive with nightfall. Dusk hordes still run in night-only mode. |
 | `/zhorde duration <1-10080>` | Sets horde duration in real minutes. `10080` is seven days. |
 | `/zhorde multiplier <1.0-20.0>` | Multiplies horde spawn-wave chance. |
 | `/zhorde amount <1-100>` | Sets zombies attempted per horde wave. |
@@ -200,7 +201,7 @@ Examples:
 | `/zbloodmoon spawninterval <1-200>` | Sets event spawn-check timing in ticks. Shared with hordes. |
 | `/zbloodmoon notifications <on/off>` | Toggles horde and blood-moon title alerts. |
 
-Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/zbloodmoon` will explain what to enable if custom waves are off. In night-only mode, scheduled dawn hordes pause and `/zhorde start` must be used at night; blood moons still work normally.
+Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/zbloodmoon` will explain what to enable if custom waves are off. In night-only mode, scheduled dawn hordes pause and `/zhorde start` must be used at night; blood moons still work normally. Enable `/zhorde dusk on` to let scheduled hordes roll at dusk even while daytime waves are off.
 
 ## Stats
 
