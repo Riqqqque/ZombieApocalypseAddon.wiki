@@ -1,5 +1,23 @@
 # Release Notes
 
+## 2.4.0 (NeoForge 1.21.1) / 1.7.0 (Forge and NeoForge 1.20.1)
+
+### Features
+
+- Added optional animal hunting, disabled by default. Enable it with `/za hunt on`, `/zhunt on`, or `enableAnimalHunting = true` in `[animalhunting]`. Zombies hunt animals, seek dropped meat from the `zombieapocalypseaddon:zombie_food` item tag, heal from it, and convert surplus nutrition into permanent bonus max health.
+- Fed zombies can persist, drop extra loot-table rolls scaled by gained health, and promote to leaders that call reinforcements and break doors. Each behavior has its own toggle.
+- Hunt pressure is bounded by a per-zombie cooldown plus per-zombie and per-dimension daily kill caps. `alwaysHunting` removes the hunger motivation check; `berserkerHunting` also ignores cooldowns and caps.
+- Horses killed by zombies can rise as zombie horses that keep their name, owner, saddle, and gear — always on Hard difficulty and half the time on Normal. Tamed horses are protected unless `zombifyTamedHorses` is on, and idle zombies can ride zombie horses with `rideZombieHorses`.
+- Added `/zhunt` (`/za hunt`) with a status page and live controls for every hunting setting, plus `/za help hunt` for examples.
+- Datapacks can shape hunting with the `zombie_food` item tag and the `zombie_hunt_target` / `never_zombie_hunt_target` entity tags, including non-animal targets. The `additionalHuntTargets` and `excludedHuntTargets` config lists do the same without a datapack.
+- Hunt AI respects the existing compatibility system: zombies tagged `externally_managed_ai` or owned by supported AI mods are left alone.
+
+### Fixes
+
+- The `/za` dashboard no longer reports dusk-mode hordes as paused during daytime.
+- `/zdayspawn daytime off` now reports that scheduled dusk hordes keep working when dusk mode is enabled.
+- Sun-burn tracking no longer runs sky and light lookups for zombies that are already burning or for non-sun fire damage.
+
 ## 2.3.0 (NeoForge 1.21.1) / 1.6.0 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.3.0) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)

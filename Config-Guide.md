@@ -224,6 +224,50 @@ Default `20` ticks means each unstacked zombie checks at most once per second, w
 
 When dynamic height is off, `zombieToweringMaxHeightAboveTarget` is the fallback height cap; `0` removes it. `/za towering unlimited` sets count and fallback height to `0`, disables dynamic height and smart collapse, and leaves jump attacks off. Minecraft passenger chains become expensive when extremely tall, so unrestricted mode is an expert option. For normal play, use `/za towering on` and change only the start day or per-player tower cap.
 
+### Animal Hunting
+
+Animal hunting is disabled by default. The whole system sits under `[animalhunting]` and stays off until `enableAnimalHunting = true`. `/za hunt on` toggles it in game.
+
+```toml
+enableAnimalHunting = false
+huntBabies = false
+alwaysHunting = false
+berserkerHunting = false
+huntStartDay = 0
+huntCooldownTicks = 1200
+huntCapPerZombiePerDay = 10
+huntCapPerLevelPerDay = 20
+huntFollowDistanceFactor = 1.0
+eatDroppedFood = true
+eatCooldownTicks = 40
+healthPerNutrition = 1
+feedingMaxHealthBoost = 20
+feedingMaxHealthBoostHardBonus = 20
+rottenFleshGivesResistance = true
+foodCombatLockTicks = 100
+foodCombatLockDistance = 8.0
+persistentAfterEating = false
+fedZombiesDropExtraLoot = false
+extraLootHealthRatio = 1.0
+fedZombiesBecomeLeaders = true
+zombifyHorses = false
+zombifyTamedHorses = false
+rideZombieHorses = false
+neverHuntZombieHorses = true
+additionalHuntTargets = ""
+excludedHuntTargets = ""
+```
+
+Hunting is motivation-based: a zombie hunts while injured by more than one heart or still below its feeding health cap. `alwaysHunting` removes the motivation check, and `berserkerHunting` additionally removes the cooldown and both daily caps. `huntCapPerZombiePerDay` and `huntCapPerLevelPerDay` use `0` for no cap.
+
+Dropped-meat eating is the growth loop. Zombies pick up items in the `zombieapocalypseaddon:zombie_food` tag, heal `healthPerNutrition` half-hearts per nutrition point, and convert surplus into permanent bonus max health up to `feedingMaxHealthBoost` (plus `feedingMaxHealthBoostHardBonus` on Hard). Eating rotten flesh gives a short Resistance effect. Recent damage or a close current target suppresses food seeking for `foodCombatLockTicks` within `foodCombatLockDistance` blocks.
+
+`persistentAfterEating` keeps fed zombies from despawning. `fedZombiesDropExtraLoot` grants one extra loot-table roll per `extraLootHealthRatio` times base health gained. `fedZombiesBecomeLeaders` promotes zombies that hit the feeding cap to leaders with reinforcement chance and door breaking.
+
+`zombifyHorses` lets horses killed by zombies rise as zombie horses that keep their name, owner, saddle, and armor; conversion always happens on Hard and half the time on Normal. `zombifyTamedHorses` extends it to tamed horses. `rideZombieHorses` lets idle zombies ride zombie horses, and `neverHuntZombieHorses` protects those mounts from being hunted.
+
+`additionalHuntTargets` and `excludedHuntTargets` take comma-separated entity IDs to force or block targets beyond the animal defaults. The `zombieapocalypseaddon:zombie_hunt_target` and `zombieapocalypseaddon:never_zombie_hunt_target` entity tags do the same for datapacks, including non-animal targets.
+
 ### Reduce Lag
 
 Change these first:

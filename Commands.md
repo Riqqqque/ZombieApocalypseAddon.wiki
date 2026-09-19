@@ -50,6 +50,7 @@ Run a setting without a value to check it. For example, `/za spawn chance` shows
 | `/za breaking` | `/zblockbreak` |
 | `/za placing` | `/zblockplace` |
 | `/za towering` | `/ztower` |
+| `/za hunt` | `/zhunt` |
 | `/za attributes` | `/zattr` |
 | `/za compatibility` | `/zcompat` |
 | `/za burn` | `/zburn` |
@@ -88,6 +89,7 @@ Use the matching `off` command to disable a feature. Old `enabled on`, `dayone`,
 | `/za help events` | Hordes, blood moons, and morning titles. |
 | `/za help difficulty` | Day counter and scaling. |
 | `/za help bases` | Block breaking, placing, and towering. |
+| `/za help hunt` | Animal hunting, eating, growth, and horses. |
 | `/za help admin` | Stats, cleanup, sunlight, and maintenance. |
 | `/za help advanced` | Attributes and compatibility. |
 | `/za help all` | Every command family. |
@@ -374,6 +376,44 @@ Safer example where swarms begin towering on day 30:
 The defaults require a valid survival target, two nearby zombie-class mobs, safe rider clearance, and either meaningful elevation or a route zombies cannot navigate normally. The count cap is unlimited, but dynamic height stops the top at the target's block Y level plus one. At most three separate towers target each player. New zombies prefer the deepest compatible tower, and the full chain remembers the bottom zombie's target through brief AI target loss. When climbing is no longer useful, one rider moves to nearby safe ground at each configured pace interval. Unsafe floor and ceiling positions are rejected. Disabling the feature safely releases all loaded stack riders owned by this addon.
 
 `stacksize` is only a count limit. Dynamic height, nearby zombie supply, block clearance, target state, and per-player limits can stop a tower earlier. `/ztower stacksize 0` keeps dynamic height; `/ztower unlimited` also removes the height cap and automatic collapse. Lowering a finite stack or per-player limit trims extra loaded riders immediately.
+
+## Animal Hunting
+
+Animal hunting is disabled by default. `/zhunt on` lets zombie-class mobs hunt animals, eat dropped meat, and grow permanent bonus health. Every sub-setting can be read without a value and changed with permission level 2.
+
+| Command | What it does |
+|---|---|
+| `/zhunt` | Shows the current hunting settings. |
+| `/zhunt status` | Shows the same hunting settings plus the day gate. |
+| `/zhunt on` | Enables animal hunting, eating, growth, and horse interactions. |
+| `/zhunt off` | Disables the feature; bonuses already gained stay on existing zombies. |
+| `/zhunt enabled <on/off>` | Compatibility alias for the main feature switch. |
+| `/zhunt babies <on/off>` | Lets zombies also hunt baby animals. Off by default. |
+| `/zhunt always <on/off>` | Hunts even when a zombie is fully fed and grown. Cooldowns and caps still apply. |
+| `/zhunt berserker <on/off>` | Removes motivation checks, cooldowns, and daily caps entirely. Use carefully. |
+| `/zhunt startday <0-1000000>` | Sets the first apocalypse day hunting is allowed. `0` means from world start. |
+| `/zhunt cooldown <0-72000>` | Sets ticks between successful hunts per zombie. Default `1200` is one minute. |
+| `/zhunt daycap <0-100000>` | Sets successful hunts per zombie per day. `0` removes the cap. Default `10`. |
+| `/zhunt totalcap <0-100000>` | Sets total hunts per dimension per day. `0` removes the cap. Default `20`. |
+| `/zhunt followrange <0.0-64.0>` | Multiplies the zombie's normal follow distance for hunting. Default `1.0`. |
+| `/zhunt eat <on/off>` | Lets zombies seek dropped meat and heal or bulk up. On when the feature is on. |
+| `/zhunt eatcooldown <0-72000>` | Sets ticks between eaten items per zombie. Default `40`. |
+| `/zhunt recovery <0-40>` | Sets half-hearts restored per nutrition point. Default `1`. |
+| `/zhunt boostcap <0-1024>` | Sets the feeding max-health cap in half-hearts. Default `20`. |
+| `/zhunt hardbonus <0-1024>` | Sets the extra feeding cap on Hard difficulty. Default `20`. |
+| `/zhunt fleshresist <on/off>` | Gives a short Resistance effect after eating rotten flesh. |
+| `/zhunt lockticks <0-24000>` | Sets how long recent damage suppresses food seeking. Default `100`. |
+| `/zhunt lockdist <0.0-64.0>` | Sets how close a current target must be to suppress food seeking. Default `8.0`. |
+| `/zhunt persistent <on/off>` | Makes zombies that ate persist instead of despawning. |
+| `/zhunt loot <on/off>` | Lets fed zombies drop extra loot scaled by gained health. |
+| `/zhunt lootratio <0.1-64.0>` | Sets gained-health per extra loot roll. Default `1.0`x base health. |
+| `/zhunt leaders <on/off>` | Lets zombies that hit the feeding cap become reinforcement leaders that break doors. |
+| `/zhunt zombifyhorses <on/off>` | Lets horses killed by zombies rise as zombie horses. Always on Hard, 50% on Normal. |
+| `/zhunt zombifytamed <on/off>` | Also zombifies tamed horses. Off by default so ridden horses stay safe. |
+| `/zhunt ridehorses <on/off>` | Lets idle zombies seek and ride nearby zombie horses. |
+| `/zhunt sparehorses <on/off>` | Keeps zombie horses off the hunt list. On by default so mounts survive. |
+
+Food items come from the `zombieapocalypseaddon:zombie_food` item tag, which datapacks can extend. Hunt targets default to animals and can be forced or blocked per entity type with the `zombie_hunt_target` and `never_zombie_hunt_target` entity tags or the `additionalHuntTargets` and `excludedHuntTargets` config lists.
 
 ## Attribute Tuning
 
