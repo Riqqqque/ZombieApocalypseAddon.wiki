@@ -1,5 +1,12 @@
 # Release Notes
 
+## 2.4.1 (NeoForge 1.21.1) / 1.7.1 (Forge and NeoForge 1.20.1)
+
+### Changes
+
+- `maxBlockLightForSpawning` now defaults to `0` instead of `-1`, so torches, lanterns, and other placed lights protect lit areas from custom spawn waves out of the box. Set it to `-1` to restore the old ignore-light behavior, or raise it to allow spawns in dimmer spots.
+- The Standard preset and the `/za enable` spawn baseline now match the new light-protected default. The Casual preset still uses `7`, and Hardcore still ignores block light.
+
 ## 2.4.0 (NeoForge 1.21.1) / 1.7.0 (Forge and NeoForge 1.20.1)
 
 ### Features

@@ -99,15 +99,15 @@ daylightSpawnStartDay = 10
 
 This means custom daytime spawning starts on day 10. Night spawning can still happen before then. This is a temporary grace period, not permanent night-only mode, and it is ignored while `enableDaytimeSpawning` is false.
 
-### Make Torches Protect Bases
+### Torch Protection For Bases
 
-Use:
+Lit areas are protected by default:
 
 ```toml
-maxBlockLightForSpawning = 7
+maxBlockLightForSpawning = 0
 ```
 
-This makes custom spawns respect block light from torches, lanterns, glowstone, campfires, and similar blocks.
+Custom spawns only happen in complete block darkness, so torches, lanterns, glowstone, campfires, and similar blocks keep bases safe. Raise the value to allow spawns in dimmer spots, or set `-1` to ignore block light entirely.
 
 Important: this setting only checks block light. It does not disable daytime waves; use `enableDaytimeSpawning = false` for that.
 

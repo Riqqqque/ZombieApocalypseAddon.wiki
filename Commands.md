@@ -236,7 +236,7 @@ Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/
 | `/zdayspawn range <16-128>` | Horizontal spawn range around players. |
 | `/zdayspawn mindist <8-64>` | Minimum spawn distance from players. |
 | `/zdayspawn daylightstart <day>` | Sets a temporary grace period before daytime custom spawning begins. It is saved but ignored in night-only mode. |
-| `/zdayspawn maxlight <-1-15>` | Maximum block light for custom spawns. `-1` ignores block light. |
+| `/zdayspawn maxlight <-1-15>` | Maximum block light for custom spawns. `0` (default) protects lit areas; `-1` ignores block light. |
 | `/zdayspawn sky <on/off>` | Requires open sky for Overworld custom spawns. `off` searches caves and covered spaces near the player. |
 | `/zdayspawn babychance <0.0-1.0>` | Baby zombie chance. `0.0` disables new baby zombie-class spawns. |
 | `/zdayspawn daycounter <on/off>` | Toggles morning day-counter titles. |
