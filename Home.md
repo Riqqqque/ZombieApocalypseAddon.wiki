@@ -10,9 +10,9 @@ You can use the recommended preset and never touch the advanced settings.
 
 | Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.3.0 | `zombieapocalypseaddon-2.3.0.jar` |
-| NeoForge | 1.20.1 | 1.6.0 | `zombieapocalypseaddon-neoforge-1.20.1-1.6.0.jar` |
-| Forge | 1.20.1 | 1.6.0 | `zombieapocalypseaddon-forge-1.20.1-1.6.0.jar` |
+| NeoForge | 1.21.1 | 2.4.1 | `zombieapocalypseaddon-2.4.1.jar` |
+| NeoForge | 1.20.1 | 1.7.1 | `zombieapocalypseaddon-neoforge-1.20.1-1.7.1.jar` |
+| Forge | 1.20.1 | 1.7.1 | `zombieapocalypseaddon-forge-1.20.1-1.7.1.jar` |
 
 Do not install more than one loader version.
 
@@ -69,6 +69,21 @@ Check the result with:
 - `/za help start` explains first setup again.
 - `/za help all` lists every command family.
 
+## Common Tweaks
+
+Most questions are one command away:
+
+| I want to... | Run this |
+|---|---|
+| Keep zombies out of my torch-lit base | Nothing - lit areas are protected by default. `/za spawn maxlight -1` disables it. |
+| Stop custom spawns during the day | `/za spawn daytime off` |
+| Have hordes arrive at nightfall | `/za events dusk on` |
+| Remove baby zombies | `/za spawn babychance 0` |
+| Make it easier or harder overall | `/za preset casual` or `/za preset hardcore` |
+| Let zombies break stone and ores | `/za breaking on`, then `/za breaking toolblocks on` and `/za breaking hardness 50` |
+| Have zombies hunt animals and grow stronger | `/za hunt on` |
+| Keep my settings for every new world | Nothing - the common config applies to all worlds automatically. |
+
 ## If the World Is Too Hard
 
 Use the Casual preset first:
@@ -98,6 +113,7 @@ These features are separate and disabled by default:
 /zblockbreak
 /zblockplace
 /ztower
+/zhunt
 ```
 
 Each bare command shows its status. Use `on` to load a balanced immediate preset, `off` to disable and clean up the feature, or `startday <day>` afterward for a grace period. Smart towers ignore ordinary ground combat and normal jumps, follow genuinely raised or blocked targets, and separate gradually onto safe floor positions when climbing is no longer useful. `/za towering unlimited` is available for intentionally unrestricted passenger chains. Read the command page before enabling destructive or unlimited behavior on an important world.

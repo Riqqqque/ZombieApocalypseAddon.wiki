@@ -79,21 +79,41 @@ Hordes and blood moons use custom waves. Turn them on first with `/zdayspawn on`
 
 If `/za events start` says daytime waves are off, either wait until night or run `/za spawn daytime on`. Permanent night-only mode intentionally pauses scheduled dawn hordes. `/za bloodmoon` still queues normally during the day and begins at night.
 
-## Torches Do Not Protect Bases
+## Zombies Still Spawn In Lit Areas
 
-Set:
+Lit areas are protected by default: custom waves need complete block darkness. If they are still spawning in lit spots, check the live value:
 
 ```mcfunction
-/zdayspawn maxlight 7
+/zdayspawn maxlight
 ```
 
-Or in the config:
+If it shows `-1`, someone disabled the protection. Restore it with:
 
-```toml
-maxBlockLightForSpawning = 7
+```mcfunction
+/zdayspawn maxlight 0
 ```
 
-If it is `-1`, block light is ignored.
+Remember this only checks block light from torches, lanterns, and similar blocks - it does not check sunlight, and it does not stop daytime waves. Use `/za spawn daytime off` for night-only spawning. To allow spawns in dim spots instead, raise the value (for example `7`).
+
+## Zombies Break Wood But Not Stone
+
+Stone, ores, and metal blocks are tool-required blocks and stay protected even when the hardness limit allows them. Allow them through:
+
+```mcfunction
+/zblockbreak toolblocks on
+```
+
+For tougher materials, also raise the cap:
+
+```mcfunction
+/zblockbreak hardness 50
+```
+
+Containers and machines are a separate protection; enable them with `/zblockbreak containers on` only if you really want zombies destroying storage.
+
+## Do Settings Carry Over To New Worlds
+
+Yes. `/za` and `/z` commands write to the common config file, so everything you set is saved permanently and applies to every world in that instance automatically. No per-world setup is needed.
 
 ## Zombies Are Too Fast Or Too Strong
 
