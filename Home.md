@@ -10,9 +10,9 @@ You can use the recommended preset and never touch the advanced settings.
 
 | Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.4.1 | `zombieapocalypseaddon-2.4.1.jar` |
-| NeoForge | 1.20.1 | 1.7.1 | `zombieapocalypseaddon-neoforge-1.20.1-1.7.1.jar` |
-| Forge | 1.20.1 | 1.7.1 | `zombieapocalypseaddon-forge-1.20.1-1.7.1.jar` |
+| NeoForge | 1.21.1 | 2.5.0 | `zombieapocalypseaddon-2.5.0.jar` |
+| NeoForge | 1.20.1 | 1.8.0 | `zombieapocalypseaddon-neoforge-1.20.1-1.8.0.jar` |
+| Forge | 1.20.1 | 1.8.0 | `zombieapocalypseaddon-forge-1.20.1-1.8.0.jar` |
 
 Do not install more than one loader version.
 
@@ -58,6 +58,7 @@ Check the result with:
 /za spawn
 /za events
 /za scaling
+/za gear
 /za compatibility
 ```
 
@@ -82,6 +83,8 @@ Most questions are one command away:
 | Make it easier or harder overall | `/za preset casual` or `/za preset hardcore` |
 | Let zombies break stone and ores | `/za breaking on`, then `/za breaking toolblocks on` and `/za breaking hardness 50` |
 | Have zombies hunt animals and grow stronger | `/za hunt on` |
+| Give zombies armor or weapons from another mod | Hold the item and run `/za gear add <tier>`, then `/za gear preview <tier>` |
+| Change how often zombie gear drops | `/za gear dropchance 0.25` (default `0.085`) |
 | Keep my settings for every new world | Nothing - the common config applies to all worlds automatically. |
 
 ## If the World Is Too Hard

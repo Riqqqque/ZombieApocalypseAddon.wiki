@@ -268,6 +268,32 @@ Dropped-meat eating is the growth loop. Zombies pick up items in the `zombieapoc
 
 `additionalHuntTargets` and `excludedHuntTargets` take comma-separated entity IDs to force or block targets beyond the animal defaults. The `zombieapocalypseaddon:zombie_hunt_target` and `zombieapocalypseaddon:never_zombie_hunt_target` entity tags do the same for datapacks, including non-animal targets.
 
+### Zombie Gear And Modded Armor
+
+Scaled zombies draw armor and weapons from four tiers in `[scaling]`. Tier 1 is the most common on early days, and later days shift the odds toward tiers 3 and 4. The defaults are the vanilla gear the mod has always used:
+
+```toml
+gearDropChance = 0.085
+tier1Gear = "minecraft:leather_helmet, minecraft:leather_chestplate, minecraft:leather_leggings, minecraft:leather_boots, minecraft:wooden_sword"
+tier2Gear = "minecraft:chainmail_helmet, minecraft:chainmail_chestplate, minecraft:chainmail_leggings, minecraft:chainmail_boots, minecraft:stone_sword"
+tier3Gear = "minecraft:iron_helmet, minecraft:iron_chestplate, minecraft:iron_leggings, minecraft:iron_boots, minecraft:iron_sword"
+tier4Gear = "minecraft:diamond_helmet, minecraft:diamond_chestplate, minecraft:diamond_leggings, minecraft:diamond_boots, minecraft:diamond_sword"
+```
+
+The easiest way to add modded gear is in game: hold the item and run `/za gear add <tier>`, then check it with `/za gear preview <tier>`. Editing the TOML works the same way:
+
+- Each tier is a comma-separated list of item IDs from any mod.
+- The slot is detected from the item. Helmets go on the head, boots on the feet, and swords, axes, or other items in the main hand.
+- Shields and offhand items are skipped.
+- Listing an item twice makes it twice as likely.
+- IDs from mods that are not installed are skipped, so one list can be shared between modpacks.
+- A blank tier, or a tier where nothing is installed, uses its vanilla gear.
+- If a tier has no item for a slot, zombies that roll that tier leave the slot empty. To mix modded and vanilla gear, keep the vanilla entries and add to them.
+
+`gearDropChance` is the chance each piece of addon-given gear drops when a player kills the zombie. `0.085` is the vanilla mob rate, `0.0` never drops, and `1.0` always drops. Dropped gear comes off worn, like other mob gear.
+
+`maxArmorChance` and `maxWeaponChance` still decide how often zombies get gear at all. Zombies can also spawn with vanilla's own random armor; with `preserveExistingZombieEquipment = false`, the addon's gear replaces it when both use the same slot. That setting also affects modded zombies that spawn with their own gear.
+
 ### Reduce Lag
 
 Change these first:
@@ -312,7 +338,7 @@ Turning custom waves off cancels active or queued horde and blood-moon pressure.
 
 ### Difficulty Scaling
 
-Scaling makes zombies stronger as the world day increases. `/za scaling` can change the start day, full-strength day, speed, health, armor chance, and weapon chance without editing TOML. Start and full-strength days support values up to `1000000`. If the full-strength day is not later than the start day, scaling becomes 100% immediately at the start day.
+Scaling makes zombies stronger as the world day increases. `/za scaling` can change the start day, full-strength day, speed, health, armor chance, and weapon chance without editing TOML. `/za gear` controls which armor and weapons they get, including modded items. Start and full-strength days support values up to `1000000`. If the full-strength day is not later than the start day, scaling becomes 100% immediately at the start day.
 
 ### Advanced Attributes
 

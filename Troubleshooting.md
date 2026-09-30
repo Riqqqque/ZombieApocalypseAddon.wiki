@@ -131,6 +131,21 @@ To temporarily turn off scaling:
 /za spawn attributes off
 ```
 
+## Zombies Are Not Wearing My Modded Gear
+
+Check what each tier really contains:
+
+```mcfunction
+/za gear
+/za gear list 4
+```
+
+- **Skipped entries:** the list shows anything that was ignored and why. `not installed` usually means a typo or a mod that is not in the pack. `shields, offhand items, and animal armor are not used` is expected for shields and animal armor.
+- **Vanilla gear only:** a tier that says it is using vanilla gear has an empty list, or none of its items are installed.
+- **Rare gear:** tier 4 is the rarest tier. `/za gear preview <tier>` spawns a zombie wearing a full tier so you can check the look without waiting.
+- **No gear at all:** zombies only get gear once difficulty scaling is above 0%. `/za gear` shows today's strength and chances; `/za scaling armorchance` and `/za scaling weaponchance` raise them.
+- **Vanilla armor still appears:** Minecraft gives some zombies its own random armor. `/za compatibility equipment off` lets the addon's gear replace it when both use the same slot, but it also affects modded zombies that spawn with their own gear.
+
 ## A Modded Zombie Is Missing Or Conflicting
 
 Start with:

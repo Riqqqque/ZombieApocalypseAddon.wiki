@@ -16,6 +16,7 @@ The command tree suggests:
 - online player names
 - attribute keys and their current value
 - every registered block ID for zombie block placing
+- every registered item ID for zombie gear tiers, and the items already in a tier when removing
 
 Suggestions are permission-aware, so players without permission level 2 only see read-only choices. `true` and `false` remain accepted for old command blocks and scripts, but `on` and `off` are easier to read.
 
@@ -46,6 +47,7 @@ Run a setting without a value to check it. For example, `/za spawn chance` shows
 | `/za bloodmoon` | `/zbloodmoon` |
 | `/za day` | `/zday` |
 | `/za scaling` | `/zscaling` |
+| `/za gear` | `/zgear` |
 | `/za stats` | `/zstats` |
 | `/za breaking` | `/zblockbreak` |
 | `/za placing` | `/zblockplace` |
@@ -88,6 +90,7 @@ Use the matching `off` command to disable a feature. Old `enabled on`, `dayone`,
 | `/za help spawning` | Waves, intervals, light protection, and baby zombies. |
 | `/za help events` | Hordes, blood moons, and morning titles. |
 | `/za help difficulty` | Day counter and scaling. |
+| `/za help gear` | Zombie armor and weapon tiers, modded items, and drop chance. |
 | `/za help bases` | Block breaking, placing, and towering. |
 | `/za help hunt` | Animal hunting, eating, growth, and horses. |
 | `/za help admin` | Stats, cleanup, sunlight, and maintenance. |
@@ -171,6 +174,35 @@ Examples:
 | `/zscaling health <0-40>` | Sets the full-strength legacy health bonus in health points. Two points equal one heart. |
 | `/zscaling armorchance <0.0-1.0>` | Sets the full-strength armor chance. |
 | `/zscaling weaponchance <0.0-1.0>` | Sets the full-strength weapon chance. |
+
+## Zombie Gear
+
+Scaled zombies draw armor and weapons from four tiers. Tier 1 is the most common on early days, and later days shift the odds toward tiers 3 and 4. By default the tiers hold vanilla leather, chainmail, iron, and diamond gear. Items from any mod can be added.
+
+| Command | What it does |
+|---|---|
+| `/zgear` or `/zgear status` | Shows each tier, today's armor and weapon chances, today's tier odds, and the drop chance. |
+| `/zgear list` | Shows the same overview. |
+| `/zgear list <1-4>` | Shows every item in a tier by slot, how often duplicates are listed, and any skipped entries. |
+| `/zgear add <1-4>` | Adds the item in your main hand. Only the item type is saved, not enchantments or other item data. |
+| `/zgear add <1-4> <item>` | Adds an item by ID. Tab completion lists every registered item. Adding an item again makes it more likely. |
+| `/zgear remove <1-4> <item>` | Removes every copy of an item from a tier. |
+| `/zgear clear <1-4>` | Empties a tier. It uses its vanilla gear until you add items. |
+| `/zgear reset <1-4>` | Restores a tier's vanilla items. |
+| `/zgear reset all` | Restores every tier's vanilla items. |
+| `/zgear dropchance <0.0-1.0>` | Sets the chance each gear piece drops when a player kills the zombie. Default `0.085`, the vanilla rate. |
+| `/zgear preview <1-4>` | Spawns a normal hostile zombie wearing one item per slot from a tier. Not available on Peaceful. |
+
+Slots are detected from each item: helmets go on the head, boots on the feet, and swords, axes, or other items in the main hand. Shields and offhand items are rejected. A tier with no item for a slot leaves that slot empty. IDs from mods that are not installed are skipped, and a tier with nothing usable falls back to its vanilla gear.
+
+Example that adds modded armor to the late tiers:
+
+```mcfunction
+/zgear list 3
+/zgear add 3 example:knight_helmet
+/zgear add 4
+/zgear preview 4
+```
 
 ## Events
 
