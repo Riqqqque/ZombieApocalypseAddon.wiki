@@ -1,5 +1,15 @@
 # Release Notes
 
+## 1.8.1 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v1.8.1) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Fixes
+
+- Changing settings in game on Forge and NeoForge 1.20.1 no longer risks resetting other settings to their defaults. A save could overlap the loader's own config reload, which then "corrected" whole sections such as block breaking or spawning back to defaults and left `.bak` copies in the config folder. Changes are now written to the file and read back from a complete copy, so other settings stay as you set them.
+
+NeoForge 1.21.1 is not affected and stays on 2.5.0.
+
 ## 2.5.0 (NeoForge 1.21.1) / 1.8.0 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.5.0) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
