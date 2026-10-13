@@ -1,5 +1,18 @@
 # Release Notes
 
+## 2.6.0 (NeoForge 1.21.1) / 1.9.0 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.6.0) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Features
+
+- Siege nights: block breaking, block placing, and towering each have a new `events` option (`/za breaking events on`, or `zombieBlockBreakingDuringEvents` and its placing and towering versions). When it is on, zombies can use that ability during hordes and blood moons before its start day, then all the time once the start day is reached. With a start day of 50, zombies only break and build on event nights until day 50.
+- Stepped difficulty: `/za scaling steps <days>` (`scalingStepDays`) makes zombie strength rise in jumps instead of a little every day. With `10`, it rises on days 11, 21, 31, and so on, the morning after each 10-day horde.
+- Bigger waves over time: `/za scaling extrazombies <count>` (`maxExtraZombiesPerWave`) adds up to that many zombies to every custom wave at full strength, including horde and blood moon waves. It grows with the scaling strength.
+- The breaking, placing, and towering dashboards now show whether the feature is active right now and whether it also runs during events. The scaling dashboard shows when strength rises next and the current extra wave size.
+
+All new settings default to off, so existing worlds play the same until you change them. See [Siege Nights](Config-Guide#siege-nights) for a full setup.
+
 ## 1.8.1 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v1.8.1) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)

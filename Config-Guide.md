@@ -140,6 +140,7 @@ The important settings are under `[blockbreaking]`:
 ```toml
 enableZombieBlockBreaking = false
 zombieBlockBreakingStartDay = 10
+zombieBlockBreakingDuringEvents = false
 zombieBlockBreakingInterval = 100
 zombieBlockBreakingChance = 0.2
 zombieBlockBreakingRange = 1
@@ -166,6 +167,7 @@ The settings are under `[blockplacing]`:
 ```toml
 enableZombieBlockPlacing = false
 zombieBlockPlacingStartDay = 15
+zombieBlockPlacingDuringEvents = false
 zombieBlockPlacingInterval = 100
 zombieBlockPlacingChance = 0.15
 zombieBlockPlacingBlock = "minecraft:cobblestone"
@@ -195,6 +197,7 @@ The settings are under `[towering]`:
 ```toml
 enableZombieTowering = false
 zombieToweringStartDay = 20
+zombieToweringDuringEvents = false
 zombieToweringInterval = 20
 zombieToweringChance = 0.45
 zombieToweringMaxTargetDistance = 32
@@ -268,6 +271,48 @@ Dropped-meat eating is the growth loop. Zombies pick up items in the `zombieapoc
 
 `additionalHuntTargets` and `excludedHuntTargets` take comma-separated entity IDs to force or block targets beyond the animal defaults. The `zombieapocalypseaddon:zombie_hunt_target` and `zombieapocalypseaddon:never_zombie_hunt_target` entity tags do the same for datapacks, including non-animal targets.
 
+### Siege Nights
+
+Each base-pressure feature has a `DuringEvents` setting. When it is true, the feature also runs during hordes and blood moons before its start day, and all the time from the start day on. For a horde every 10th day that lets zombies break and build only on those nights until day 50, with zombies getting stronger and more numerous after each one:
+
+```toml
+# [horde]
+hordeIntervalDays = 10
+hordeStartChance = 1.0
+hordeStartsAtDusk = true
+hordeDurationMinutes = 10
+# [blockbreaking] and [blockplacing]
+enableZombieBlockBreaking = true
+zombieBlockBreakingStartDay = 50
+zombieBlockBreakingDuringEvents = true
+enableZombieBlockPlacing = true
+zombieBlockPlacingStartDay = 50
+zombieBlockPlacingDuringEvents = true
+# [scaling]
+scalingStepDays = 10
+maxExtraZombiesPerWave = 4
+```
+
+Or run these in game, in this order:
+
+```mcfunction
+/za events on
+/za events interval 10
+/za events chance 1
+/za events dusk on
+/za events duration 10
+/za scaling steps 10
+/za scaling extrazombies 4
+/za breaking on
+/za breaking startday 50
+/za breaking events on
+/za placing on
+/za placing startday 50
+/za placing events on
+```
+
+`hordeDurationMinutes` is real minutes, and 10 lasts from dusk to about dawn. Blood moons also count as event nights; set `enableBloodMoon = false` if only scheduled hordes should allow breaking and building.
+
 ### Zombie Gear And Modded Armor
 
 Scaled zombies draw armor and weapons from four tiers in `[scaling]`. Tier 1 is the most common on early days, and later days shift the odds toward tiers 3 and 4. The defaults are the vanilla gear the mod has always used:
@@ -339,6 +384,8 @@ Turning custom waves off cancels active or queued horde and blood-moon pressure.
 ### Difficulty Scaling
 
 Scaling makes zombies stronger as the world day increases. `/za scaling` can change the start day, full-strength day, speed, health, armor chance, and weapon chance without editing TOML. `/za gear` controls which armor and weapons they get, including modded items. Start and full-strength days support values up to `1000000`. If the full-strength day is not later than the start day, scaling becomes 100% immediately at the start day.
+
+`scalingStepDays` makes strength rise in jumps instead of every day: with `10`, it rises on days 11, 21, 31, and so on. `maxExtraZombiesPerWave` adds zombies to every custom wave as strength rises, including horde and blood moon waves; `maxDayZombiesPerPlayer` still caps the total around each player.
 
 ### Advanced Attributes
 

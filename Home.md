@@ -10,9 +10,9 @@ You can use the recommended preset and never touch the advanced settings.
 
 | Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.5.0 | `zombieapocalypseaddon-2.5.0.jar` |
-| NeoForge | 1.20.1 | 1.8.1 | `zombieapocalypseaddon-neoforge-1.20.1-1.8.1.jar` |
-| Forge | 1.20.1 | 1.8.1 | `zombieapocalypseaddon-forge-1.20.1-1.8.1.jar` |
+| NeoForge | 1.21.1 | 2.6.0 | `zombieapocalypseaddon-2.6.0.jar` |
+| NeoForge | 1.20.1 | 1.9.0 | `zombieapocalypseaddon-neoforge-1.20.1-1.9.0.jar` |
+| Forge | 1.20.1 | 1.9.0 | `zombieapocalypseaddon-forge-1.20.1-1.9.0.jar` |
 
 Do not install more than one loader version.
 
@@ -79,6 +79,9 @@ Most questions are one command away:
 | Keep zombies out of my torch-lit base | Nothing - lit areas are protected by default. `/za spawn maxlight -1` disables it. |
 | Stop custom spawns during the day | `/za spawn daytime off` |
 | Have hordes arrive at nightfall | `/za events dusk on` |
+| Make zombies jump in strength after every horde | `/za scaling steps 10` with `/za events interval 10` |
+| Get bigger waves as the days go on | `/za scaling extrazombies 4` |
+| Let zombies break or build only during hordes and blood moons | `/za breaking events on` or `/za placing events on`, plus a high `startday`. See [Siege Nights](Config-Guide#siege-nights). |
 | Remove baby zombies | `/za spawn babychance 0` |
 | Make it easier or harder overall | `/za preset casual` or `/za preset hardcore` |
 | Let zombies break stone and ores | `/za breaking on`, then `/za breaking toolblocks on` and `/za breaking hardness 50` |
@@ -119,7 +122,7 @@ These features are separate and disabled by default:
 /zhunt
 ```
 
-Each bare command shows its status. Use `on` to load a balanced immediate preset, `off` to disable and clean up the feature, or `startday <day>` afterward for a grace period. Smart towers ignore ordinary ground combat and normal jumps, follow genuinely raised or blocked targets, and separate gradually onto safe floor positions when climbing is no longer useful. `/za towering unlimited` is available for intentionally unrestricted passenger chains. Read the command page before enabling destructive or unlimited behavior on an important world.
+Each bare command shows its status. Use `on` to load a balanced immediate preset, `off` to disable and clean up the feature, or `startday <day>` afterward for a grace period. Add `events on` to also allow the feature during hordes and blood moons before that day. Smart towers ignore ordinary ground combat and normal jumps, follow genuinely raised or blocked targets, and separate gradually onto safe floor positions when climbing is no longer useful. `/za towering unlimited` is available for intentionally unrestricted passenger chains. Read the command page before enabling destructive or unlimited behavior on an important world.
 
 ## Config
 

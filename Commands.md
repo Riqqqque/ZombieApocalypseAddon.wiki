@@ -170,6 +170,8 @@ Examples:
 | `/zscaling enabled <on/off>` | Compatibility form of the main scaling switch. `on` loads balanced defaults. |
 | `/zscaling startday <0-1000000>` | Sets the first day where scaling begins to rise. |
 | `/zscaling maxday <1-1000000>` | Sets the day where scaling reaches full strength. If it is not later than `startday`, scaling reaches full strength immediately at the start day. |
+| `/zscaling steps <0-1000000>` | `0` (default) raises strength a little every day. Any other value raises it only once every that many days, on the morning after each step: `10` raises it on days 11, 21, 31, and so on. Match it to the horde interval so each jump follows a horde. |
+| `/zscaling extrazombies <0-50>` | Adds up to this many zombies to every custom wave at full strength, including horde and blood moon waves. It grows with the scaling strength. Default `0`. |
 | `/zscaling speed <0.0-1.0>` | Sets the full-strength legacy movement-speed bonus. `0.2` means 20%. |
 | `/zscaling health <0-40>` | Sets the full-strength legacy health bonus in health points. Two points equal one heart. |
 | `/zscaling armorchance <0.0-1.0>` | Sets the full-strength armor chance. |
@@ -302,6 +304,7 @@ Block breaking is disabled by default. The safe defaults also protect containers
 | `/zblockbreak dayone` | Compatibility alias for `/zblockbreak on`. |
 | `/zblockbreak enabled <on/off>` | Compatibility alias for the main feature switch. |
 | `/zblockbreak startday <0-1000000>` | Sets the first day zombies may break blocks. |
+| `/zblockbreak events <on/off>` | Also lets zombies break blocks during hordes and blood moons before the start day. From the start day on it works all the time. Default `off`. |
 | `/zblockbreak interval <20-72000>` | Sets ticks between attempts for each zombie. `20` ticks = 1 second. |
 | `/zblockbreak chance <0.0-1.0>` | Sets the chance that a scheduled attempt runs. |
 | `/zblockbreak range <1-4>` | Sets how far ahead a zombie checks. `1` is safest. |
@@ -337,6 +340,7 @@ Block placing is disabled by default. When enabled, zombies can fill a one-block
 | `/zblockplace dayone` | Compatibility alias for `/zblockplace on`. |
 | `/zblockplace enabled <on/off>` | Compatibility alias for the main feature switch. |
 | `/zblockplace startday <0-1000000>` | Sets the first day zombies may place blocks. |
+| `/zblockplace events <on/off>` | Also lets zombies place blocks during hordes and blood moons before the start day. From the start day on it works all the time. Default `off`. |
 | `/zblockplace interval <20-72000>` | Sets ticks between attempts for each zombie. `20` ticks = 1 second. |
 | `/zblockplace chance <0.0-1.0>` | Sets the chance that a scheduled attempt runs. |
 | `/zblockplace block <namespace:id>` | Chooses the safe solid block zombies place. |
@@ -377,6 +381,7 @@ Towering is disabled by default. `/ztower on` loads a smart immediate preset tha
 | `/ztower unlimited` | Enables unrestricted count and height, and disables smart collapse and jump attacks. Use carefully. |
 | `/ztower enabled <on/off>` | Compatibility alias for the main feature switch. |
 | `/ztower startday <0-1000000>` | Sets the first day zombies may tower. |
+| `/ztower events <on/off>` | Also lets zombies tower during hordes and blood moons before the start day. From the start day on it works all the time. Default `off`. |
 | `/ztower interval <1-72000>` | Sets ticks between towering checks for each zombie. `1` is every tick and is expensive in large hordes. |
 | `/ztower chance <0.0-1.0>` | Sets the chance that a scheduled check continues. |
 | `/ztower distance <4-128>` | Sets the farthest target distance that permits towering. |
