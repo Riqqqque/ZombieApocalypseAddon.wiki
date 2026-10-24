@@ -10,9 +10,9 @@ You can use the recommended preset and never touch the advanced settings.
 
 | Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.6.0 | `zombieapocalypseaddon-2.6.0.jar` |
-| NeoForge | 1.20.1 | 1.9.0 | `zombieapocalypseaddon-neoforge-1.20.1-1.9.0.jar` |
-| Forge | 1.20.1 | 1.9.0 | `zombieapocalypseaddon-forge-1.20.1-1.9.0.jar` |
+| NeoForge | 1.21.1 | 2.7.0 | `zombieapocalypseaddon-2.7.0.jar` |
+| NeoForge | 1.20.1 | 1.10.0 | `zombieapocalypseaddon-neoforge-1.20.1-1.10.0.jar` |
+| Forge | 1.20.1 | 1.10.0 | `zombieapocalypseaddon-forge-1.20.1-1.10.0.jar` |
 
 Do not install more than one loader version.
 
@@ -122,7 +122,7 @@ These features are separate and disabled by default:
 /zhunt
 ```
 
-Each bare command shows its status. Use `on` to load a balanced immediate preset, `off` to disable and clean up the feature, or `startday <day>` afterward for a grace period. Add `events on` to also allow the feature during hordes and blood moons before that day. Smart towers ignore ordinary ground combat and normal jumps, follow genuinely raised or blocked targets, and separate gradually onto safe floor positions when climbing is no longer useful. `/za towering unlimited` is available for intentionally unrestricted passenger chains. Read the command page before enabling destructive or unlimited behavior on an important world.
+Each bare command shows its status. Use `on` to turn the feature on with your current settings (it waits for its start day), `dayone` to also start it today, `off` to disable and clean up the feature, or `startday <day>` to change when it begins. Add `events on` to also allow the feature during hordes and blood moons before that day. Smart towers ignore ordinary ground combat and normal jumps, follow genuinely raised or blocked targets, and separate gradually onto safe floor positions when climbing is no longer useful. `/za towering unlimited` is available for intentionally unrestricted passenger chains. Read the command page before enabling destructive or unlimited behavior on an important world.
 
 ## Config
 
@@ -132,7 +132,7 @@ The config file is:
 config/zombieapocalypseaddon-common.toml
 ```
 
-Stop the server before editing it. The file begins with a **START HERE** section.
+The file begins with a **START HERE** section. In-game commands save right away and never reset other settings. File edits are picked up while the game runs, but editing with the server stopped is safest. `/za config reset <section>` restores defaults on purpose.
 
 Normal servers should focus on:
 

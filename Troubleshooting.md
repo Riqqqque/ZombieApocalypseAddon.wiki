@@ -1,5 +1,25 @@
 # Troubleshooting
 
+## My Settings Keep Changing Back To Defaults
+
+Update to 2.7.0 (NeoForge 1.21.1) or 1.10.0 (Forge and NeoForge 1.20.1). Older versions had three causes, all fixed:
+
+- **`on` commands loaded a preset.** `/za events on`, `/za bloodmoon on`, `/za breaking on`, `/za spawn on`, and the other feature `on` and `enabled on` commands used to overwrite the whole section, and some also reset the main spawn settings. Now `on` only turns the feature on and lists anything else it had to fix.
+- **1.20.1 missed file edits.** The loader's file watcher on 1.20.1 ignores many normal saves, so edits made while the server ran were not applied until later, and an in-game change on versions before 1.8.1 could write the old values back. The mod now watches its own file and applies each edit once the save has finished.
+- **The loader read half-saved files.** If a save was caught halfway, the loader treated the missing settings as new and set them to defaults. The mod now refuses incomplete files on 1.20.1, and on 1.21.1 it puts the reset settings back from memory and tells online operators.
+
+To recover values that were already reset, look in the `config` folder for `zombieapocalypseaddon-common-N.toml.bak` files. They are copies the loader saved before it changed the file. Copy the values you want back with the server stopped, or set them again with commands.
+
+To avoid surprises:
+
+- Prefer in-game commands. They save right away and never touch other settings.
+- Edit the file with the server stopped, or from the title screen in singleplayer.
+- Use `/za config reset <section>` when you do want defaults.
+
+## The Server Will Not Start After Editing The Config
+
+A line in the file is not valid TOML. The usual causes are text values without quotes (write `zombieBlockPlacingBlock = "minecraft:dirt"`, not `minecraft:dirt`), a stray character, or a missing `=`. Forge 1.20.1 refuses to start and names the file in the error. NeoForge 1.21.1 replaces the file with defaults and keeps the broken copy as a `.bak`. Fix the line, or delete the file to regenerate it, then start again.
+
 ## No Zombies Are Spawning
 
 Check these first:

@@ -6,7 +6,12 @@ The config file is:
 config/zombieapocalypseaddon-common.toml
 ```
 
-Start the server once to generate the file. Stop the server before editing it.
+Start the server once to generate the file.
+
+- In-game `/za` commands save right away and never reset other settings, so they are the easiest way to change things.
+- Edits to the file are picked up while the game runs, and operators see an "Applied N changes from the config file" message. Editing with the server stopped, or from the title screen in singleplayer, is still the safest way.
+- If you save a file with a typo, the mod tells operators and keeps the settings already in use. On NeoForge 1.21.1 the loader itself replaces a broken file with defaults; the mod then puts your previous values back, and the broken copy is kept as a `.bak` file.
+- `/za config reset <section>` puts one section back to its defaults, and `/za config reset all` resets everything.
 
 ## Easiest Setup
 

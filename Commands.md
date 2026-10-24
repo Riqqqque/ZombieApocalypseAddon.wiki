@@ -33,7 +33,9 @@ Run a setting without a value to check it. For example, `/za spawn chance` shows
 | `/za preset casual` | Applies lower pressure, day-10 daylight grace, no baby zombies, and light-protected bases. |
 | `/za preset standard` | Applies the recommended default balance. |
 | `/za preset hardcore` | Applies faster waves, larger events, and quicker scaling. |
-| `/za config` | Shows the config path and sections normal servers should use. |
+| `/za config` | Shows the config path, the sections normal servers should use, and how to edit safely. |
+| `/za config reset <section>` | Puts every setting in one section (for example `blockbreaking` or `dayspawning`) back to its default and lists what changed. |
+| `/za config reset all` | Puts the whole config back to its defaults. |
 | `/za help` | Shows quick help. |
 | `/za help <topic>` | Shows focused help for one system. |
 | `/za commands` | Lists every command family. |
@@ -65,7 +67,7 @@ Presets turn daytime custom waves on and change custom spawning, events, and bas
 
 ## Quick Feature Switches
 
-These main `on` commands load a balanced working preset, including required parent settings and an immediate start day where applicable:
+These main `on` commands turn a feature on and keep every other setting as you set it:
 
 ```mcfunction
 /za spawn on
@@ -79,7 +81,14 @@ These main `on` commands load a balanced working preset, including required pare
 /za compatibility on
 ```
 
-Use the matching `off` command to disable a feature. Old `enabled on`, `dayone`, `true`, and `false` inputs remain accepted for compatibility, but Tab completion shows the simpler `on` and `off` choices.
+What `on` changes besides the switch:
+
+- A switch the feature depends on. Hordes and blood moons turn custom waves back on, and an attribute option turns the attribute system on.
+- A value that would leave the feature doing nothing: a 0% chance, a night multiplier of 1.0, a minimum spawn distance larger than the spawn range allows, a placing block that is missing or unsafe, or a group of bonuses that are all 0.
+
+Every extra change is listed in the command's reply. Features with a start day (breaking, placing, towering) wait for it, and the reply says when they start. `dayone` turns the feature on and sets its start day to 0. Before 2.7.0 / 1.10.0, `on` loaded a fixed preset over the whole section; it no longer does.
+
+Use the matching `off` command to disable a feature. `enabled on`, `true`, and `false` inputs are still accepted for older scripts, but Tab completion shows the simpler `on` and `off` choices.
 
 ## Help Topics
 
@@ -165,9 +174,9 @@ Examples:
 | Command | What it does |
 |---|---|
 | `/zscaling` or `/zscaling status` | Shows the current world day, scaling factor, and related systems. |
-| `/zscaling on` | Enables balanced progression from day 3 through day 50. |
+| `/zscaling on` | Turns day-based scaling on with your current start day, full-strength day, and bonuses. |
 | `/zscaling off` | Disables day-based difficulty progression. |
-| `/zscaling enabled <on/off>` | Compatibility form of the main scaling switch. `on` loads balanced defaults. |
+| `/zscaling enabled <on/off>` | Same as `/zscaling on` and `/zscaling off`. |
 | `/zscaling startday <0-1000000>` | Sets the first day where scaling begins to rise. |
 | `/zscaling maxday <1-1000000>` | Sets the day where scaling reaches full strength. If it is not later than `startday`, scaling reaches full strength immediately at the start day. |
 | `/zscaling steps <0-1000000>` | `0` (default) raises strength a little every day. Any other value raises it only once every that many days, on the morning after each step: `10` raises it on days 11, 21, 31, and so on. Match it to the horde interval so each jump follows a horde. |
@@ -210,7 +219,7 @@ Example that adds modded armor to the late tiers:
 
 | Command | What it does |
 |---|---|
-| `/zhorde on` | Enables scheduled hordes and loads balanced event and spawn dependencies. |
+| `/zhorde on` | Turns scheduled hordes on with your current horde settings. Also turns custom waves on if they were off. |
 | `/zhorde off` | Disables scheduled hordes and stops an active horde. |
 | `/zhorde start` | Starts a horde immediately. |
 | `/zhorde stop` | Stops the active horde. |
@@ -299,9 +308,9 @@ Block breaking is disabled by default. The safe defaults also protect containers
 |---|---|
 | `/zblockbreak` | Shows all current block-breaking settings. |
 | `/zblockbreak status` | Shows all current block-breaking settings. |
-| `/zblockbreak on` | Enables a balanced block-breaking preset immediately with sensitive blocks protected. |
+| `/zblockbreak on` | Turns block breaking on with your current settings. It starts on `startday`. |
 | `/zblockbreak off` | Disables block breaking. |
-| `/zblockbreak dayone` | Compatibility alias for `/zblockbreak on`. |
+| `/zblockbreak dayone` | Turns block breaking on and starts it today (sets the start day to 0). |
 | `/zblockbreak enabled <on/off>` | Compatibility alias for the main feature switch. |
 | `/zblockbreak startday <0-1000000>` | Sets the first day zombies may break blocks. |
 | `/zblockbreak events <on/off>` | Also lets zombies break blocks during hordes and blood moons before the start day. From the start day on it works all the time. Default `off`. |
@@ -335,9 +344,9 @@ Block placing is disabled by default. When enabled, zombies can fill a one-block
 |---|---|
 | `/zblockplace` | Shows all current block-placing settings. |
 | `/zblockplace status` | Shows all current block-placing settings. |
-| `/zblockplace on` | Enables a balanced cobblestone step-and-bridge preset immediately. |
+| `/zblockplace on` | Turns block placing on with your current settings. It starts on `startday`. |
 | `/zblockplace off` | Disables block placing. |
-| `/zblockplace dayone` | Compatibility alias for `/zblockplace on`. |
+| `/zblockplace dayone` | Turns block placing on and starts it today (sets the start day to 0). |
 | `/zblockplace enabled <on/off>` | Compatibility alias for the main feature switch. |
 | `/zblockplace startday <0-1000000>` | Sets the first day zombies may place blocks. |
 | `/zblockplace events <on/off>` | Also lets zombies place blocks during hordes and blood moons before the start day. From the start day on it works all the time. Default `off`. |
@@ -369,15 +378,15 @@ Claim and protection mods can cancel the normal Forge/NeoForge block-place event
 
 ## Zombie Towering
 
-Towering is disabled by default. `/ztower on` loads a smart immediate preset that lets crowded zombie-class mobs form moving passenger stacks when a raised target or genuinely blocked route makes climbing useful. Ordinary flat-ground combat and normal player jumps do not trigger towers. The stack follows the target's block height and returns to normal gradually using safe floor positions when the target stays reachable. It does not place or break blocks.
+Towering is disabled by default. `/ztower on` turns on smart towering with your current settings, which lets crowded zombie-class mobs form moving passenger stacks when a raised target or genuinely blocked route makes climbing useful. Ordinary flat-ground combat and normal player jumps do not trigger towers. The stack follows the target's block height and returns to normal gradually using safe floor positions when the target stays reachable. It does not place or break blocks.
 
 | Command | What it does |
 |---|---|
 | `/ztower` | Shows all current towering settings. |
 | `/ztower status` | Shows all current towering settings and the active day gate. |
-| `/ztower on` | Enables smart zombie stacks immediately. The default target is the player's block Y level plus one. |
+| `/ztower on` | Turns smart zombie stacks on with your current settings. It starts on `startday`. The default target is the player's block Y level plus one. |
 | `/ztower off` | Disables towering and dismounts the addon's loaded stack riders. |
-| `/ztower dayone` | Compatibility alias for `/ztower on`. |
+| `/ztower dayone` | Turns towering on and starts it today (sets the start day to 0). |
 | `/ztower unlimited` | Enables unrestricted count and height, and disables smart collapse and jump attacks. Use carefully. |
 | `/ztower enabled <on/off>` | Compatibility alias for the main feature switch. |
 | `/ztower startday <0-1000000>` | Sets the first day zombies may tower. |
