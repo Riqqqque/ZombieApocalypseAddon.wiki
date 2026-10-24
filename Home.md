@@ -138,10 +138,10 @@ Or change only one setting:
 /za spawn daylightstart 10
 /za spawn daytime off
 /za spawn babychance 0
-/za spawn maxlight 7
+/za spawn max 30
 ```
 
-`0.25` means 25%. `180` ticks means 9 seconds. A max light of `7` lets brighter bases block custom waves. Use `daytime off` for permanent night-only custom spawning; use `daylightstart` only for a temporary grace period.
+`0.25` means 25%. `180` ticks means 9 seconds. `max 30` caps the zombies around each player at 30 instead of 50. Use `daytime off` for permanent night-only custom spawning; use `daylightstart` only for a temporary grace period. Lit areas are already protected by default; keep `maxlight` at `0` for the most protection.
 
 ## Optional Base Pressure
 

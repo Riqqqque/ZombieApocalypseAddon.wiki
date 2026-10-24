@@ -158,9 +158,9 @@ See [[Mod Compatibility|Compatibility]] for the supported-mod list, behavior det
 
 | Command | What it does |
 |---|---|
-| `/zday` | Shows the current apocalypse day. |
-| `/zday status` | Shows day and time-of-day. |
-| `/zday set <day>` | Sets the apocalypse day counter. Event scheduling is reset if the day changed. |
+| `/zday` | Shows the current apocalypse day and the time as a clock with its phase, for example `19:30 (night)`. |
+| `/zday status` | Same as `/zday`. |
+| `/zday set <day>` | Sets the apocalypse day counter without changing the time of day. Event scheduling is reset if the day changed. |
 
 Examples:
 
@@ -168,6 +168,8 @@ Examples:
 /zday status
 /zday set 10
 ```
+
+The apocalypse day is the world's day counter. Vanilla `/time set` (including `/time set day`) resets it to 0; use `/time add 12000` to skip ahead, or `/zday set` to change the day.
 
 ## Difficulty Scaling
 

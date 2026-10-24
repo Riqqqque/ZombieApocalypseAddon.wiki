@@ -97,7 +97,7 @@ Check:
 
 Hordes and blood moons use custom waves. Turn them on first with `/zdayspawn on`, then start or queue the event again. Turning custom waves off intentionally cancels active and queued spawn-pressure events.
 
-If `/za events start` says daytime waves are off, either wait until night or run `/za spawn daytime on`. Permanent night-only mode intentionally pauses scheduled dawn hordes. `/za bloodmoon` still queues normally during the day and begins at night.
+If `/za events start` says daytime waves are off, either wait until night or run `/za spawn daytime on`. Night-only mode keeps dusk hordes (the default); it only pauses hordes you switched to dawn with `/za events dusk off`. `/za bloodmoon` still queues normally during the day and begins at night.
 
 ## Zombies Still Spawn In Lit Areas
 
