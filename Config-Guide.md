@@ -6,7 +6,7 @@ The config file is:
 config/zombieapocalypseaddon-common.toml
 ```
 
-Start the server once to generate the file.
+Start the server once to generate the file. Every setting with its default and allowed range is listed in the [[Config Reference|Config-Reference]].
 
 - In-game `/za` commands save right away and never reset other settings, so they are the easiest way to change things.
 - Edits to the file are picked up while the game runs, and operators see an "Applied N changes from the config file" message. Editing with the server stopped, or from the title screen in singleplayer, is still the safest way.
@@ -86,7 +86,7 @@ Use:
 enableDaytimeSpawning = false
 ```
 
-This permanently blocks the addon's custom waves during daytime in the Overworld and other dimensions with a normal day/night cycle. Normal night waves and blood moons still work. Scheduled dawn hordes pause, and manual hordes can only be started at night. Set `hordeStartsAtDusk = true` in `[horde]` to keep scheduled hordes running in night-only mode; they roll at dusk and arrive as night begins. The Nether, End, and other fixed-time dimensions still use `netherSpawning` and `endSpawning`.
+This permanently blocks the addon's custom waves during daytime in the Overworld and other dimensions with a normal day/night cycle. Normal night waves, blood moons, and dusk hordes (the default) still work, and manual hordes can only be started at night. If `hordeStartsAtDusk` is false, scheduled dawn hordes pause in night-only mode. The Nether, End, and other fixed-time dimensions still use `netherSpawning` and `endSpawning`.
 
 The matching live command is:
 
@@ -316,7 +316,7 @@ Or run these in game, in this order:
 /za placing events on
 ```
 
-`hordeDurationMinutes` is real minutes, and 10 lasts from dusk to about dawn. Blood moons also count as event nights; set `enableBloodMoon = false` if only scheduled hordes should allow breaking and building.
+`hordeDurationMinutes` counts minutes of play (1200 game ticks each), and 10 lasts from dusk to about dawn. Blood moons also count as event nights; set `enableBloodMoon = false` if only scheduled hordes should allow breaking and building.
 
 ### Zombie Gear And Modded Armor
 
@@ -378,7 +378,7 @@ The mod checks living survival players every interval. Dead, Creative, and Spect
 
 ### Hordes
 
-Hordes are timed events with stronger spawn pressure and bigger waves. They require custom waves to be enabled. The schedule, chance, duration, multiplier, wave amount, event interval, and title notifications can all be changed live under `/za events`. Scheduled hordes roll at dawn by default; set `hordeStartsAtDusk = true` or run `/za events dusk on` to roll at dusk instead.
+Hordes are timed events with stronger spawn pressure and bigger waves. They require custom waves to be enabled. The schedule, chance, duration, multiplier, wave amount, event interval, and title notifications can all be changed live under `/za events`. Scheduled hordes roll at dusk by default and last about the night (`hordeDurationMinutes = 10`); set `hordeStartsAtDusk = false` or run `/za events dusk off` to roll at dawn instead.
 
 ### Blood Moons
 

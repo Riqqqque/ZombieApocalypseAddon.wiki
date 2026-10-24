@@ -30,8 +30,8 @@ Run a setting without a value to check it. For example, `/za spawn chance` shows
 | `/za status` | Shows the same dashboard. |
 | `/zombieapocalypse` | Long alias for `/za`. |
 | `/za preset` | Lists the three safe gameplay presets. |
-| `/za preset casual` | Applies lower pressure, day-10 daylight grace, no baby zombies, and light-protected bases. |
-| `/za preset standard` | Applies the recommended default balance. |
+| `/za preset casual` | Applies lower pressure, a 10-day daylight grace, no baby zombies, and light-protected bases. |
+| `/za preset standard` | Applies the recommended balance. A fresh install already uses it. |
 | `/za preset hardcore` | Applies faster waves, larger events, and quicker scaling. |
 | `/za config` | Shows the config path, the sections normal servers should use, and how to edit safely. |
 | `/za config reset <section>` | Puts every setting in one section (for example `blockbreaking` or `dayspawning`) back to its default and lists what changed. |
@@ -228,7 +228,7 @@ Example that adds modded armor to the late tiers:
 | `/zhorde enabled <on/off>` | Compatibility form of the scheduled-horde switch. |
 | `/zhorde interval <1-1000000>` | Sets the number of days between scheduled horde rolls. |
 | `/zhorde chance <0.0-1.0>` | Sets the chance a scheduled horde day starts a horde. |
-| `/zhorde dusk <on/off>` | Moves the scheduled horde roll from dawn to dusk so hordes arrive with nightfall. Dusk hordes still run in night-only mode. |
+| `/zhorde dusk <on/off>` | `on` (default): scheduled hordes roll at dusk and arrive with nightfall; they also run in night-only mode. `off`: they roll at dawn instead. |
 | `/zhorde duration <1-10080>` | Sets horde duration in real minutes. `10080` is seven days. |
 | `/zhorde multiplier <1.0-20.0>` | Multiplies horde spawn-wave chance. |
 | `/zhorde amount <1-100>` | Sets zombies attempted per horde wave. |
@@ -246,7 +246,7 @@ Example that adds modded armor to the late tiers:
 | `/zbloodmoon spawninterval <1-200>` | Sets event spawn-check timing in ticks. Shared with hordes. |
 | `/zbloodmoon notifications <on/off>` | Toggles horde and blood-moon title alerts. |
 
-Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/zbloodmoon` will explain what to enable if custom waves are off. In night-only mode, scheduled dawn hordes pause and `/zhorde start` must be used at night; blood moons still work normally. Enable `/zhorde dusk on` to let scheduled hordes roll at dusk even while daytime waves are off.
+Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/zbloodmoon` will explain what to enable if custom waves are off. In night-only mode, dusk hordes (the default) and blood moons still work, and `/zhorde start` must be used at night. Dawn hordes (`/zhorde dusk off`) pause in night-only mode.
 
 ## Stats
 

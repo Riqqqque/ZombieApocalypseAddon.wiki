@@ -3,12 +3,14 @@
 **Start here**
 
 - [[Home]]
+- [[FAQ]]
 - [[Config Guide|Config-Guide]]
 - [[Troubleshooting]]
 
 **Reference**
 
 - [[Commands]]
+- [[Config Reference|Config-Reference]]
 - [[Mod Compatibility|Compatibility]]
 - [[Safe Uninstall|Safe-Uninstall]]
 - [[Release Notes|Release-Notes]]

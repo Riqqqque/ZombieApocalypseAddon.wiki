@@ -2,7 +2,9 @@
 
 Zombie Apocalypse Addon turns Minecraft into a configurable zombie survival world. It can add daytime zombie pressure, hordes, blood moons, long-term difficulty growth, optional base attacks, and support for modded zombies.
 
-You can use the recommended preset and never touch the advanced settings.
+A fresh install already uses the recommended Standard setup, so you never have to touch the advanced settings.
+
+New here? Read [what a fresh install does](#what-a-fresh-install-does), then the [[FAQ]]. Every setting is listed in the [[Config Reference|Config-Reference]].
 
 [Download on Modrinth](https://modrinth.com/mod/apocolypseaddon/versions) | [Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files) | [Report a problem](https://github.com/Riqqqque/ZombieApocalypseAddon/issues/new/choose)
 
@@ -10,11 +12,27 @@ You can use the recommended preset and never touch the advanced settings.
 
 | Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.7.0 | `zombieapocalypseaddon-2.7.0.jar` |
-| NeoForge | 1.20.1 | 1.10.0 | `zombieapocalypseaddon-neoforge-1.20.1-1.10.0.jar` |
-| Forge | 1.20.1 | 1.10.0 | `zombieapocalypseaddon-forge-1.20.1-1.10.0.jar` |
+| NeoForge | 1.21.1 | 2.8.0 | `zombieapocalypseaddon-2.8.0.jar` |
+| NeoForge | 1.20.1 | 1.11.0 | `zombieapocalypseaddon-neoforge-1.20.1-1.11.0.jar` |
+| Forge | 1.20.1 | 1.11.0 | `zombieapocalypseaddon-forge-1.20.1-1.11.0.jar` |
 
 Do not install more than one loader version.
+
+## What A Fresh Install Does
+
+A fresh install uses the Standard preset:
+
+- **First day:** daytime is safe on day 0 so players can gather gear. From day 1, waves can come day and night.
+- **Waves:** every 6 seconds each survival player has a 50% chance of a wave of 2 zombies at least 12 blocks away within a 30-block range, up to 50 zombies around that player. Nights raise the chance by half.
+- **Lit bases are safe:** custom waves need complete block darkness, so torches and lanterns protect an area.
+- **No sunlight burning:** zombies walk around in daylight.
+- **Hordes:** every 5th day there is a 50% chance of a horde at dusk. It lasts about the whole night, checks for waves every second at three times the chance, and sends 5 zombies per wave.
+- **Blood moons:** 15% of nights. Five times the wave chance and 4 zombies per wave until dawn.
+- **Getting harder:** from day 3 to day 50 zombies gain up to 20% speed and 10 health (5 hearts), and up to 30% wear armor and 20% carry weapons, with better tiers later on.
+- **Variants:** husks 15%, drowned 10%, zombie villagers 5%, baby zombies 5%. Deserts favor husks, water favors drowned, and mushroom fields are safe.
+- **After a death:** spawns near that player are halved for 30 seconds.
+- **Extras:** kill tracking, milestones, spawn sounds and particles, and bonus drops are on.
+- **Off until you turn them on:** block breaking, block placing, towering, animal hunting, and Nether and End spawning.
 
 ## Install
 
@@ -36,13 +54,25 @@ Run one preset:
 /za preset hardcore
 ```
 
-| Preset | Use it when... |
-|---|---|
-| Casual | You want fewer zombies, a day-10 daylight grace period, no baby zombies, and torch-protected bases. |
-| Standard | You want the recommended default balance. |
-| Hardcore | You want faster waves, larger events, and quicker difficulty growth. |
+A fresh install already uses Standard.
 
-Presets turn daytime custom waves on and change the main spawning, event, and basic scaling settings. They also repair the spawn range, minimum distance, attempt count, and open-sky rule so an old impossible setup cannot break the preset. They never enable block breaking, block placing, or towering.
+| | Casual | Standard (fresh install) | Hardcore |
+|---|---|---|---|
+| Wave checks | every 9 s, 25% chance | every 6 s, 50% chance | every 4 s, 75% chance |
+| Zombies per wave / cap near each player | 1 / 30 | 2 / 50 | 3 / 80 |
+| Daytime waves start on | day 10 | day 1 | day 0 |
+| Lit areas | any light blocks waves | any light blocks waves | light is ignored |
+| Night spawn chance | x1.25 | x1.5 | x2.0 |
+| Baby zombies | 0% | 5% | 8% |
+| Hordes (at dusk) | every 7 days, 25% chance, 6 min | every 5 days, 50% chance, 10 min | every 3 days, 75% chance, 12 min |
+| Horde strength | x2.0 chance, 3 per wave | x3.0 chance, 5 per wave | x4.0 chance, 8 per wave |
+| Blood moons | 5% of nights, x3.0, 2 per wave | 15% of nights, x5.0, 4 per wave | 25% of nights, x6.0, 6 per wave |
+| Difficulty scaling | day 10 to 75 | day 3 to 50 | day 1 to 40 |
+| Full-strength bonuses | +10% speed, +6 health, 15% armor, 10% weapon | +20% speed, +10 health, 30% armor, 20% weapon | +30% speed, +16 health, 45% armor, 35% weapon |
+
+All three keep block breaking, block placing, towering, and animal hunting as you set them, and leave advanced attribute values alone. A preset replaces the settings in this table, so apply it first and tune afterward.
+
+Presets also repair the spawn range, minimum distance, attempt count, and open-sky rule so an old impossible setup cannot break the preset.
 
 Check the result with:
 
@@ -78,7 +108,9 @@ Most questions are one command away:
 |---|---|
 | Keep zombies out of my torch-lit base | Nothing - lit areas are protected by default. `/za spawn maxlight -1` disables it. |
 | Stop custom spawns during the day | `/za spawn daytime off` |
-| Have hordes arrive at nightfall | `/za events dusk on` |
+| Have hordes arrive at dawn instead of nightfall | `/za events dusk off` (hordes arrive at dusk by default) |
+| Make the first day dangerous too | `/za spawn daylightstart 0` (day 0 is safe in daylight by default) |
+| Skip time without resetting the apocalypse day | `/time add 12000`, or `/za day set <day>`. Vanilla `/time set` resets the day counter to 0. |
 | Make zombies jump in strength after every horde | `/za scaling steps 10` with `/za events interval 10` |
 | Get bigger waves as the days go on | `/za scaling extrazombies 4` |
 | Let zombies break or build only during hordes and blood moons | `/za breaking events on` or `/za placing events on`, plus a high `startday`. See [Siege Nights](Config-Guide#siege-nights). |

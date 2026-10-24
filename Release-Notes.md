@@ -1,5 +1,26 @@
 # Release Notes
 
+## 2.8.0 (NeoForge 1.21.1) / 1.11.0 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.8.0) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Changes
+
+- Better fresh-install defaults. The first day (day 0) is now safe in daylight so players can gather gear; nights are not. Scheduled hordes now arrive at dusk and last about the whole night (10 minutes) instead of starting at dawn for 5 minutes. Existing configs keep their values; run `/za preset standard` to switch to the new balance.
+- Presets now set hordes to arrive at dusk, and their horde lengths cover the night: Casual 6 minutes, Standard 10, Hardcore 12. Casual now protects every lit area like Standard does.
+- `/za day` shows the time as a clock with the phase, for example `19:30 (night)`, and warns that vanilla `/time set` resets the day counter.
+
+### Fixes
+
+- Forge and NeoForge 1.20.1: an in-game change made while the config file was missing lines no longer writes defaults for those lines, and a hand edit picked up by an in-game change is now announced to operators like other file edits.
+- The `[compatibility]` section comment pointed at `/za compatibility on` for restoring safeguards; it now points at `/za config reset compatibility`.
+
+### Documentation
+
+- New [[Config Reference|Config-Reference]] page with every setting, its default, allowed range, and description, generated from the mod.
+- New [[FAQ]] page.
+- The README, descriptions, and wiki Home page now list exactly what a fresh install does and compare the three presets value by value.
+
 ## 2.7.0 (NeoForge 1.21.1) / 1.10.0 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.7.0) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
