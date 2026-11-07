@@ -94,6 +94,10 @@ Yes, but all three are off by default. Turn them on with `/za breaking on`, `/za
 
 Stone, ores, and metal need the right tool, and those blocks are protected by default. Run `/za breaking toolblocks on`, and raise the hardness limit with `/za breaking hardness 50` for tougher blocks. Bedrock and other unbreakable blocks are never broken.
 
+### Can tower zombies stand instead of sitting?
+
+Yes. By default each tower zombie rides the one below, so the game draws it sitting. `/za towering pose stand` makes them stand on each other's heads instead (`zombieToweringStanding` in the config). It works on servers without the mod on players' computers. Still towers look solid; moving towers can look a little wobbly, because the game sends mob positions a few times a second. Switching the pose takes existing towers apart, and they re-form in the new pose.
+
 ### Will zombies break my chests?
 
 Not by default. Containers and other block entities are protected. `/za breaking containers on` removes that protection.

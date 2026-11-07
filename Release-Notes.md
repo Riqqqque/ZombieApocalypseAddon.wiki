@@ -1,5 +1,20 @@
 # Release Notes
 
+## 2.9.0 (NeoForge 1.21.1) / 1.12.0 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.9.0) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Features
+
+- Tower pose. `/za towering pose stand` (`zombieToweringStanding = true`) makes tower zombies stand on each other's heads instead of riding each other in a sitting pose. Sitting stays the default. It is server-side, so players do not need the mod. Still towers look solid; moving standing towers can look slightly wobbly, because the game sends mob positions a few times a second.
+- Switching the pose takes existing towers apart, and they re-form in the new pose. Changing the setting in the config file does the same.
+- `/za towering` shows the current pose.
+
+### Notes
+
+- Standing towers do not survive a restart or chunk reload: the zombies fall and can tower again. Sitting towers are kept as before.
+- When the bottom zombie of a standing tower dies, the zombies above are put down on nearby safe ground, the same way riders are dismounted.
+
 ## 2.8.0 (NeoForge 1.21.1) / 1.11.0 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.8.0) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)

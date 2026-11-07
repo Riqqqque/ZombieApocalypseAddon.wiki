@@ -390,6 +390,9 @@ Towering is disabled by default. `/ztower on` turns on smart towering with your 
 | `/ztower off` | Disables towering and dismounts the addon's loaded stack riders. |
 | `/ztower dayone` | Turns towering on and starts it today (sets the start day to 0). |
 | `/ztower unlimited` | Enables unrestricted count and height, and disables smart collapse and jump attacks. Use carefully. |
+| `/ztower pose` | Shows whether tower zombies sit or stand. |
+| `/ztower pose sit` | Default. Each zombie rides the one below and is drawn sitting; towers move smoothly. |
+| `/ztower pose stand` | Tower zombies stand on each other's heads instead. Still towers look solid; moving ones can look slightly wobbly, because the game sends mob positions a few times a second. Switching takes existing towers apart and they re-form in the new pose. Works without the mod on players' computers. |
 | `/ztower enabled <on/off>` | Compatibility alias for the main feature switch. |
 | `/ztower startday <0-1000000>` | Sets the first day zombies may tower. |
 | `/ztower events <on/off>` | Also lets zombies tower during hordes and blood moons before the start day. From the start day on it works all the time. Default `off`. |
