@@ -37,7 +37,9 @@ Common causes:
 - spawn chance is too low
 - spawn interval is too high
 - nearby zombie cap is already full
-- player is in Creative or Spectator
+- the night cap (`maxNightZombiesPerPlayer`) is lower than the day cap and already full
+- the player is in a mushroom field (`mushroomSafeZone`)
+- the player is in the Nether or End, where custom spawning is off by default
 - `enableDaytimeSpawning` is off while testing during the day
 - `daylightSpawnStartDay` is delaying daytime spawns
 - `maxBlockLightForSpawning` is blocking lit areas
@@ -98,6 +100,31 @@ Check:
 Hordes and blood moons use custom waves. Turn them on first with `/zdayspawn on`, then start or queue the event again. Turning custom waves off intentionally cancels active and queued spawn-pressure events.
 
 If `/za events start` says daytime waves are off, either wait until night or run `/za spawn daytime on`. Night-only mode keeps dusk hordes (the default); it only pauses hordes you switched to dawn with `/za events dusk off`. `/za bloodmoon` still queues normally during the day and begins at night.
+
+## Hordes Never Start
+
+Check `/za events`. Common causes:
+
+- scheduled hordes are off: `/za events on`
+- the day is not a horde day: hordes roll only on days that divide evenly by the interval (5, 10, 15 with interval 5), never on day 0
+- the start chance missed: `/za events chance 1` makes every horde day a horde
+- `daylightSpawnStartDay` has not been reached: scheduled hordes wait for it, even in night-only mode
+- the clock jumped over the roll: it happens between 12000 and 12500 ticks of the day (the first 100 ticks after dawn with `/za events dusk off`), so `/time add` across that window skips the day
+- night-only mode with dawn hordes: run `/za events dusk on`
+- custom waves are off: `/za spawn on`
+
+`/za events start` starts a horde right away for testing.
+
+## Blood Moons Never Happen
+
+Check `/za bloodmoon`. Common causes:
+
+- random blood moons are off: `/za bloodmoon on`
+- the chance is low: the default 15% is about one night in seven
+- the start day has not been reached: `/za bloodmoon startday` shows it, and the Casual preset sets it to 7
+- custom waves are off: `/za spawn on`
+
+`/za bloodmoon start` forces one; outside night it begins at the next nightfall.
 
 ## Zombies Still Spawn In Lit Areas
 
@@ -264,9 +291,9 @@ If a tower stops below `stacksize`, remember that the value is a maximum. The to
 /za towering obstacle
 ```
 
-The normal preset stops at the player's block Y level plus one even when `stacksize` is `0`, because `0` removes only the count cap. Use `/za towering dynamic off` plus a finite `/za towering height <blocks>` for a fixed height, or `/za towering unlimited` for no configured count or height cap.
+The default settings stop at the player's block Y level plus one even when `stacksize` is `0`, because `0` removes only the count cap. Use `/za towering dynamic off` plus a finite `/za towering height <blocks>` for a fixed height, or `/za towering unlimited` for no configured count or height cap.
 
-If a tower should remain assembled after the player returns to ground, use `/za towering smartdismount off`. If top zombies leap to attack, use `/za towering jumping off`; jump attacks are already off in the normal preset. Version 2.2.37/1.5.31 validates exact mount positions, waits for stable reachable ground, and finds a safe supported dismount location, so riders are not dropped into floors or ceilings. Use `/za towering pace <ticks>` to make growth and separation calmer or faster.
+If a tower should remain assembled after the player returns to ground, use `/za towering smartdismount off`. If top zombies leap to attack, use `/za towering jumping off`; jump attacks are off by default. Version 2.2.37/1.5.31 validates exact mount positions, waits for stable reachable ground, and finds a safe supported dismount location, so riders are not dropped into floors or ceilings. Use `/za towering pace <ticks>` to make growth and separation calmer or faster.
 
 ## Server Lag
 
@@ -276,6 +303,10 @@ Use safer values:
 /zdayspawn interval 180
 /zdayspawn amount 1
 /zdayspawn max 30
+/zdayspawn nightmax 20
 /zdayspawn attempts 5
+/zhorde spawninterval 40
 /za spawn debug off
 ```
+
+See [[Big Server Performance|Setup-Big-Server]] for a complete setup for busy servers.

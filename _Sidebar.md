@@ -4,8 +4,20 @@
 
 - [[Home]]
 - [[FAQ]]
+- [[Setup Guides|Setup-Guides]]
 - [[Config Guide|Config-Guide]]
 - [[Troubleshooting]]
+
+**Setup guides**
+
+- [[Casual Co-op|Setup-Casual-Coop]]
+- [[Hardcore Apocalypse|Setup-Hardcore-Apocalypse]]
+- [[Night-Only Zombies|Setup-Night-Only]]
+- [[Event Nights|Setup-Event-Nights]]
+- [[Siege and Base Defense|Setup-Siege-Server]]
+- [[Slow-Burn World|Setup-Slow-Burn]]
+- [[Big Server Performance|Setup-Big-Server]]
+- [[Modpacks|Setup-Modpacks]]
 
 **Reference**
 

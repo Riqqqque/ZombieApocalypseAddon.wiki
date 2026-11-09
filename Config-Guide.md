@@ -6,7 +6,7 @@ The config file is:
 config/zombieapocalypseaddon-common.toml
 ```
 
-Start the server once to generate the file. Every setting with its default and allowed range is listed in the [[Config Reference|Config-Reference]].
+Start the server once to generate the file. Every setting with its default and allowed range is listed in the [[Config Reference|Config-Reference]]. For complete setups with commands and config values, see the [[Setup Guides|Setup-Guides]].
 
 - In-game `/za` commands save right away and never reset other settings, so they are the easiest way to change things.
 - Edits to the file are picked up while the game runs, and operators see an "Applied N changes from the config file" message. Editing with the server stopped, or from the title screen in singleplayer, is still the safest way.
@@ -23,15 +23,15 @@ You do not need to edit TOML for a normal setup. Run one of these in game:
 /za preset hardcore
 ```
 
-- `casual` lowers pressure, delays daytime waves until day 10, disables baby zombies, and lets bright bases stop custom waves.
+- `casual` lowers pressure, delays daytime waves and scheduled hordes until day 10, keeps random blood moons away until day 7, and disables baby zombies. Lit bases stay protected, as in Standard.
 - `standard` restores the recommended core balance.
-- `hardcore` increases wave pressure, event pressure, and scaling speed.
+- `hardcore` increases wave pressure, event pressure, and scaling speed, and ignores block light, so torches no longer protect bases.
 
-Presets turn daytime custom waves on and change spawning, events, and basic scaling. They also restore a safe spawn range, minimum distance, attempt count, and open-sky rule, so an old impossible distance setup cannot break a preset. They never enable block breaking, block placing, or towering, and they do not overwrite advanced attribute values.
+Presets turn custom and daytime waves on and change spawning (including the night cap, which goes back to the day cap), events (including the blood moon start day), and basic scaling. They also restore a safe spawn range, minimum distance, attempt count, and open-sky rule, so an old impossible distance setup cannot break a preset. They never change block breaking, block placing, towering, animal hunting, gear tiers, scaling steps, extra zombies per wave, or advanced attribute values.
 
 Check the result with `/za status`.
 
-Individual feature switches also load usable defaults. For example, `/za towering on` starts a smart target-height stack system immediately, while `/za events on`, `/za scaling on`, and the other top-level `on` commands repair required dependencies automatically.
+Feature `on` commands keep your values. They turn on anything the feature depends on and fix only a value that would leave it doing nothing, such as a 0% chance. Features with a start day wait for it: `/za towering on` waits for day 20 by default, and `/za towering dayone` starts it today.
 
 ## What to Edit First
 
@@ -102,7 +102,7 @@ Use:
 daylightSpawnStartDay = 10
 ```
 
-This means custom daytime spawning starts on day 10. Night spawning can still happen before then. This is a temporary grace period, not permanent night-only mode, and it is ignored while `enableDaytimeSpawning` is false.
+This means custom daytime spawning starts on day 10. Night spawning and blood moons can still happen before then. Scheduled hordes also wait for day 10, including dusk hordes in night-only mode. This is a temporary grace period, not permanent night-only mode.
 
 ### Torch Protection For Bases
 
@@ -135,6 +135,22 @@ babyZombieChance = 0.0
 ```
 
 This disables new baby zombie-class spawns from this mod.
+
+### Give Nights Their Own Zombie Cap
+
+Use:
+
+```toml
+maxNightZombiesPerPlayer = 20
+```
+
+This setting is in `[nightspawning]`. At night, custom waves stop once 20 zombie-class mobs are near a player, hordes and blood moons included. `0` (default) uses `maxDayZombiesPerPlayer` at night too. It can also be higher than the day cap for busier nights. A daytime thunderstorm counts as night here, as it does for vanilla mob spawning, and fixed-time dimensions such as the Nether always use the day cap. Presets set it back to `0`.
+
+The matching live command is:
+
+```mcfunction
+/za spawn nightmax 20
+```
 
 ### Zombie Block Breaking
 
@@ -203,6 +219,7 @@ The settings are under `[towering]`:
 enableZombieTowering = false
 zombieToweringStartDay = 20
 zombieToweringDuringEvents = false
+zombieToweringStanding = false
 zombieToweringInterval = 20
 zombieToweringChance = 0.45
 zombieToweringMaxTargetDistance = 32
@@ -352,9 +369,13 @@ Change these first:
 daySpawnInterval = 180
 zombiesPerSpawn = 1
 maxDayZombiesPerPlayer = 30
+maxNightZombiesPerPlayer = 20
 spawnAttemptsPerZombie = 5
+eventSpawnInterval = 40
 enableDebugLogging = false
 ```
+
+See [[Big Server Performance|Setup-Big-Server]] for a complete low-lag setup.
 
 ### Fix An Invalid Spawn Distance
 
@@ -378,11 +399,11 @@ The mod checks living survival players every interval. Dead, Creative, and Spect
 
 ### Hordes
 
-Hordes are timed events with stronger spawn pressure and bigger waves. They require custom waves to be enabled. The schedule, chance, duration, multiplier, wave amount, event interval, and title notifications can all be changed live under `/za events`. Scheduled hordes roll at dusk by default and last about the night (`hordeDurationMinutes = 10`); set `hordeStartsAtDusk = false` or run `/za events dusk off` to roll at dawn instead.
+Hordes are timed events with stronger spawn pressure and bigger waves. They require custom waves to be enabled. The schedule, chance, duration, multiplier, wave amount, event interval, and title notifications can all be changed live under `/za events`. Scheduled hordes roll at dusk by default and last about the night (`hordeDurationMinutes = 10`); set `hordeStartsAtDusk = false` or run `/za events dusk off` to roll at dawn instead. Scheduled hordes also wait for `daylightSpawnStartDay`.
 
 ### Blood Moons
 
-Blood moons happen at night and raise spawn pressure heavily. They require custom waves to be enabled. Chance, multiplier, wave amount, event interval, and notifications can be changed live under `/za bloodmoon`. If a horde and blood moon overlap, both multipliers apply and the larger configured event wave size is used.
+Blood moons happen at night and raise spawn pressure heavily. They require custom waves to be enabled. Chance, multiplier, wave amount, event interval, and notifications can be changed live under `/za bloodmoon`. If a horde and blood moon overlap, both multipliers apply and the larger configured event wave size is used. `bloodMoonStartDay` (`/za bloodmoon startday <day>`) keeps random blood moons away until that day; `/za bloodmoon start` still works on any day.
 
 Turning custom waves off cancels active or queued horde and blood-moon pressure. The morning day counter and unrelated systems remain independent.
 
@@ -390,7 +411,7 @@ Turning custom waves off cancels active or queued horde and blood-moon pressure.
 
 Scaling makes zombies stronger as the world day increases. `/za scaling` can change the start day, full-strength day, speed, health, armor chance, and weapon chance without editing TOML. `/za gear` controls which armor and weapons they get, including modded items. Start and full-strength days support values up to `1000000`. If the full-strength day is not later than the start day, scaling becomes 100% immediately at the start day.
 
-`scalingStepDays` makes strength rise in jumps instead of every day: with `10`, it rises on days 11, 21, 31, and so on. `maxExtraZombiesPerWave` adds zombies to every custom wave as strength rises, including horde and blood moon waves; `maxDayZombiesPerPlayer` still caps the total around each player.
+`scalingStepDays` makes strength rise in jumps instead of every day: with `10`, it rises on days 11, 21, 31, and so on. `maxExtraZombiesPerWave` adds zombies to every custom wave as strength rises, including horde and blood moon waves; `maxDayZombiesPerPlayer` (or `maxNightZombiesPerPlayer` at night, when set) still caps the total around each player.
 
 ### Advanced Attributes
 
@@ -423,7 +444,7 @@ Set a chance to `0.0` to disable that drop. The vanilla `doMobLoot` gamerule con
 
 ### Night Boost And Safe Biomes
 
-Night boost only applies in dimensions with a real day/night cycle. Fixed-time dimensions such as the Nether and End do not receive a permanent boost.
+Night boost only applies in dimensions with a real day/night cycle. Fixed-time dimensions such as the Nether and End do not receive a permanent boost. `nightSpawnMultiplier` sets its strength; change it live with `/za spawn nightmultiplier <1.0-10.0>`.
 
 `mushroomSafeZone` is independent of `enableBiomeModifiers`. Turning off biome-based Husk and Drowned weighting does not accidentally enable custom waves in mushroom fields.
 

@@ -1,5 +1,37 @@
 # Release Notes
 
+## 2.10.0 (NeoForge 1.21.1) / 1.13.0 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.10.0) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Features
+
+- Night zombie cap. `/za spawn nightmax <0-500>` (`maxNightZombiesPerPlayer` in `[nightspawning]`) gives nights their own limit on zombie-class mobs around each player, including hordes and blood moons at night. It can be lower or higher than the day cap. `0` (default) keeps using the normal cap. It only stops the mod's custom waves; vanilla spawning is not affected.
+- Blood moon start day. `/za bloodmoon startday <day>` (`bloodMoonStartDay` in `[bloodmoon]`) keeps random blood moons away until that day. `0` (default) allows them from the first night. `/za bloodmoon start` still works on any day.
+- `/za spawn nightmultiplier <1.0-10.0>` changes the night spawn chance multiplier (`nightSpawnMultiplier`) in game.
+
+### Changes
+
+- Presets now set both new settings: the night cap goes back to the day cap, and random blood moons start on day 7 with Casual and from the first night with Standard and Hardcore. If you use Casual, run `/za preset casual` once after updating, or `/za` shows the preset as Custom.
+- `/za bloodmoon` with no arguments now shows event status, like `/za events`. The old bare `/zbloodmoon` still starts a blood moon for admins, so existing command blocks keep working.
+- New read-only `status` commands: `/za burn status` and `/za stats status`.
+- `/za spawn horde`, `/za spawn bloodmoon`, `/za spawn scaling`, and `/za spawn attributes` with `on` or `off` now do exactly the same as `/za events`, `/za bloodmoon`, `/za scaling`, and `/za attributes` with `on` or `off`, including their messages. `/za spawn hordechance` now reports "Scheduled horde chance".
+- `/za hunt enabled on` and `off` now work exactly like `/za hunt on` and `off`. `/za hunt on` now says when hunting starts and lists the settings it kept, like the other features.
+- The `daylightSpawnStartDay` description now says that it also delays scheduled hordes, including dusk hordes in night-only mode.
+- `/za` shows the night cap next to the normal cap, and `/za help` lists the new commands.
+- Spawn checks for each player are spread across the interval instead of all landing on one tick, towering does its cheapest checks first, and daylight burn protection only checks sunlight for zombies that caught fire, so busy servers see smaller lag spikes.
+
+### Fixes
+
+- Towers now come apart when their target is back on reachable ground (smart dismount). A timer reset between checks stopped this from ever happening, so towers only came down from the height limit or when the target was lost.
+- The `[animalhunting]` config comment pointed at `/za hunting`, which does not exist; it now says `/za hunt`.
+
+### Documentation
+
+- New [[Setup Guides|Setup-Guides]]: step-by-step setups for casual co-op, hardcore, night-only, event nights, siege servers, long-term worlds, big servers, and modpacks.
+- The [[Mod Compatibility|Compatibility]] page now lists the datapack tags.
+- [[Troubleshooting]] has new sections for hordes and blood moons that never start.
+
 ## 2.9.0 (NeoForge 1.21.1) / 1.12.0 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.9.0) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)

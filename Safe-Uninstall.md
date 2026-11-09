@@ -24,7 +24,7 @@ It:
 - resets horde and blood moon event state
 - clears runtime fire-tracking state
 - saves custom spawning, hordes, blood moons, and difficulty scaling as OFF
-- saves advanced attributes, block breaking, block placing, and towering as OFF
+- saves advanced attributes, block breaking, block placing, towering, and animal hunting as OFF
 - saves morning day titles, sunlight immunity, bonus drops, and death cooldowns as OFF
 
 These changes are written to the config. They stay disabled after a restart unless an admin turns them back on.
@@ -56,4 +56,19 @@ You can also pause the mod without removing it:
 /zblockbreak off
 /zblockplace off
 /ztower off
+/zhunt off
 ```
+
+## Turning It Back On
+
+If you reinstall the mod after `/zcleanup uninstall`, its systems are still saved as off. Turn the normal setup back on with:
+
+```mcfunction
+/za preset standard
+/za config reset general
+/za attributes on
+/za spawn cooldown on
+/za spawn daycounter on
+```
+
+`/za config reset general` brings back sunlight immunity and bonus drops. Block breaking, block placing, towering, and animal hunting are off by default, so turn them on again only if you used them.

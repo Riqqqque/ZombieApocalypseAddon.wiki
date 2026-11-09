@@ -83,6 +83,39 @@ excludedZombieEntityTypes = "examplemod:zombie_boss,examplemod:friendly_zombie"
 
 Excluded IDs are ignored by every addon system. Exclusions override automatic subclass recognition, entity tags, and the additional list.
 
+## Datapack Tags
+
+Datapacks can do everything the config lists do, which is handy for packs that already ship a datapack. All tags use the `zombieapocalypseaddon` namespace.
+
+| Tag | Type | Effect |
+|---|---|---|
+| `zombieapocalypseaddon:zombie_class` | entity type | Treat these mobs as zombie-class, like `additionalZombieEntityTypes`. |
+| `zombieapocalypseaddon:externally_managed_ai` | entity type | Another mod owns these mobs' AI, so the addon's breaking, placing, and towering skip them while `respectExternalZombieAi` is on. |
+| `zombieapocalypseaddon:externally_managed_difficulty` | entity type | Another mod owns these mobs' stats, so the addon's scaling skips them while `respectExternalDifficulty` is on. |
+| `zombieapocalypseaddon:zombie_hunt_target` | entity type | Zombies may hunt these mobs when animal hunting is on. |
+| `zombieapocalypseaddon:never_zombie_hunt_target` | entity type | Zombies never hunt these mobs. Wins over every other hunt rule. |
+| `zombieapocalypseaddon:zombie_food` | item | Food zombies pick up and eat when animal hunting is on. |
+
+Folder names differ by Minecraft version:
+
+| Minecraft | Entity type tags | Item tags |
+|---|---|---|
+| 1.21.1 | `data/zombieapocalypseaddon/tags/entity_type/` | `data/zombieapocalypseaddon/tags/item/` |
+| 1.20.1 | `data/zombieapocalypseaddon/tags/entity_types/` | `data/zombieapocalypseaddon/tags/items/` |
+
+Example `zombie_class.json` that adds one mob and keeps working when its mod is missing:
+
+```json
+{
+  "replace": false,
+  "values": [
+    { "id": "examplemod:infected", "required": false }
+  ]
+}
+```
+
+`excludedZombieEntityTypes` in the config still wins over the `zombie_class` tag.
+
 ## Live Controls
 
 See the `/zcompat` section on [[Commands]]. Config comments explain the same settings next to each value in `config/zombieapocalypseaddon-common.toml`.

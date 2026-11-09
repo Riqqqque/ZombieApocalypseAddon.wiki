@@ -12,9 +12,9 @@ New here? Read [what a fresh install does](#what-a-fresh-install-does), then the
 
 | Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.9.0 | `zombieapocalypseaddon-2.9.0.jar` |
-| NeoForge | 1.20.1 | 1.12.0 | `zombieapocalypseaddon-neoforge-1.20.1-1.12.0.jar` |
-| Forge | 1.20.1 | 1.12.0 | `zombieapocalypseaddon-forge-1.20.1-1.12.0.jar` |
+| NeoForge | 1.21.1 | 2.10.0 | `zombieapocalypseaddon-2.10.0.jar` |
+| NeoForge | 1.20.1 | 1.13.0 | `zombieapocalypseaddon-neoforge-1.20.1-1.13.0.jar` |
+| Forge | 1.20.1 | 1.13.0 | `zombieapocalypseaddon-forge-1.20.1-1.13.0.jar` |
 
 Do not install more than one loader version.
 
@@ -44,6 +44,21 @@ A fresh install uses the Standard preset:
 
 Multiplayer players do not need the mod on their clients. Singleplayer users install it on the client because singleplayer runs a local server.
 
+## Pick A Setup
+
+A fresh install is already a good Standard world. For something different, follow one of the [[Setup Guides|Setup-Guides]]:
+
+| I want... | Guide |
+|---|---|
+| Zombies without stress for a group of friends | [Casual Co-op](Setup-Casual-Coop) |
+| The hardest survival possible | [Hardcore Apocalypse](Setup-Hardcore-Apocalypse) |
+| Safe days, dangerous nights | [Night-Only Zombies](Setup-Night-Only) |
+| Calm most of the time, with big announced zombie nights | [Event Nights](Setup-Event-Nights) |
+| Zombies that break into bases | [Siege and Base Defense](Setup-Siege-Server) |
+| A world that gets harder over months | [Slow-Burn Long-Term World](Setup-Slow-Burn) |
+| Many players without lag | [Big Server Performance](Setup-Big-Server) |
+| Other zombie mods in the same pack | [Modpacks and Other Zombie Mods](Setup-Modpacks) |
+
 ## Fast Setup
 
 Run one preset:
@@ -59,14 +74,14 @@ A fresh install already uses Standard.
 | | Casual | Standard (fresh install) | Hardcore |
 |---|---|---|---|
 | Wave checks | every 9 s, 25% chance | every 6 s, 50% chance | every 4 s, 75% chance |
-| Zombies per wave / cap near each player | 1 / 30 | 2 / 50 | 3 / 80 |
+| Zombies per wave / cap near each player (day and night) | 1 / 30 | 2 / 50 | 3 / 80 |
 | Daytime waves start on | day 10 | day 1 | day 0 |
 | Lit areas | any light blocks waves | any light blocks waves | light is ignored |
 | Night spawn chance | x1.25 | x1.5 | x2.0 |
 | Baby zombies | 0% | 5% | 8% |
 | Hordes (at dusk) | every 7 days, 25% chance, 6 min | every 5 days, 50% chance, 10 min | every 3 days, 75% chance, 12 min |
 | Horde strength | x2.0 chance, 3 per wave | x3.0 chance, 5 per wave | x4.0 chance, 8 per wave |
-| Blood moons | 5% of nights, x3.0, 2 per wave | 15% of nights, x5.0, 4 per wave | 25% of nights, x6.0, 6 per wave |
+| Blood moons | 5% of nights from day 7, x3.0, 2 per wave | 15% of nights, x5.0, 4 per wave | 25% of nights, x6.0, 6 per wave |
 | Difficulty scaling | day 10 to 75 | day 3 to 50 | day 1 to 40 |
 | Full-strength bonuses | +10% speed, +6 health, 15% armor, 10% weapon | +20% speed, +10 health, 30% armor, 20% weapon | +30% speed, +16 health, 45% armor, 35% weapon |
 
@@ -113,6 +128,9 @@ Most questions are one command away:
 | Skip time without resetting the apocalypse day | `/time add 12000`, or `/za day set <day>`. Vanilla `/time set` resets the day counter to 0. |
 | Make zombies jump in strength after every horde | `/za scaling steps 10` with `/za events interval 10` |
 | Get bigger waves as the days go on | `/za scaling extrazombies 4` |
+| Give nights their own zombie cap (lower or higher) | `/za spawn nightmax 20` (`0` uses the normal cap) |
+| Make nights more dangerous | `/za spawn nightmultiplier 2.0` (default `1.5`) |
+| No random blood moons before a certain day | `/za bloodmoon startday 10` |
 | Let zombies break or build only during hordes and blood moons | `/za breaking events on` or `/za placing events on`, plus a high `startday`. See [Siege Nights](Config-Guide#siege-nights). |
 | Remove baby zombies | `/za spawn babychance 0` |
 | Make it easier or harder overall | `/za preset casual` or `/za preset hardcore` |
@@ -197,8 +215,11 @@ Include the exact Minecraft version, loader, mod version, config, complete mod l
 
 ## Wiki Pages
 
+- [[Setup Guides|Setup-Guides]]: complete setups for common kinds of worlds and servers
+- [[FAQ]]: short answers to common questions
 - [[Commands]]: every command, example, and valid range
 - [[Config Guide|Config-Guide]]: important settings and safe examples
+- [[Config Reference|Config-Reference]]: every setting with its default and range
 - [[Mod Compatibility|Compatibility]]: supported mods and conflict safeguards
 - [[Troubleshooting]]: common symptoms and fixes
 - [[Safe Uninstall|Safe-Uninstall]]: remove the mod cleanly

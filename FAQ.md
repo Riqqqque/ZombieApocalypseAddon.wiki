@@ -22,6 +22,10 @@ On a multiplayer server, only the server needs it; players can join without it. 
 
 No. A fresh install uses the Standard preset, which is described on [[Home]]. Run `/za` in game to see what is active. If you want a different feel, run `/za preset casual` or `/za preset hardcore`.
 
+### Which setup should I use?
+
+The [[Setup Guides|Setup-Guides]] have step-by-step setups with the exact commands: casual co-op, hardcore, night-only, event nights, siege servers, long-term worlds, big servers, and modpacks with other zombie mods. Pick the one closest to what you want, then tune it.
+
 ### Can I use it on my server or in a modpack?
 
 Singleplayer and private servers for you and your friends need no permission. Public, community, network, or monetized servers should ask first: send a message on CurseForge or Modrinth. Players must always download the mod from its official Modrinth or CurseForge page; do not re-host the jar. Configs, datapacks, and add-ons that depend on the mod without copying it are fine.
@@ -42,7 +46,7 @@ Light it up. Custom waves need complete block darkness by default, so torches, l
 
 ### Can I make it night-only?
 
-Yes: `/za spawn daytime off`. Night waves, blood moons, and dusk hordes keep working. To only delay daytime waves at the start of a world, use `/za spawn daylightstart <day>` instead. By default day 0 is safe in daylight and waves come day and night from day 1.
+Yes: `/za spawn daytime off`. Night waves, blood moons, and dusk hordes keep working. To only delay daytime waves (and scheduled hordes) at the start of a world, use `/za spawn daylightstart <day>` instead. By default day 0 is safe in daylight and waves come day and night from day 1.
 
 ### No zombies are spawning. What do I check?
 
@@ -50,7 +54,7 @@ Run `/za` and `/za spawn`. Common causes: custom waves are off, you are in Creat
 
 ### There are too many zombies, or the server lags.
 
-Lower the pressure with `/za preset casual`, `/za spawn chance 0.25`, `/za spawn amount 1`, or `/za spawn max 30`. Hordes and blood moons multiply the chance, so `/za events chance`, `/za bloodmoon chance`, and their `amount` settings help too. See Server Lag on the [[Troubleshooting]] page.
+Lower the pressure with `/za preset casual`, `/za spawn chance 0.25`, `/za spawn amount 1`, or `/za spawn max 30`. `/za spawn nightmax 20` gives nights their own cap, which also holds during hordes and blood moons at night. Hordes and blood moons multiply the chance, so `/za events chance`, `/za bloodmoon chance`, and their `amount` settings help too. See Server Lag on the [[Troubleshooting]] page.
 
 ### How do I get rid of baby zombies?
 
@@ -65,6 +69,10 @@ By default, every 5th day has a 50% chance of a horde at dusk. It lasts about th
 ### What is a blood moon?
 
 A random night (15% chance by default) where waves are five times as likely and bigger until dawn. `/za bloodmoon start` forces one; outside night it starts at the next nightfall.
+
+### Can I stop blood moons until a certain day?
+
+Yes: `/za bloodmoon startday 10` means random blood moons can only happen from day 10 (`bloodMoonStartDay` in the config). `/za bloodmoon start` still works on any day. Presets set it too: Casual uses day 7, Standard and Hardcore day 0, so apply a preset first and set the start day afterward.
 
 ### Can zombies break and build only during hordes?
 

@@ -30,7 +30,7 @@ Run a setting without a value to check it. For example, `/za spawn chance` shows
 | `/za status` | Shows the same dashboard. |
 | `/zombieapocalypse` | Long alias for `/za`. |
 | `/za preset` | Lists the three safe gameplay presets. |
-| `/za preset casual` | Applies lower pressure, a 10-day daylight grace, no baby zombies, and light-protected bases. |
+| `/za preset casual` | Applies lower pressure, a 10-day daylight grace, no baby zombies, light-protected bases, and no random blood moons before day 7. |
 | `/za preset standard` | Applies the recommended balance. A fresh install already uses it. |
 | `/za preset hardcore` | Applies faster waves, larger events, and quicker scaling. |
 | `/za config` | Shows the config path, the sections normal servers should use, and how to edit safely. |
@@ -61,9 +61,9 @@ Run a setting without a value to check it. For example, `/za spawn chance` shows
 | `/za kill` | `/zkill` |
 | `/za cleanup` | `/zcleanup` |
 
-Both forms run the same code. Existing server scripts and command blocks do not need to change.
+Both forms run the same code. Existing server scripts and command blocks do not need to change. One difference: `/za bloodmoon` with no arguments shows event status like the other topics, while bare `/zbloodmoon` still starts a blood moon for admins so old command blocks keep working.
 
-Presets turn daytime custom waves on and change custom spawning, events, and basic difficulty scaling. They do not enable block breaking, block placing, or towering, and they do not overwrite advanced attribute values.
+Presets turn daytime custom waves on and change custom spawning (including the night cap, which goes back to the day cap), events (including the blood moon start day), and basic difficulty scaling. They do not enable block breaking, block placing, towering, or animal hunting, and they do not overwrite advanced attribute values. The [[Setup Guides|Setup-Guides]] list exactly what a preset replaces.
 
 ## Quick Feature Switches
 
@@ -86,7 +86,7 @@ What `on` changes besides the switch:
 - A switch the feature depends on. Hordes and blood moons turn custom waves back on, and an attribute option turns the attribute system on.
 - A value that would leave the feature doing nothing: a 0% chance, a night multiplier of 1.0, a minimum spawn distance larger than the spawn range allows, a placing block that is missing or unsafe, or a group of bonuses that are all 0.
 
-Every extra change is listed in the command's reply. Features with a start day (breaking, placing, towering) wait for it, and the reply says when they start. `dayone` turns the feature on and sets its start day to 0. Before 2.7.0 / 1.10.0, `on` loaded a fixed preset over the whole section; it no longer does.
+Every extra change is listed in the command's reply. Features with a start day (breaking, placing, towering, hunting, and scaling, plus random blood moons) wait for it, and the reply says when they start. `dayone` turns breaking, placing, or towering on and sets its start day to 0. Before 2.7.0 / 1.10.0, `on` loaded a fixed preset over the whole section; it no longer does.
 
 Use the matching `off` command to disable a feature. `enabled on`, `true`, and `false` inputs are still accepted for older scripts, but Tab completion shows the simpler `on` and `off` choices.
 
@@ -128,6 +128,7 @@ Use the matching `off` command to disable a feature. `enabled on`, `true`, and `
 |---|---|
 | `/zhelp` | Shows built-in command help. |
 | `/zburn` | Shows whether zombies burn in daylight. |
+| `/zburn status` | Same as `/zburn`. |
 | `/zburn <on/off>` | Controls daylight burning. `on` means vanilla-style burning; `off` gives sunlight immunity. |
 | `/zkill` | Removes loaded zombie-class entities from loaded levels. |
 | `/zcleanup` | Removes loaded zombie leftovers and resets apocalypse event state. |
@@ -141,7 +142,7 @@ The defaults are the safest choice for most modpacks. Run `/zcompat status` befo
 |---|---|
 | `/zcompat` | Shows detected supported mods and active safeguards. |
 | `/zcompat status` | Shows the same compatibility status. |
-| `/zcompat on` | Restores the recommended mixed-mod safeguards. |
+| `/zcompat on` | Turns automatic modded-zombie recognition back on. `/za config reset compatibility` restores every safeguard. |
 | `/zcompat off` | Disables automatic modded-zombie recognition. |
 | `/zcompat modded <on/off>` | Toggles automatic recognition of modded `Zombie` subclasses. |
 | `/zcompat difficulty <on/off>` | Toggles addon difficulty scaling for recognized modded zombies. |
@@ -231,18 +232,20 @@ Example that adds modded armor to the late tiers:
 | `/zhorde interval <1-1000000>` | Sets the number of days between scheduled horde rolls. |
 | `/zhorde chance <0.0-1.0>` | Sets the chance a scheduled horde day starts a horde. |
 | `/zhorde dusk <on/off>` | `on` (default): scheduled hordes roll at dusk and arrive with nightfall; they also run in night-only mode. `off`: they roll at dawn instead. |
-| `/zhorde duration <1-10080>` | Sets horde duration in real minutes. `10080` is seven days. |
+| `/zhorde duration <1-10080>` | Sets horde length in minutes of play (1200 game ticks each). `10` lasts from dusk to about dawn. |
 | `/zhorde multiplier <1.0-20.0>` | Multiplies horde spawn-wave chance. |
 | `/zhorde amount <1-100>` | Sets zombies attempted per horde wave. |
 | `/zhorde spawninterval <1-200>` | Sets event spawn-check timing in ticks. Shared with blood moons. |
 | `/zhorde notifications <on/off>` | Toggles horde and blood-moon title alerts. |
-| `/zbloodmoon` | Starts a blood moon now if it is night, or queues one for tonight. |
-| `/zbloodmoon on` | Enables random blood moons with balanced night-event and spawn defaults. |
+| `/zbloodmoon` | Legacy form kept for old scripts: admins start a blood moon now if it is night, or queue one for tonight. `/za bloodmoon` with no arguments shows status instead. |
+| `/zbloodmoon on` | Turns random blood moons on with your current settings. Also turns custom waves on if they were off. |
 | `/zbloodmoon off` | Disables random blood moons and clears any active or queued blood moon. |
-| `/zbloodmoon start` | Explicit form of `/zbloodmoon`. |
-| `/zbloodmoon status` | Shows event status. This read-only route is available to all players. |
+| `/zbloodmoon start` | Starts a blood moon now if it is night, or queues one for tonight. |
+| `/zbloodmoon status` | Shows event status, the same as `/za bloodmoon` and `/za events`. Available to all players. |
 | `/zbloodmoon enabled <on/off>` | Compatibility form of the random blood-moon switch. |
 | `/zbloodmoon chance <0.0-1.0>` | Sets the chance each night becomes a blood moon. |
+| `/zbloodmoon startday` | Shows the first day random blood moons can happen. |
+| `/zbloodmoon startday <day>` | Sets the first day random blood moons can happen. `0` (default) allows them from the first night. `/zbloodmoon start` still works on any day. |
 | `/zbloodmoon multiplier <1.0-50.0>` | Multiplies blood-moon spawn-wave chance. |
 | `/zbloodmoon amount <1-100>` | Sets zombies attempted per blood-moon wave. |
 | `/zbloodmoon spawninterval <1-200>` | Sets event spawn-check timing in ticks. Shared with hordes. |
@@ -255,6 +258,7 @@ Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/
 | Command | What it does |
 |---|---|
 | `/zstats` | Shows your stats, or server summary from console. |
+| `/zstats status` | Same as `/zstats`. |
 | `/zstats on` | Enables kill-stat tracking. Milestone advancements are independent. |
 | `/zstats off` | Pauses kill-stat tracking without deleting saved totals or milestone progress. |
 | `/zstats <player>` | Shows stats for a specific player. |
@@ -268,32 +272,35 @@ Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/
 | `/zdayspawn` | Shows the important custom-spawn settings. |
 | `/zdayspawn status` | Shows the same short status. |
 | `/zdayspawn status all` | Shows every spawn-related toggle and advanced profile state. |
-| `/zdayspawn on` | Enables custom day/night waves with the standard safe spawn preset. |
+| `/zdayspawn on` | Turns custom day/night waves on with your current settings, fixing only a 0% chance or an impossible minimum distance. |
 | `/zdayspawn off` | Stops custom zombie waves and cancels active or queued horde/blood-moon pressure. |
-| `/zdayspawn enabled <on/off>` | Compatibility alias for the main spawn switch. `on` loads the same standard preset. |
-| `/zdayspawn daytime <on/off>` | Controls daytime custom waves. `on` starts daytime waves immediately; `off` is permanent night-only mode. |
+| `/zdayspawn enabled <on/off>` | Compatibility alias for `/zdayspawn on` and `off`. |
+| `/zdayspawn daytime <on/off>` | Controls daytime custom waves. `on` allows them again (they still wait for `daylightstart`); `off` is permanent night-only mode. |
 | `/zdayspawn chance <0.0-1.0>` | Spawn-wave chance each interval. `0.0` means never, `1.0` means every check. |
-| `/zdayspawn interval <ticks>` | Normal spawn check interval. `20` ticks = 1 second. |
-| `/zdayspawn eventinterval <ticks>` | Spawn interval during hordes and blood moons. |
+| `/zdayspawn interval <1-72000>` | Normal spawn check interval. `20` ticks = 1 second. |
+| `/zdayspawn eventinterval <1-200>` | Spawn interval during hordes and blood moons. Same setting as `/zhorde spawninterval`. |
 | `/zdayspawn amount <1-50>` | Mobs attempted per successful wave. |
 | `/zdayspawn attempts <1-40>` | Position attempts per mob. Higher fills waves better but costs more CPU. |
 | `/zdayspawn max <1-500>` | Nearby zombie-class cap per player. |
+| `/zdayspawn nightmax` | Shows the nearby cap used at night. |
+| `/zdayspawn nightmax <0-500>` | Nearby zombie-class cap per player at night, including hordes and blood moons at night. It can be lower or higher than `max`. `0` (default) uses the normal cap. Only custom waves stop at the cap; vanilla spawning is not affected. |
 | `/zdayspawn range <16-128>` | Horizontal spawn range around players. |
 | `/zdayspawn mindist <8-64>` | Minimum spawn distance from players. |
-| `/zdayspawn daylightstart <day>` | Sets a temporary grace period before daytime custom spawning begins. It is saved but ignored in night-only mode. |
+| `/zdayspawn daylightstart <0-1000000>` | Sets a grace period: no daytime custom waves and no scheduled hordes until this day. Night waves and blood moons still happen. In night-only mode it still delays scheduled hordes. |
 | `/zdayspawn maxlight <-1-15>` | Maximum block light for custom spawns. `0` (default) protects lit areas; `-1` ignores block light. |
 | `/zdayspawn sky <on/off>` | Requires open sky for Overworld custom spawns. `off` searches caves and covered spaces near the player. |
 | `/zdayspawn babychance <0.0-1.0>` | Baby zombie chance. `0.0` disables new baby zombie-class spawns. |
 | `/zdayspawn daycounter <on/off>` | Toggles morning day-counter titles. |
-| `/zdayspawn horde <on/off>` | Toggles scheduled horde events. |
-| `/zdayspawn hordechance <0.0-1.0>` | Scheduled horde chance. |
-| `/zdayspawn bloodmoon <on/off>` | Toggles random blood moons. |
-| `/zdayspawn scaling <on/off>` | Toggles day-based scaling. |
-| `/zdayspawn attributes <on/off>` | Toggles advanced attribute modifiers. |
+| `/zdayspawn horde <on/off>` | Same as `/zhorde on` and `/zhorde off`. |
+| `/zdayspawn hordechance <0.0-1.0>` | Scheduled horde chance. Same setting as `/zhorde chance`. |
+| `/zdayspawn bloodmoon <on/off>` | Same as `/zbloodmoon on` and `/zbloodmoon off`. |
+| `/zdayspawn scaling <on/off>` | Same as `/zscaling on` and `/zscaling off`. |
+| `/zdayspawn attributes <on/off>` | Same as `/zattr on` and `/zattr off`. |
 | `/zdayspawn attributescaling <on/off>` | Toggles whether attributes scale with world day difficulty. |
 | `/zdayspawn variantprofiles <on/off>` | Toggles per-zombie-type attribute profiles. |
 | `/zdayspawn contextprofiles <on/off>` | Toggles biome and dimension attribute multipliers. |
 | `/zdayspawn nightboost <on/off>` | Toggles night spawn chance boost. |
+| `/zdayspawn nightmultiplier <1.0-10.0>` | Sets the night spawn chance multiplier. `1.5` (default) means 50% more chance at night. Only used while `nightboost` is on. |
 | `/zdayspawn variants <on/off>` | Toggles zombie variants. |
 | `/zdayspawn biomes <on/off>` | Toggles biome spawn modifiers. |
 | `/zdayspawn nether <on/off>` | Allows custom spawning in the Nether. |
@@ -406,7 +413,7 @@ Towering is disabled by default. `/ztower on` turns on smart towering with your 
 | `/ztower dynamic <on/off>` | Uses the target's block Y level as the normal height limit. |
 | `/ztower offset <0-128>` | Adds block levels above the target while dynamic height is on. Default is `1`. |
 | `/ztower smartdismount <on/off>` | Moves one top rider at a time to collision-free nearby ground after the target stays reachable. |
-| `/ztower jumping <on/off>` | Controls optional top-zombie jump attacks. Normal and unlimited presets leave this off. |
+| `/ztower jumping <on/off>` | Controls optional top-zombie jump attacks. Off by default, and `unlimited` leaves it off. |
 | `/ztower pace <1-1200>` | Sets ticks between growth, safe dismounts, and jump attacks for one tower. Default is `10`. |
 | `/ztower jumpcooldown <1-1200>` | Compatibility alias for `/ztower pace`. |
 | `/ztower dismount <1.0-8.0>` | Sets how close the top zombie must be before jumping off toward the target. |
@@ -436,9 +443,9 @@ Animal hunting is disabled by default. `/zhunt on` lets zombie-class mobs hunt a
 |---|---|
 | `/zhunt` | Shows the current hunting settings. |
 | `/zhunt status` | Shows the same hunting settings plus the day gate. |
-| `/zhunt on` | Enables animal hunting, eating, growth, and horse interactions. |
+| `/zhunt on` | Turns animal hunting, eating, and growth on with your current settings. It waits for `startday`, and the reply says when it starts. Horse zombification and riding are separate switches (`zombifyhorses`, `ridehorses`). |
 | `/zhunt off` | Disables the feature; bonuses already gained stay on existing zombies. |
-| `/zhunt enabled <on/off>` | Compatibility alias for the main feature switch. |
+| `/zhunt enabled <on/off>` | Same as `/zhunt on` and `/zhunt off`. |
 | `/zhunt babies <on/off>` | Lets zombies also hunt baby animals. Off by default. |
 | `/zhunt always <on/off>` | Hunts even when a zombie is fully fed and grown. Cooldowns and caps still apply. |
 | `/zhunt berserker <on/off>` | Removes motivation checks, cooldowns, and daily caps entirely. Use carefully. |
@@ -472,14 +479,14 @@ Advanced attributes are for fine balancing. If you are new, you can ignore this 
 
 | Command | What it does |
 |---|---|
-| `/zattr on` | Enables advanced attributes with conservative scaling and required dependencies. |
+| `/zattr on` | Turns the advanced attribute system on with your current values. |
 | `/zattr off` | Disables the advanced attribute pipeline. |
 | `/zattr status` | Shows attribute system status. |
 | `/zattr keys` | Shows key format help. |
 | `/zattr keys all` | Shows every supported numeric and toggle key. |
 | `/zattr get <key>` | Reads any numeric or on/off attribute setting. Numeric output includes the exact allowed range. |
 | `/zattr set <key> <value>` | Sets a numeric value. |
-| `/zattr toggle <key> <on/off>` | Changes a supported on/off setting. Turning one on also loads the safe attribute preset and required dependencies. |
+| `/zattr toggle <key> <on/off>` | Changes a supported on/off setting. Turning one on also turns the attribute system on if it was off. |
 
 Simple examples:
 

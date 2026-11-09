@@ -76,17 +76,17 @@ Hardcore setup: increase chance/amount slowly, then test with multiple players b
 | Setting | Default | Allowed | What it does |
 |---|---|---|---|
 | `enableDaySpawning` | `true` | `true` / `false` | Main on/off switch for all custom zombie spawning added by this mod. If false, the mod stops creating its own zombie waves around players. Active or queued horde and blood moon pressure is canceled because those events use custom waves. Difficulty, sunlight, drops, stats, optional siege AI, and the morning day counter stay independent. |
-| `enableDaytimeSpawning` | `true` | `true` / `false` | Controls custom waves during daytime in dimensions with a normal day/night cycle. true = custom waves can spawn during both day and night. false = night-only mode. Night waves, blood moons, and dusk hordes still work. Daytime horde waves are blocked, dawn hordes (hordeStartsAtDusk = false) are paused, and /zhorde start is rejected during the day. The Nether, End, and other fixed-time dimensions still use their own dimension toggles. daylightSpawnStartDay is only used while this setting is true. Applying a gameplay preset turns daytime custom spawning back on. |
+| `enableDaytimeSpawning` | `true` | `true` / `false` | Controls custom waves during daytime in dimensions with a normal day/night cycle. true = custom waves can spawn during both day and night. false = night-only mode. Night waves, blood moons, and dusk hordes still work. Daytime horde waves are blocked, dawn hordes (hordeStartsAtDusk = false) are paused, and /za events start is rejected during the day. The Nether, End, and other fixed-time dimensions still use their own dimension toggles. While this is false, daylightSpawnStartDay only delays scheduled hordes. Applying a gameplay preset turns daytime custom spawning back on. |
 | `daySpawnInterval` | `120` | `1` to `72000` | How often the mod checks whether to spawn a custom wave. 20 ticks = 1 second. Default 120 = one check every 6 seconds. Lower numbers mean more checks and more CPU use. 20 or lower is very aggressive. |
 | `daySpawnChance` | `0.5` | `0.0` to `1.0` | Chance that each spawn check turns into a real wave. 0.0 = never spawn, 1.0 = every check spawns a wave. High chance plus a low interval can flood an area quickly. |
-| `maxDayZombiesPerPlayer` | `50` | `1` to `500` | Maximum nearby zombie-class mobs allowed around each player before new custom spawns are skipped. This helps stop overcrowding and keeps performance under control. Beginner: 30-60 is usually sane. Raising this above 100 is for stronger servers. |
+| `maxDayZombiesPerPlayer` | `50` | `1` to `500` | Maximum zombie-class mobs (from any source, vanilla included) within spawnRange of each player before new custom waves are skipped. Applies day and night, including hordes and blood moons, unless maxNightZombiesPerPlayer sets a separate night cap. This helps stop overcrowding and keeps performance under control. Beginner: 30-60 is usually sane. Raising this above 100 is for stronger servers. |
 | `zombiesPerSpawn` | `2` | `1` to `50` | How many mobs the mod tries to place in each successful wave. The real number can be lower if it cannot find enough valid spawn spots. High values feel like mini-hordes and can spike lag if many players are online. |
 | `spawnRange` | `30` | `16` to `128` | How far from each player custom spawns are allowed to appear horizontally. Higher values spread mobs farther out and can make them feel less concentrated. Very high values make the mod check a wider area around every player. |
 | `minSpawnDistance` | `12` | `8` to `64` | Closest distance a custom spawn is allowed to appear from a player. Raise this if mobs feel like they are popping in too close. This must still fit inside the square made by spawnRange. Example: range 30 supports at most about 42 blocks diagonally. A larger minimum pauses custom spawning. |
 | `spawnAttemptsPerZombie` | `10` | `1` to `40` | How many location tries the mod makes for each mob in a wave. Higher values help waves fill more reliably, but they also use more CPU time. Beginner: 5-15 is normal. Do not max this out unless spawn placement is failing badly. |
 | `requireOpenSkyForOverworldSpawns` | `true` | `true` / `false` | If true, overworld custom spawns only happen where the sky is open. Turn this off to search near the player's height for caves, interiors, and covered areas before using the surface. Block-light protection still prevents covered spawns that are brighter than maxBlockLightForSpawning. |
 | `maxBlockLightForSpawning` | `0` | `-1` to `15` | Maximum block light level that still allows custom zombie spawning. This only affects the mod's custom spawn waves. It does not change vanilla natural spawning. Block light means light from blocks like torches, lanterns, glowstone, campfires, and similar sources. Light never makes custom spawns more likely. This setting can only block spawns when the area is too bright. 0 = custom waves only spawn in complete block darkness, so torches and lanterns protect lit areas. This is the default. 7 = classic hostile-mob style limit, allowing spawns in dim spots. 15 = any block light is allowed, which is almost the same as ignoring this check. -1 = ignore block light entirely, so lit bases are not protected from custom waves. Sunlight is ignored on purpose so daytime apocalypse spawning still works. |
-| `daylightSpawnStartDay` | `1` | `0` to `1000000` | Temporary grace period: blocks daytime custom spawning until the world reaches this day number. Default 1 = the first day (day 0) is safe in daylight so players can gather gear; nights are not. 0 = daytime spawning starts immediately. Nighttime custom spawning still works before this day. This value is kept but ignored while enableDaytimeSpawning is false. Use enableDaytimeSpawning = false for permanent night-only spawning. |
+| `daylightSpawnStartDay` | `1` | `0` to `1000000` | Grace period: no custom waves in daylight, and no scheduled hordes, until the day counter (/za day) reaches this number. Default 1 = the first day (day 0) is safe in daylight so players can gather gear; the first night is not. 0 = no grace period. Night waves and blood moons still happen before this day. /za events start ignores it. The horde delay still applies while enableDaytimeSpawning is false. Use enableDaytimeSpawning = false for permanent night-only spawning. |
 
 ## [variants]
 
@@ -97,6 +97,8 @@ Controls which zombie-type mobs can appear in custom waves.
 Safe beginner setup: defaults add variety without making every spawn a special mob.
 
 If the numbers add up high, the mod normalizes them so the total chance stays safe.
+
+In game: /za spawn variants on|off.
 
 | Setting | Default | Allowed | What it does |
 |---|---|---|---|
@@ -125,7 +127,7 @@ Use start day 0 if you want it active immediately after enabling.
 | Setting | Default | Allowed | What it does |
 |---|---|---|---|
 | `enableZombieBlockBreaking` | `false` | `true` / `false` | Main on/off switch for zombie block breaking. false = zombies never break blocks from this mod. true = zombie-class mobs can break blocks after zombieBlockBreakingStartDay if the other rules allow it. |
-| `zombieBlockBreakingStartDay` | `10` | `0` to `1000000` | Apocalypse day when block breaking is allowed to start after the feature is enabled. 0 = active immediately on day 0/day 1 style worlds. 10 = zombies cannot break blocks until the day counter reaches 10. |
+| `zombieBlockBreakingStartDay` | `10` | `0` to `1000000` | Apocalypse day when block breaking is allowed to start after the feature is enabled. 0 = active from the first day. 10 = zombies cannot break blocks until the day counter reaches 10. |
 | `zombieBlockBreakingDuringEvents` | `false` | `true` / `false` | If true, zombies can also break blocks during hordes and blood moons before zombieBlockBreakingStartDay. The main switch above still has to be on. Once the start day is reached it works every night and day. Siege nights example: turn this on and set the start day to 50. Zombies break blocks only during events, then all the time from day 50. |
 | `zombieBlockBreakingInterval` | `100` | `20` to `72000` | How often each zombie can attempt block breaking. 20 ticks = 1 second. Default 100 = each zombie checks at most once every 5 seconds. Lower values feel more aggressive but cost more CPU on crowded servers. |
 | `zombieBlockBreakingChance` | `0.2` | `0.0` to `1.0` | Chance that a scheduled block-breaking check actually tries to break a block. 0.0 = never break, 1.0 = every scheduled check tries. Default 0.20 means 20% per scheduled check. |
@@ -158,7 +160,7 @@ Use start day 0 if you want it active immediately after enabling.
 | Setting | Default | Allowed | What it does |
 |---|---|---|---|
 | `enableZombieBlockPlacing` | `false` | `true` / `false` | Main on/off switch for zombie block placing. false = zombies never place blocks from this mod. true = zombie-class mobs can place blocks after zombieBlockPlacingStartDay if the other rules allow it. |
-| `zombieBlockPlacingStartDay` | `15` | `0` to `1000000` | Apocalypse day when block placing is allowed to start after the feature is enabled. 0 = active immediately on day 0/day 1 style worlds. 15 = zombies cannot place blocks until the day counter reaches 15. |
+| `zombieBlockPlacingStartDay` | `15` | `0` to `1000000` | Apocalypse day when block placing is allowed to start after the feature is enabled. 0 = active from the first day. 15 = zombies cannot place blocks until the day counter reaches 15. |
 | `zombieBlockPlacingDuringEvents` | `false` | `true` / `false` | If true, zombies can also place blocks during hordes and blood moons before zombieBlockPlacingStartDay. The main switch above still has to be on. Once the start day is reached it works every night and day. Siege nights example: turn this on and set the start day to 50. Zombies place blocks only during events, then all the time from day 50. |
 | `zombieBlockPlacingInterval` | `100` | `20` to `72000` | How often each zombie can attempt block placing. 20 ticks = 1 second. Default 100 = each zombie checks at most once every 5 seconds. Lower values feel more aggressive but cost more CPU on crowded servers. |
 | `zombieBlockPlacingChance` | `0.15` | `0.0` to `1.0` | Chance that a scheduled block-placing check actually tries to place a block. 0.0 = never place, 1.0 = every scheduled check tries. Default 0.15 means 15% per scheduled check. |
@@ -192,7 +194,7 @@ Checks are staggered by entity ID so large hordes do not all scan on the same ti
 | Setting | Default | Allowed | What it does |
 |---|---|---|---|
 | `enableZombieTowering` | `false` | `true` / `false` | Main on/off switch for zombie towering. false = zombies never form passenger stacks from this mod. true = recognized Zombie subclasses can form moving stacks after zombieToweringStartDay. |
-| `zombieToweringStartDay` | `20` | `0` to `1000000` | Apocalypse day when towering is allowed to start after the feature is enabled. 0 = active immediately on day 0/day 1 style worlds. 20 = zombies cannot tower until the day counter reaches 20. |
+| `zombieToweringStartDay` | `20` | `0` to `1000000` | Apocalypse day when towering is allowed to start after the feature is enabled. 0 = active from the first day. 20 = zombies cannot tower until the day counter reaches 20. |
 | `zombieToweringDuringEvents` | `false` | `true` / `false` | If true, zombies can also tower during hordes and blood moons before zombieToweringStartDay. The main switch above still has to be on. Once the start day is reached it works every night and day. Siege nights example: turn this on and set the start day to 50. Zombies tower only during events, then all the time from day 50. |
 | `zombieToweringStanding` | `false` | `true` / `false` | How tower zombies look. false (default) = each zombie rides the one below and is drawn sitting; towers move smoothly. true = they stand on each other's heads instead. Standing towers can look slightly wobbly while they move, because the game sends mob positions to players a few times a second. Still towers look solid either way. Changing this takes existing towers apart; they re-form in the new pose. Command: /za towering pose sit\|stand |
 | `zombieToweringInterval` | `20` | `1` to `72000` | How often each zombie can check for a towering opportunity. 20 ticks = 1 second. Checks are spread across ticks using the entity ID. Lower values react faster but increase nearby-entity scans in crowded areas. |
@@ -204,12 +206,12 @@ Checks are staggered by entity ID so large hordes do not all scan on the same ti
 | `zombieToweringMaxTowersPerPlayer` | `3` | `0` to `1000000` | Maximum number of separate zombie towers that may target one player at the same time. Default 3 allows pressure from several directions without turning every crowd into a tower. 0 = unlimited. Lowering this live releases extra loaded towers cleanly. |
 | `zombieToweringDynamicHeightEnabled` | `true` | `true` / `false` | Smart height limit for normal zombie towers. true = grow only through the target's block Y level plus zombieToweringTargetHeightOffset. false = use zombieToweringMaxHeightAboveTarget instead. Default true keeps stacks useful without letting them grow above a grounded player. |
 | `zombieToweringTargetHeightOffset` | `1` | `0` to `128` | Extra block levels allowed above the target while dynamic height is enabled. Default 1 means the top zombie may occupy the block level at player Y + 1. This uses block Y levels, so normal passenger spacing does not stop one level too early. |
-| `zombieToweringSmartDismountEnabled` | `true` | `true` / `false` | Let towers return to normal zombies when stacking is no longer useful. When a target stays on reachable ground, riders move one at a time to nearby safe floor positions. The short stability delay prevents a single jump or pathfinding hiccup from collapsing the tower. Blocked or unsafe dismount positions are rejected instead of putting zombies inside the floor. Disable this only for intentionally permanent or unlimited towers. |
+| `zombieToweringSmartDismountEnabled` | `true` | `true` / `false` | Let towers return to normal zombies when stacking is no longer useful. When a target stays on reachable ground, riders move one at a time to nearby safe floor positions. The short stability delay prevents a single jump or pathfinding hiccup from collapsing the tower. Blocked or unsafe dismount positions are rejected instead of putting zombies inside the floor. Disable this only for intentionally permanent or unlimited towers. While zombieToweringRequireObstacle is false, towers may form on open ground, so they are not taken apart for it. |
 | `zombieToweringJumpingEnabled` | `false` | `true` / `false` | Controls whether the top zombie can jump off a tall-enough tower toward its target. Default false keeps normal towers stable and lets smart dismounting handle grounded targets. When enabled, inherited hit/knockback velocity is discarded so riders cannot be launched. |
 | `zombieToweringJumpCooldownTicks` | `10` | `1` to `1200` | Minimum delay between changes to the same tower: growth, safe dismounts, and jump attacks. Default 10 ticks makes stacks build and separate gradually instead of snapping together. 20 ticks = 1 second. Lower values react faster; higher values look calmer and cost less CPU. The config key keeps its old jumpCooldown name so existing server configs remain compatible. |
-| `zombieToweringDismountDistance` | `2.75` | `1.0` to `8.0` | Horizontal distance from the target where a high-enough stacked zombie jumps off to attack. Default 2.75 blocks lets the upper zombie clear a wall edge without launching from far away. |
-| `zombieToweringVerticalBoost` | `0.48` | `0.1` to `1.0` | Upward velocity used when the upper zombie jumps off its stack toward the target. Default 0.48 clears a normal block edge without acting like flight. |
-| `zombieToweringForwardBoost` | `0.18` | `0.0` to `0.6` | Horizontal velocity toward the target when a stacked zombie jumps off. The result is capped so repeated attempts cannot create runaway horizontal speed. |
+| `zombieToweringDismountDistance` | `2.75` | `1.0` to `8.0` | Horizontal distance from the target where a high-enough stacked zombie jumps off to attack. Only used when zombieToweringJumpingEnabled is true. Default 2.75 blocks lets the upper zombie clear a wall edge without launching from far away. |
+| `zombieToweringVerticalBoost` | `0.48` | `0.1` to `1.0` | Upward velocity used when the upper zombie jumps off its stack toward the target. Only used when zombieToweringJumpingEnabled is true. Default 0.48 clears a normal block edge without acting like flight. |
+| `zombieToweringForwardBoost` | `0.18` | `0.0` to `0.6` | Horizontal velocity toward the target when a stacked zombie jumps off. Only used when zombieToweringJumpingEnabled is true. The result is capped so repeated attempts cannot create runaway horizontal speed. |
 | `zombieToweringMaxHeightAboveTarget` | `8` | `0` to `1000000` | Fallback height above the target when dynamic height is disabled. 0 = no configured height cap. Values 1 and higher set the maximum blocks above the target. Use 0 with max stack size 0 only when intentionally allowing unrestricted towers. |
 | `zombieToweringRequireObstacle` | `true` | `true` / `false` | If true, towering only starts for a meaningfully raised target or a genuinely blocked route. Ordinary ground combat, crowd collisions, and normal player jumps are ignored. Leave this true for smooth gameplay. false allows towers to form anywhere, including flat ground. |
 
@@ -232,11 +234,11 @@ Hardcore setup: increase one setting at a time, not all at once.
 | `enableHordeEvents` | `true` | `true` / `false` | Enables scheduled horde days that can trigger large pressure spikes. Admins can still use horde commands even if this automatic system is disabled. Hordes require the main custom spawning switch because they strengthen custom waves. |
 | `hordeIntervalDays` | `5` | `1` to `1000000` | How often the mod reaches a scheduled horde day. Example: 5 means every 5th day is checked for a horde. |
 | `hordeStartChance` | `0.5` | `0.0` to `1.0` | Chance that a scheduled horde day actually starts a horde. It is rolled at dusk, or at dawn when hordeStartsAtDusk is false. 0.0 = scheduled days never trigger, 1.0 = every scheduled day triggers. |
-| `hordeStartsAtDusk` | `true` | `true` / `false` | true (default) = scheduled hordes roll their start chance at dusk (around 18:00 in-game), so the horde hits just as night begins. false = they roll at dawn instead. This also allows scheduled hordes while enableDaytimeSpawning is false, since the horde begins at nightfall rather than during the day. Manual horde commands are unaffected and still follow the normal daytime rules. |
+| `hordeStartsAtDusk` | `true` | `true` / `false` | true (default) = scheduled hordes roll their start chance at dusk (around 18:00 in-game), so the horde hits just as night begins. false = they roll at dawn instead. This also allows scheduled hordes while enableDaytimeSpawning is false, since the horde begins at nightfall rather than during the day. daylightSpawnStartDay still delays scheduled hordes. Manual horde commands are unaffected and still follow the normal daytime rules. |
 | `hordeDurationMinutes` | `10` | `1` to `10080` | How long a horde lasts, in minutes of play (1200 game ticks each). Default 10 lasts from dusk to about dawn when hordes start at dusk. Longer hordes keep the stronger event settings active for more time. |
 | `hordeSpawnMultiplier` | `3.0` | `1.0` to `20.0` | Extra spawn chance multiplier used while a horde is active. 1.0 = no extra boost, 3.0 = three times the normal chance. High values can overwhelm players and servers very fast. |
 | `hordeZombiesPerSpawn` | `5` | `1` to `100` | How many mobs each custom wave tries to spawn during a horde. This overrides the normal wave size while the event is active. Do not raise this too high unless the server is strong and the pack is meant to be brutal. |
-| `eventSpawnInterval` | `20` | `1` to `200` | Spawn check interval used during hordes and blood moons. Lower values mean more frequent checks. 20 ticks = 1 second. Performance warning: this runs for every eligible player during events. |
+| `eventSpawnInterval` | `20` | `1` to `200` | Spawn check interval used during hordes and blood moons. Lower values mean more frequent checks. 20 ticks = 1 second. Performance warning: this runs for every eligible player during events. Keep this at or below daySpawnInterval, or events check for waves less often than normal play. |
 | `enableEventNotifications` | `true` | `true` / `false` | Shows on-screen title popups when major events start or end. This includes horde and blood moon announcements. |
 | `enableDayCounterAnnouncements` | `true` | `true` / `false` | Shows the current day on screen each morning as a title popup. Useful as a visible day counter for players without checking commands. |
 
@@ -252,10 +254,13 @@ Safe beginner setup: keep chance low and avoid huge multipliers.
 
 In game: /za bloodmoon on turns random blood moons on and keeps every value below as you set it.
 
+/za bloodmoon startday <day> keeps early nights free of random blood moons.
+
 | Setting | Default | Allowed | What it does |
 |---|---|---|---|
-| `enableBloodMoon` | `true` | `true` / `false` | Enables random blood moon nights. Admins can still force a blood moon with the command even if this is off. Blood moons require the main custom spawning switch because they strengthen custom waves. |
-| `bloodMoonChance` | `0.15` | `0.0` to `1.0` | Chance each night becomes a blood moon. 0.0 = never, 1.0 = every night. |
+| `enableBloodMoon` | `true` | `true` / `false` | Enables random blood moon nights from bloodMoonStartDay on. Admins can still force a blood moon with the command even if this is off. Blood moons require the main custom spawning switch because they strengthen custom waves. |
+| `bloodMoonChance` | `0.15` | `0.0` to `1.0` | Chance each night (from bloodMoonStartDay on) becomes a blood moon. 0.0 = never, 1.0 = every night. |
+| `bloodMoonStartDay` | `0` | `0` to `1000000` | First day (the day counter, /za day) that can roll a random blood moon. 0 = blood moons can happen from the first night. Example: 10 keeps the first ten nights free of random blood moons. /za bloodmoon start still works on any day. |
 | `bloodMoonSpawnMultiplier` | `5.0` | `1.0` to `50.0` | Extra spawn chance multiplier used during a blood moon. 1.0 = no extra boost, 5.0 = five times the normal chance. High values can turn one night into a server-wide stress test. |
 | `bloodMoonZombiesPerSpawn` | `4` | `1` to `100` | How many mobs each custom wave tries to spawn during a blood moon. This overrides the normal wave size while the blood moon is active. Raise slowly if you want harder nights without runaway mob counts. |
 
@@ -277,7 +282,7 @@ Hardcore setup: lower scalingStartDay or maxScalingDay, but test before combinin
 | `scalingStartDay` | `3` | `0` to `1000000` | The first day where scaling starts to increase. Before this day, the scaling factor stays at 0%. |
 | `maxScalingDay` | `50` | `1` to `1000000` | The day where scaling reaches full strength. After this day, the legacy scaling factor stays at 100%. |
 | `scalingStepDays` | `0` | `0` to `1000000` | 0 = strength climbs a little every day. Above 0 = strength only rises once every this many days, on the morning after each step. Example: 10 makes zombies jump in strength on days 11, 21, 31 and so on. Set it to the same value as hordeIntervalDays so each jump lands the morning after a scheduled horde. |
-| `maxExtraZombiesPerWave` | `0` | `0` to `50` | Extra zombies added to every custom wave at 100% scaling, including horde and blood moon waves. It grows with the scaling strength, so 4 means +2 at 50% and +4 at full strength. 0 = scaling never changes wave size. maxDayZombiesPerPlayer still caps the total around each player. |
+| `maxExtraZombiesPerWave` | `0` | `0` to `50` | Extra zombies added to every custom wave at 100% scaling, including horde and blood moon waves. It grows with the scaling strength, so 4 means +2 at 50% and +4 at full strength. 0 = scaling never changes wave size. maxDayZombiesPerPlayer (or maxNightZombiesPerPlayer at night) still caps the total around each player. |
 | `maxSpeedBoost` | `0.2` | `0.0` to `1.0` | Maximum extra movement speed from the legacy scaling system at 100% scaling. 0.2 means up to 20% more movement speed. Be careful: speed changes are very noticeable in combat. |
 | `maxHealthBoost` | `10` | `0` to `40` | Maximum extra health added by the legacy scaling system at 100% scaling. 10 means up to 10 extra health points, which equals 5 extra hearts. |
 | `maxArmorChance` | `0.3` | `0.0` to `1.0` | Chance a scaled zombie gets armor at 100% scaling. 0.0 = never, 1.0 = always. Which armor it gets comes from tier1Gear to tier4Gear below. |
@@ -542,12 +547,17 @@ NIGHT SPAWN BOOST
 
 Raises custom spawn chance at night. This does not directly change zombie speed or health.
 
+maxNightZombiesPerPlayer can give nights their own nearby zombie cap.
+
+In game: /za spawn nightboost on|off, /za spawn nightmultiplier <1.0-10.0>, /za spawn nightmax <0-500>.
+
 Safe beginner setup: 1.5 keeps nights scarier without making every check guaranteed.
 
 | Setting | Default | Allowed | What it does |
 |---|---|---|---|
-| `enableNightBoost` | `true` | `true` / `false` | Adds an extra spawn chance boost at night. This stacks on top of normal spawn settings in dimensions with a real day/night cycle. Nether, End, and other fixed-time dimensions do not receive a permanent night boost. |
+| `enableNightBoost` | `true` | `true` / `false` | Adds an extra spawn chance boost at night. This stacks on top of normal spawn settings in dimensions with a real day/night cycle. Nether, End, and other fixed-time dimensions do not receive a permanent night boost. Night here follows vanilla mob spawning, so a daytime thunderstorm also counts as night. |
 | `nightSpawnMultiplier` | `1.5` | `1.0` to `10.0` | Extra spawn chance multiplier used at night. 1.0 = no extra boost, 1.5 = 50% more chance at night. |
+| `maxNightZombiesPerPlayer` | `0` | `0` to `500` | Separate nearby zombie cap for night. It can be higher or lower than maxDayZombiesPerPlayer. 0 = nights use maxDayZombiesPerPlayer. Example: 20 keeps nights calmer; 80 lets nights get much busier than days. It counts the same way as the day cap and also holds during hordes and blood moons at night. Only custom waves stop at the cap. Vanilla spawning is not affected. Night here follows vanilla mob spawning, so a daytime thunderstorm also counts as night. Works even when enableNightBoost is false. Fixed-time dimensions such as the Nether always use the day cap. |
 
 ## [biomes]
 
@@ -558,6 +568,8 @@ Controls biome-based variant chances and dimension custom spawning.
 Safe beginner setup: leave Nether and End spawning off unless the pack is designed around it.
 
 Performance warning: enabling extra dimensions means more places can run custom spawn checks.
+
+In game: /za spawn biomes on|off, /za spawn nether on|off, /za spawn end on|off.
 
 | Setting | Default | Allowed | What it does |
 |---|---|---|---|
@@ -576,6 +588,8 @@ A mercy system that reduces custom spawn pressure after a player dies.
 
 Recommended for public servers so players do not get spawn-camped by fresh waves.
 
+In game: /za spawn cooldown on|off.
+
 | Setting | Default | Allowed | What it does |
 |---|---|---|---|
 | `enableDeathCooldown` | `true` | `true` / `false` | Temporarily lowers custom spawn pressure around players after they die. This helps prevent repeated instant-death loops. |
@@ -590,6 +604,8 @@ Cosmetic sound and particle feedback when custom waves spawn.
 
 Safe to disable if players find it noisy or if you want slightly less client-side clutter.
 
+In game: /za spawn effects on|off.
+
 | Setting | Default | Allowed | What it does |
 |---|---|---|---|
 | `enableSpawnEffects` | `true` | `true` / `false` | Enables extra sound and particle feedback when custom spawns happen. One effect is produced per successful wave instead of once per zombie. Purely cosmetic. |
@@ -600,7 +616,7 @@ Safe to disable if players find it noisy or if you want slightly less client-sid
 
 STATISTICS
 
-Controls kill totals shown by /zstats.
+Controls kill totals shown by /za stats.
 
 Milestone advancements use their own progress so achievements can still work if this is disabled.
 
@@ -608,7 +624,7 @@ Quick control: /za stats on or /za stats off.
 
 | Setting | Default | Allowed | What it does |
 |---|---|---|---|
-| `enableStatistics` | `true` | `true` / `false` | Tracks zombie kill totals shown by /zstats. Milestone advancements keep their own progress so achievements can still work if this is off. |
+| `enableStatistics` | `true` | `true` / `false` | Tracks zombie kill totals shown by /za stats. Milestone advancements keep their own progress so achievements can still work if this is off. |
 
 ## [drops]
 
@@ -642,7 +658,7 @@ Zombies hunt animals whose drops include zombie_food tag items, plus any forced 
 
 Food items come from the zombieapocalypseaddon:zombie_food item tag (vanilla meats and rotten flesh).
 
-Manage it in game with /zhunt or /za hunting.
+Manage it in game with /za hunt.
 
 | Setting | Default | Allowed | What it does |
 |---|---|---|---|
@@ -652,9 +668,9 @@ Manage it in game with /zhunt or /za hunting.
 | `berserkerHunting` | `false` | `true` / `false` | If true, zombies ignore hunt motivation checks, cooldowns, and daily caps entirely. Very aggressive. Intended for short events or hardcore packs. |
 | `huntStartDay` | `0` | `0` to `1000000` | First apocalypse day when zombies may hunt animals. 0 = hunting allowed from world start. 5 = hunting begins on day 5. |
 | `huntCooldownTicks` | `1200` | `0` to `72000` | Cooldown between successful hunts for each zombie, in ticks. 1200 = 1 minute. Only used when berserkerHunting is false. |
-| `huntCapPerZombiePerDay` | `10` | `0` to `100000` | Maximum successful animal hunts per zombie within one Minecraft day. 0 = zombies can hunt but kills never count against a daily cap. Only used when berserkerHunting is false. |
+| `huntCapPerZombiePerDay` | `10` | `0` to `100000` | Maximum successful animal hunts per zombie within one Minecraft day. 0 = no daily cap. Only used when berserkerHunting is false. |
 | `huntCapPerLevelPerDay` | `20` | `0` to `100000` | Maximum successful hunts by all zombies in the same dimension within one Minecraft day. 0 = no dimension-wide cap. Only used when berserkerHunting is false. |
-| `huntFollowDistanceFactor` | `1.0` | `0.0` to `64.0` | Multiplier applied to a zombie's follow range while searching for animals. 1.0 = normal follow range, 2.0 = double it. |
+| `huntFollowDistanceFactor` | `1.0` | `0.0` to `64.0` | Multiplier applied to a zombie's follow range while searching for animals. 1.0 = normal follow range, 2.0 = double it. 0 stops zombies finding prey. Above 3 widens every zombie's search and can lag busy servers. |
 | `eatDroppedFood` | `true` | `true` / `false` | If true, zombies seek out dropped zombie_food items, eat them to heal, and grow permanent bonus health. This is the core feeding mechanic. |
 | `eatCooldownTicks` | `40` | `0` to `72000` | Cooldown after a successful eating action, in ticks. |
 | `healthPerNutrition` | `1` | `0` to `40` | Health restored per food nutrition point when a zombie eats, in half-hearts. 1 = each nutrition point restores half a heart. Overflow becomes bonus max health. |
