@@ -59,6 +59,7 @@ These go on top of the Standard values (`/za preset standard`, or the table on [
 | Even quieter between events | `/za spawn chance 0.02` and `/za events multiplier 20` (one wave every 200 seconds or so, 60% per second during hordes) |
 | Event nights less intense | `/za events multiplier 5` and `/za bloodmoon multiplier 5` |
 | Bigger event crowds | `/za spawn nightmax 80` |
+| Bigger blood moon crowds only | `/za spawn bloodmoonmax 100` |
 | Larger event waves | `/za events amount 8` and `/za bloodmoon amount 6` |
 | Events further apart | `/za events interval 7` |
 | Only scheduled events, no random blood moons | `/za bloodmoon off` |

@@ -31,7 +31,7 @@ Run these in order:
 
 - `preset standard` first, because presets set the interval and attempts back to their normal values.
 - `interval 200` checks every 10 seconds instead of every 6. `amount 1` and `attempts 5` cut the spawn-spot searching per successful check to a quarter of Standard's (5 tries instead of 20).
-- `max 30` and `nightmax 20` are the most important lines: they decide how many zombies can be loaded per player, day and night. The night cap also holds during hordes and blood moons at night.
+- `max 30` and `nightmax 20` are the most important lines: they decide how many zombies can be loaded per player, day and night. The night cap also holds during hordes and blood moons at night, unless you set a separate blood moon cap with `/za spawn bloodmoonmax`.
 - `events spawninterval 40` checks every 2 seconds during events instead of every second. It is the same setting as `/za spawn eventinterval`.
 - `effects off` drops the spawn sound and smoke, which saves a little network traffic.
 

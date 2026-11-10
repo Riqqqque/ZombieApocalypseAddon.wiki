@@ -54,7 +54,7 @@ Run `/za` and `/za spawn`. Common causes: custom waves are off, you are in Creat
 
 ### There are too many zombies, or the server lags.
 
-Lower the pressure with `/za preset casual`, `/za spawn chance 0.25`, `/za spawn amount 1`, or `/za spawn max 30`. `/za spawn nightmax 20` gives nights their own cap, which also holds during hordes and blood moons at night. Hordes and blood moons multiply the chance, so `/za events chance`, `/za bloodmoon chance`, and their `amount` settings help too. See Server Lag on the [[Troubleshooting]] page.
+Lower the pressure with `/za preset casual`, `/za spawn chance 0.25`, `/za spawn amount 1`, or `/za spawn max 30`. `/za spawn nightmax 20` gives nights their own cap, which also holds during hordes at night and during blood moons, unless `/za spawn bloodmoonmax` gives blood moons their own. Hordes and blood moons multiply the chance, so `/za events chance`, `/za bloodmoon chance`, and their `amount` settings help too. See Server Lag on the [[Troubleshooting]] page.
 
 ### How do I get rid of baby zombies?
 

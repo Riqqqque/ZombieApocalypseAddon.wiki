@@ -12,9 +12,9 @@ New here? Read [what a fresh install does](#what-a-fresh-install-does), then the
 
 | Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.10.0 | `zombieapocalypseaddon-2.10.0.jar` |
-| NeoForge | 1.20.1 | 1.13.0 | `zombieapocalypseaddon-neoforge-1.20.1-1.13.0.jar` |
-| Forge | 1.20.1 | 1.13.0 | `zombieapocalypseaddon-forge-1.20.1-1.13.0.jar` |
+| NeoForge | 1.21.1 | 2.11.0 | `zombieapocalypseaddon-2.11.0.jar` |
+| NeoForge | 1.20.1 | 1.14.0 | `zombieapocalypseaddon-neoforge-1.20.1-1.14.0.jar` |
+| Forge | 1.20.1 | 1.14.0 | `zombieapocalypseaddon-forge-1.20.1-1.14.0.jar` |
 
 Do not install more than one loader version.
 
@@ -129,6 +129,7 @@ Most questions are one command away:
 | Make zombies jump in strength after every horde | `/za scaling steps 10` with `/za events interval 10` |
 | Get bigger waves as the days go on | `/za scaling extrazombies 4` |
 | Give nights their own zombie cap (lower or higher) | `/za spawn nightmax 20` (`0` uses the normal cap) |
+| Give blood moons their own zombie cap | `/za spawn bloodmoonmax 100` (`0` uses the night cap) |
 | Make nights more dangerous | `/za spawn nightmultiplier 2.0` (default `1.5`) |
 | No random blood moons before a certain day | `/za bloodmoon startday 10` |
 | Let zombies break or build only during hordes and blood moons | `/za breaking events on` or `/za placing events on`, plus a high `startday`. See [Siege Nights](Config-Guide#siege-nights). |

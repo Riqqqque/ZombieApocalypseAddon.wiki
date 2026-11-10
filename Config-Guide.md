@@ -144,12 +144,28 @@ Use:
 maxNightZombiesPerPlayer = 20
 ```
 
-This setting is in `[nightspawning]`. At night, custom waves stop once 20 zombie-class mobs are near a player, hordes and blood moons included. `0` (default) uses `maxDayZombiesPerPlayer` at night too. It can also be higher than the day cap for busier nights. A daytime thunderstorm counts as night here, as it does for vanilla mob spawning, and fixed-time dimensions such as the Nether always use the day cap. Presets set it back to `0`.
+This setting is in `[nightspawning]`. At night, custom waves stop once 20 zombie-class mobs are near a player, hordes included, and blood moons too unless they have their own cap (below). `0` (default) uses `maxDayZombiesPerPlayer` at night too. It can also be higher than the day cap for busier nights. A daytime thunderstorm counts as night here, as it does for vanilla mob spawning, and fixed-time dimensions such as the Nether always use the day cap. Presets set it back to `0`.
 
 The matching live command is:
 
 ```mcfunction
 /za spawn nightmax 20
+```
+
+### Give Blood Moons Their Own Zombie Cap
+
+Use:
+
+```toml
+maxBloodMoonZombiesPerPlayer = 100
+```
+
+This setting is in `[bloodmoon]`. While a blood moon is active, custom waves stop once 100 zombie-class mobs are near a player. `0` (default) uses the night cap, or `maxDayZombiesPerPlayer` when no night cap is set. It can be lower or higher than the other caps. Presets set it back to `0`.
+
+The matching live command is:
+
+```mcfunction
+/za spawn bloodmoonmax 100
 ```
 
 ### Zombie Block Breaking

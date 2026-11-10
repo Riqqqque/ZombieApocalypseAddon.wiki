@@ -29,7 +29,7 @@ Not sure? Start with nothing at all: a fresh install already runs the Standard p
 
 - custom waves, daytime waves, variants, night boost, hordes, blood moons, and difficulty scaling all switched on
 - wave interval, chance, size, and nearby cap
-- the night cap (`nightmax`), which goes back to `0`, the same cap as by day
+- the night cap (`nightmax`) and blood moon cap (`bloodmoonmax`), which go back to `0`, the same cap as by day
 - spawn range `30`, minimum distance `12`, attempts `10`, and the open-sky rule on
 - daylight start day, block-light limit, and baby zombie chance
 - hordes at dusk, and their interval, chance, duration, multiplier, wave size, and event check interval

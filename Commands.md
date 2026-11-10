@@ -283,7 +283,9 @@ Hordes and blood moons strengthen the mod's custom waves. `/zhorde start` and `/
 | `/zdayspawn attempts <1-40>` | Position attempts per mob. Higher fills waves better but costs more CPU. |
 | `/zdayspawn max <1-500>` | Nearby zombie-class cap per player. |
 | `/zdayspawn nightmax` | Shows the nearby cap used at night. |
-| `/zdayspawn nightmax <0-500>` | Nearby zombie-class cap per player at night, including hordes and blood moons at night. It can be lower or higher than `max`. `0` (default) uses the normal cap. Only custom waves stop at the cap; vanilla spawning is not affected. |
+| `/zdayspawn nightmax <0-500>` | Nearby zombie-class cap per player at night, including hordes at night and blood moons unless `bloodmoonmax` is set. It can be lower or higher than `max`. `0` (default) uses the normal cap. Only custom waves stop at the cap; vanilla spawning is not affected. |
+| `/zdayspawn bloodmoonmax` | Shows the nearby cap used during blood moons. |
+| `/zdayspawn bloodmoonmax <0-500>` | Nearby zombie-class cap per player while a blood moon is active. It can be lower or higher than the other caps. `0` (default) uses the night cap, or `max` when no night cap is set. |
 | `/zdayspawn range <16-128>` | Horizontal spawn range around players. |
 | `/zdayspawn mindist <8-64>` | Minimum spawn distance from players. |
 | `/zdayspawn daylightstart <0-1000000>` | Sets a grace period: no daytime custom waves and no scheduled hordes until this day. Night waves and blood moons still happen. In night-only mode it still delays scheduled hordes. |

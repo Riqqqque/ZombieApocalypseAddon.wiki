@@ -38,6 +38,7 @@ Common causes:
 - spawn interval is too high
 - nearby zombie cap is already full
 - the night cap (`maxNightZombiesPerPlayer`) is lower than the day cap and already full
+- during a blood moon, the blood moon cap (`maxBloodMoonZombiesPerPlayer`) is set low and already full
 - the player is in a mushroom field (`mushroomSafeZone`)
 - the player is in the Nether or End, where custom spawning is off by default
 - `enableDaytimeSpawning` is off while testing during the day

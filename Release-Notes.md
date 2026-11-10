@@ -1,5 +1,18 @@
 # Release Notes
 
+## 2.11.0 (NeoForge 1.21.1) / 1.14.0 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.11.0) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Features
+
+- Blood moon zombie cap. `/za spawn bloodmoonmax <0-500>` (`maxBloodMoonZombiesPerPlayer` in `[bloodmoon]`) sets how many zombie-class mobs can be near each player while a blood moon is active before custom waves stop. `0` (default) keeps using the night cap, or the normal cap when no night cap is set. Day, night, and blood moon caps can now each be set on their own.
+
+### Changes
+
+- `/za`, `/za spawn status all`, and `/za bloodmoon` show the blood moon cap when one is set.
+- Presets set the blood moon cap back to `0`.
+
 ## 2.10.0 (NeoForge 1.21.1) / 1.13.0 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.10.0) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
