@@ -1,5 +1,18 @@
 # Release Notes
 
+## 2.12.0 (NeoForge 1.21.1) / 1.15.0 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.12.0) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Features
+
+- Endless scaling. `/za scaling endless <0-100>` (`endlessScalingPercentPerDay` in `[scaling]`) keeps zombies getting stronger after the full-strength day, forever. With `1`, strength is 150% fifty days after `maxScalingDay` and 200% after a hundred. Health, speed, attribute scaling, and extra zombies per wave keep growing; armor and weapon chances stay at their full-strength values. `0` (default) keeps strength at 100%. See [[Config Guide|Config-Guide]].
+
+### Changes
+
+- `/za scaling` shows what happens after full strength, and `/za` shows strength above 100% when endless scaling has passed it.
+- Extra zombies from `/za scaling extrazombies` can go past the set number while strength is above 100%, up to +100 per wave. The nearby zombie caps still apply.
+
 ## 2.11.0 (NeoForge 1.21.1) / 1.14.0 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.11.0) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)

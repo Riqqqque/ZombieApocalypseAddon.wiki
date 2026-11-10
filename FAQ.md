@@ -82,7 +82,7 @@ Yes. Turn on `events` for breaking or placing and give them a late start day, an
 
 ### How do zombies get stronger?
 
-From day 3 to day 50 by default, they gain up to 20% speed, 10 health (5 hearts), and a growing chance of armor and weapons. `/za scaling` shows today's strength. `/za scaling steps 10` makes strength rise in jumps every 10 days instead of daily, and `/za scaling extrazombies 4` adds zombies to every wave as strength rises.
+From day 3 to day 50 by default, they gain up to 20% speed, 10 health (5 hearts), and a growing chance of armor and weapons. `/za scaling` shows today's strength. `/za scaling steps 10` makes strength rise in jumps every 10 days instead of daily, and `/za scaling extrazombies 4` adds zombies to every wave as strength rises. `/za scaling endless 1` keeps strength rising 1% a day after the full-strength day, forever.
 
 ### Can zombies wear armor or weapons from other mods?
 

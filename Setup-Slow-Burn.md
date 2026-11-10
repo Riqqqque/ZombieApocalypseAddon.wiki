@@ -102,6 +102,7 @@ Hordes stay mild Casual hordes (twice the chance, 3 zombies per wave, checked ev
 |---|---|
 | Progress twice as fast | `/za scaling maxday 100`, then halve every start day above |
 | Progress slower | `/za scaling maxday 365` |
+| Keep getting harder after day 201 | `/za scaling endless 1` (+1% strength per day, forever) |
 | Keep blocks safe forever | `/za breaking off` and `/za placing off` |
 | Sieges on horde nights before the start days | `/za breaking events on` (same for `placing` and `towering`) |
 | Make later hordes count more | `/za events amount 6` |
@@ -118,6 +119,7 @@ Hordes stay mild Casual hordes (twice the chance, 3 zombies per wave, checked ev
 ```mcfunction
 /za scaling steps 0
 /za scaling extrazombies 0
+/za scaling endless 0
 /za hunt off
 /za breaking off
 /za placing off

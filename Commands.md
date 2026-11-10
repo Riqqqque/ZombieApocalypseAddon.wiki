@@ -184,6 +184,8 @@ The apocalypse day is the world's day counter. Vanilla `/time set` (including `/
 | `/zscaling maxday <1-1000000>` | Sets the day where scaling reaches full strength. If it is not later than `startday`, scaling reaches full strength immediately at the start day. |
 | `/zscaling steps <0-1000000>` | `0` (default) raises strength a little every day. Any other value raises it only once every that many days, on the morning after each step: `10` raises it on days 11, 21, 31, and so on. Match it to the horde interval so each jump follows a horde. |
 | `/zscaling extrazombies <0-50>` | Adds up to this many zombies to every custom wave at full strength, including horde and blood moon waves. It grows with the scaling strength. Default `0`. |
+| `/zscaling endless` | Shows the endless scaling rate. |
+| `/zscaling endless <0.0-100.0>` | Endless scaling: after `maxday`, strength keeps rising by this percent every day, forever. `1` gives 150% fifty days after `maxday` and 200% after a hundred. Health, speed, attribute scaling, and `extrazombies` keep growing (extra zombies up to +100); armor and weapon chances stay at their full-strength values. `0` (default) stops at 100%. |
 | `/zscaling speed <0.0-1.0>` | Sets the full-strength legacy movement-speed bonus. `0.2` means 20%. |
 | `/zscaling health <0-40>` | Sets the full-strength legacy health bonus in health points. Two points equal one heart. |
 | `/zscaling armorchance <0.0-1.0>` | Sets the full-strength armor chance. |

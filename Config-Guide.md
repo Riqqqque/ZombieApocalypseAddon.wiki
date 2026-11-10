@@ -429,6 +429,23 @@ Scaling makes zombies stronger as the world day increases. `/za scaling` can cha
 
 `scalingStepDays` makes strength rise in jumps instead of every day: with `10`, it rises on days 11, 21, 31, and so on. `maxExtraZombiesPerWave` adds zombies to every custom wave as strength rises, including horde and blood moon waves; `maxDayZombiesPerPlayer` (or `maxNightZombiesPerPlayer` at night, when set) still caps the total around each player.
 
+#### Endless Scaling
+
+By default strength stops at 100% on `maxScalingDay`. To keep it rising slowly forever:
+
+```toml
+# [scaling]
+maxScalingDay = 100
+endlessScalingPercentPerDay = 1.0
+```
+
+```mcfunction
+/za scaling maxday 100
+/za scaling endless 1
+```
+
+With these values strength is 100% on day 100, 150% on day 150, and 200% on day 200. Past 100%, the health and speed bonuses, the advanced attribute scale settings, and `maxExtraZombiesPerWave` keep growing (extra zombies stop at +100 per wave). Armor and weapon chances and gear tiers stay at their full-strength values. Speed grows too, so keep the rate low: `0.5` to `2` is a slow climb. `scalingStepDays` still applies, so with steps the endless part also rises in jumps. `0` (default) turns it off.
+
 ### Advanced Attributes
 
 The attribute system lets you tune health, attack, speed, armor, follow range, and knockback resistance. New users should leave this alone until the basic spawn settings feel good.
