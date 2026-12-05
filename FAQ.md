@@ -118,7 +118,7 @@ Yes. Everything is saved in `config/zombieapocalypseaddon-common.toml`, which ap
 
 ### My settings keep changing back to defaults.
 
-Update to 2.7.0 or later (1.10.0 or later on 1.20.1). Older versions had `on` commands that loaded presets and a file-watching problem on 1.20.1; both are fixed. The [[Troubleshooting]] page explains what happened and how to recover old values from the `.bak` files in your config folder.
+Update to 2.12.1 or later (1.15.1 or later on 1.20.1). Older versions had `on` commands that loaded presets, file-watching problems, and on NeoForge 1.21.1 a file saved with a BOM or a typo was replaced with defaults at startup; all of these are fixed. The [[Troubleshooting]] page explains what happened and how to recover old values from the `.bak` files in your config folder.
 
 ### Is it safe to edit the config file while the game is running?
 

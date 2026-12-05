@@ -12,9 +12,9 @@ New here? Read [what a fresh install does](#what-a-fresh-install-does), then the
 
 | Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.12.0 | `zombieapocalypseaddon-2.12.0.jar` |
-| NeoForge | 1.20.1 | 1.15.0 | `zombieapocalypseaddon-neoforge-1.20.1-1.15.0.jar` |
-| Forge | 1.20.1 | 1.15.0 | `zombieapocalypseaddon-forge-1.20.1-1.15.0.jar` |
+| NeoForge | 1.21.1 | 2.12.1 | `zombieapocalypseaddon-2.12.1.jar` |
+| NeoForge | 1.20.1 | 1.15.1 | `zombieapocalypseaddon-neoforge-1.20.1-1.15.1.jar` |
+| Forge | 1.20.1 | 1.15.1 | `zombieapocalypseaddon-forge-1.20.1-1.15.1.jar` |
 
 Do not install more than one loader version.
 

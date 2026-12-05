@@ -1,5 +1,17 @@
 # Release Notes
 
+## 2.12.1 (NeoForge 1.21.1) / 1.15.1 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.12.1) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Fixes
+
+- NeoForge 1.21.1: a config file saved as "UTF-8 with BOM" (Notepad and some editors do this) or with one typo anywhere no longer gets replaced with defaults at startup. The mod removes the BOM, leaves out only the broken line, names it in the log and to the first operator who joins, and keeps the original as `zombieapocalypseaddon-common.toml.broken`. Forge and NeoForge 1.20.1 start normally in the same case instead of refusing to start.
+- NeoForge 1.21.1: saving the config while the game runs no longer loses the edit when the loader reads it half written. The mod now watches the file itself, like the 1.20.1 builds, and applies a save only once it is finished.
+- A command run while the config file has a syntax error no longer saves over the file on NeoForge 1.21.1; it says which line to fix, like the 1.20.1 builds.
+- On/off settings written with quotes, like `enableZombieBlockPlacing = "true"`, are read as normal true/false instead of breaking `/za` status commands.
+- Config syntax error messages name the line that is wrong.
+
 ## 2.12.0 (NeoForge 1.21.1) / 1.15.0 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.12.0) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
