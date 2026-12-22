@@ -170,7 +170,7 @@ Examples:
 /zday set 10
 ```
 
-The apocalypse day is the world's day counter. Vanilla `/time set` (including `/time set day`) resets it to 0; use `/time add 12000` to skip ahead, or `/zday set` to change the day.
+Use `/za day set <day>` to change the apocalypse day without moving the clock. To skip half a day, use `/time of minecraft:overworld add 12000` on 26.1.2 or `/time add 12000` on 1.21.1 and 1.20.1. Setting the clock directly can reset the day counter.
 
 ## Difficulty Scaling
 
@@ -327,6 +327,13 @@ Block breaking is disabled by default. The safe defaults also protect containers
 | `/zblockbreak enabled <on/off>` | Compatibility alias for the main feature switch. |
 | `/zblockbreak startday <0-1000000>` | Sets the first day zombies may break blocks. |
 | `/zblockbreak events <on/off>` | Also lets zombies break blocks during hordes and blood moons before the start day. From the start day on it works all the time. Default `off`. |
+| `/zblockbreak blocks` | Shows the saved block filter. |
+| `/zblockbreak blocks list` | Same as `/za breaking blocks list`. An empty list allows all otherwise eligible blocks. |
+| `/zblockbreak blocks add <block>` | Adds an exact registered block ID such as `minecraft:glass`. Existing protections still apply. |
+| `/zblockbreak blocks remove <block>` | Removes an ID. Removing the final ID lifts the filter. |
+| `/zblockbreak blocks clear` | Clears the filter. To stop all breaking, use `/za breaking off`. |
+| `/zblockbreak duration` | Shows how long a successful attempt takes. |
+| `/zblockbreak duration <0-72000>` | Sets ticks of continuous work on one block. Default `0` means instant. At 20 ticks per second, `60` takes three seconds. |
 | `/zblockbreak interval <20-72000>` | Sets ticks between attempts for each zombie. `20` ticks = 1 second. |
 | `/zblockbreak chance <0.0-1.0>` | Sets the chance that a scheduled attempt runs. |
 | `/zblockbreak range <1-4>` | Sets how far ahead a zombie checks. `1` is safest. |

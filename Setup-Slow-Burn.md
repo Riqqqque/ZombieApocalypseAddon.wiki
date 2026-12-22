@@ -91,7 +91,7 @@ Hordes stay mild Casual hordes (twice the chance, 3 zombies per wave, checked ev
 
 ## Keeping A Long World Healthy
 
-- **Do not use vanilla `/time set`.** It resets the day counter to 0 and the whole progression with it. Use `/time add <ticks>`. If it happens, `/za day set <day>` puts the day back without moving the clock.
+- Use `/za day set <day>` to change the apocalypse day without moving the clock. To skip half a day, use `/time of minecraft:overworld add 12000` on 26.1.2 or `/time add 12000` on 1.21.1 and 1.20.1. Setting the clock directly can reset the day counter.
 - **Check progress** with `/za day` and `/za scaling`.
 - **Updating the mod keeps your settings.** They live in the config file, and settings added by a new version arrive with their defaults. Read the [[Release Notes|Release-Notes]] first.
 - **Back up before day 100**, when zombies start changing blocks.

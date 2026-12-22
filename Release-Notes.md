@@ -1,5 +1,39 @@
 # Release Notes
 
+## 3.0.1 (NeoForge 26.1.2)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v3.0.1) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Fixes
+
+- A blood moon queued by day with `/zbloodmoon` now starts that night, even if that night already had its random roll (for example after `/time set` or `/za day set`).
+- Stopping a horde around the time hordes roll no longer lets another one start right after it. The next horde can roll on the following day.
+
+No settings or commands changed.
+
+## 2.13.1 (NeoForge 1.21.1) / 1.16.1 (Forge and NeoForge 1.20.1)
+
+[GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.13.1) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)
+
+### Fixes
+
+- A blood moon queued by day with `/zbloodmoon` now starts that night, even if that night already had its random roll (for example after `/time set` or `/za day set`).
+- Stopping a horde around the time hordes roll no longer lets another one start right after it. The next horde can roll on the following day.
+
+No settings or commands changed.
+
+## 3.0.0 (NeoForge 26.1.2)
+
+- Requires Java 25 and targets NeoForge 26.1.2.130.
+- Keeps the 2.13.0 config settings and defaults, including the block list and breaking duration.
+- Follow the [upgrade and rollback steps](Home#upgrading-from-1211) on a copy of the world. Keep the original 1.21.1 instance intact.
+
+## 2.13.0 (NeoForge 1.21.1) / 1.16.0 (Forge and NeoForge 1.20.1)
+
+- Choose exactly which blocks zombies can break with `/za breaking blocks`. The list works alongside existing protections.
+- Set the time a zombie must spend on one block with `/za breaking duration <ticks>`. Chance applies once at the start.
+- Upgrades default to an empty filter and a duration of zero, preserving the previous behavior.
+
 ## 2.12.1 (NeoForge 1.21.1) / 1.15.1 (Forge and NeoForge 1.20.1)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v2.12.1) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)

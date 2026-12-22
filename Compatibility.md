@@ -100,6 +100,7 @@ Folder names differ by Minecraft version:
 
 | Minecraft | Entity type tags | Item tags |
 |---|---|---|
+| 26.1.2 | `data/zombieapocalypseaddon/tags/entity_type/` | `data/zombieapocalypseaddon/tags/item/` |
 | 1.21.1 | `data/zombieapocalypseaddon/tags/entity_type/` | `data/zombieapocalypseaddon/tags/item/` |
 | 1.20.1 | `data/zombieapocalypseaddon/tags/entity_types/` | `data/zombieapocalypseaddon/tags/items/` |
 

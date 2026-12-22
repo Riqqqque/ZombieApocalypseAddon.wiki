@@ -148,6 +148,15 @@ If it shows `-1`, someone disabled the protection. Restore it with:
 
 Remember this only checks block light from torches, lanterns, and similar blocks - it does not check sunlight, and it does not stop daytime waves. Use `/za spawn daytime off` for night-only spawning. To allow spawns in dim spots instead, raise the value (for example `7`).
 
+## Zombies Ignore A Listed Block
+
+1. Check `/za breaking status` for the start day, event rules and protections.
+2. Run `/za breaking blocks list`. Glass panes need `minecraft:glass_pane`, even if `minecraft:glass` is listed. Invalid IDs never match. Correct malformed entries in the config.
+3. Check hardness, tool requirements, light, block entities, claims and `mobGriefing`. Listing an ID cannot override a protection.
+4. Check the interval, chance and duration. Once a zombie starts, it needs uninterrupted time on the same block. Set `/za breaking duration 0` to restore instant breaks on successful attempts.
+
+To stop all damage from this feature, run `/za breaking off`. Clearing the list or removing the last ID removes the restriction.
+
 ## Zombies Break Wood But Not Stone
 
 Stone, ores, and metal blocks are tool-required blocks and stay protected even when the hardness limit allows them. Allow them through:

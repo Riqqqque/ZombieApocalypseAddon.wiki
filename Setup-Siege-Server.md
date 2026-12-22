@@ -81,13 +81,25 @@ maxNightZombiesPerPlayer = 60
 - A one-block gap or one-block step will not stop zombies that can place blocks. Height and solid stone walls will.
 - Towers need a crowd. Narrow approaches and spread-out defenses keep crowds small.
 
+## Limit damage to windows and oak planks
+
+For a fresh setup, insert these commands before `/za breaking on`. On an existing server, first check `/za breaking blocks list` for previous entries.
+
+```mcfunction
+/za breaking blocks add minecraft:glass
+/za breaking blocks add minecraft:oak_planks
+/za breaking duration 60
+```
+
+Add `minecraft:glass_pane` separately for panes. At 20 ticks per second each successful attempt takes three seconds. The same filter applies after day 50. Removing the last entry or clearing the list restores all eligible blocks.
+
 ## Tuning
 
 | To make it... | Run |
 |---|---|
 | Let late-game zombies break stone too | `/za breaking toolblocks on` and `/za breaking hardness 50` |
 | Break only soft blocks | `/za breaking hardness 1.0` |
-| Make breaking faster | `/za breaking chance 0.4` |
+| Increase the chance of starting an attempt | `/za breaking chance 0.4` |
 | Build with a different block | `/za placing block minecraft:dirt` |
 | Allow more blocks per zombie | `/za placing limit 16` |
 | Taller towers | `/za towering offset 3` |

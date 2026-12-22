@@ -178,6 +178,8 @@ The important settings are under `[blockbreaking]`:
 enableZombieBlockBreaking = false
 zombieBlockBreakingStartDay = 10
 zombieBlockBreakingDuringEvents = false
+zombieBlockBreakingAllowedBlocks = ""
+zombieBlockBreakingDuration = 0
 zombieBlockBreakingInterval = 100
 zombieBlockBreakingChance = 0.2
 zombieBlockBreakingRange = 1
@@ -193,7 +195,18 @@ zombieBlockBreakingAllowLightBlocks = false
 
 Default `100` ticks means each zombie checks at most once every 5 seconds, then has a 20% chance to try. Containers, machines, light sources, blocks requiring tools, unloaded areas, world-border blocks, and unbreakable blocks remain protected by default.
 
-For the safest setup, keep range at `1`, keep drops disabled, and keep all three `Allow` settings false. Protection mods can cancel the loader block-break event when `zombieBlockBreakingRespectMobGriefing` is true.
+To limit damage to glass and oak planks, replace the two default values under `[blockbreaking]` with these lines.
+
+```toml
+zombieBlockBreakingAllowedBlocks = "minecraft:glass,minecraft:oak_planks"
+zombieBlockBreakingDuration = 60
+```
+
+Use one comma-separated string of exact block IDs. Invalid IDs never match. A blank string removes the filter. Listed blocks must still pass all protection checks.
+
+The duration accepts 0 to 72000 ticks. A successful attempt breaks immediately at 0. At 60 the zombie must keep working on the same block for three seconds at 20 ticks per second. Chance applies once at the start. Existing configs use a blank filter and 0 ticks by default.
+
+For the safest setup, keep range at `1`, keep drops disabled, and keep the container, tool and light permissions false. Protection mods can cancel the loader block-break event when `zombieBlockBreakingRespectMobGriefing` is true.
 
 ### Zombie Block Placing
 

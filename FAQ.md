@@ -8,11 +8,16 @@ Short answers to the questions people ask most. Commands that change settings ne
 
 | Minecraft | Loader | File |
 |---|---|---|
+| 26.1.2 | NeoForge 26.1.2.130 | `zombieapocalypseaddon-neoforge-26.1.2-3.0.1.jar` |
 | 1.21.1 | NeoForge | `zombieapocalypseaddon-<version>.jar` |
 | 1.20.1 | NeoForge | `zombieapocalypseaddon-neoforge-1.20.1-<version>.jar` |
 | 1.20.1 | Forge | `zombieapocalypseaddon-forge-1.20.1-<version>.jar` |
 
 Forge and NeoForge files are not interchangeable. The [[Home]] page lists the current version numbers.
+
+### Can I upgrade a 1.21.1 world?
+
+Try 3.0.1 on a separate copy with Java 25. Keep the entire original 1.21.1 instance for rollback. See the [upgrade steps](Home#upgrading-from-1211) before opening the world.
 
 ### Do players need the mod too?
 
@@ -90,7 +95,7 @@ Yes. Hold the item and run `/za gear add <tier>`, or add it by ID with `/za gear
 
 ### Why did the day counter go back to 0?
 
-Vanilla `/time set` (including `/time set day`) resets the world's day counter, and the mod uses that counter for its day. Use `/time add 12000` to skip ahead, or `/za day set <day>` to set the day without changing the time.
+Use `/za day set <day>` to change the apocalypse day without moving the clock. To skip half a day, use `/time of minecraft:overworld add 12000` on 26.1.2 or `/time add 12000` on 1.21.1 and 1.20.1. Setting the clock directly can reset the day counter.
 
 ## Base Pressure
 
@@ -98,9 +103,15 @@ Vanilla `/time set` (including `/time set day`) resets the world's day counter, 
 
 Yes, but all three are off by default. Turn them on with `/za breaking on`, `/za placing on`, and `/za towering on`. Each one waits for its start day (10, 15, and 20 by default); add `dayone` instead of `on` to start today. They respect the `mobGriefing` game rule and claim or protection mods by default.
 
+### Can zombies break just glass and wooden planks?
+
+Yes. With breaking off and the list empty, run `/za breaking blocks add minecraft:glass` and `/za breaking blocks add minecraft:oak_planks`. Add each additional wood species or glass variant separately. Set `/za breaking duration 60` for three seconds per block at 20 ticks per second, then run `/za breaking on`.
+
+Check the list with `/za breaking blocks list`. Clearing it or removing its last entry restores all otherwise eligible blocks. Use `/za breaking off` to disable breaking.
+
 ### Zombies break wood but not stone. Why?
 
-Stone, ores, and metal need the right tool, and those blocks are protected by default. Run `/za breaking toolblocks on`, and raise the hardness limit with `/za breaking hardness 50` for tougher blocks. Bedrock and other unbreakable blocks are never broken.
+If you use a block list, add the exact ID first. Stone, ores, and metal need the right tool, and those blocks are protected by default. Run `/za breaking toolblocks on`, and raise the hardness limit with `/za breaking hardness 50` for tougher blocks. Bedrock and other unbreakable blocks are never broken.
 
 ### Can tower zombies stand instead of sitting?
 

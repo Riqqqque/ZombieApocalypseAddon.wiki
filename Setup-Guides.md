@@ -21,7 +21,7 @@ Not sure? Start with nothing at all: a fresh install already runs the Standard p
 - **Run the preset first, then the rest.** A preset replaces the settings in the list below, so anything you set before it is lost. Every guide that uses a preset puts it first.
 - **`on` keeps your settings.** `/za breaking on` and the other `on` commands only turn a feature on (plus anything it depends on) and wait for its start day. `dayone` instead of `on` starts it today.
 - **Back up the world** before turning on block breaking, block placing, or towering.
-- **Never use vanilla `/time set` on a running world.** It resets the day counter that hordes and difficulty use. Use `/time add <ticks>`, and `/za day set <day>` to put the day back.
+- Use `/za day set <day>` to change the apocalypse day without moving the clock. To skip half a day, use `/time of minecraft:overworld add 12000` on 26.1.2 or `/time add 12000` on 1.21.1 and 1.20.1. Setting the clock directly can reset the day counter.
 
 ### What A Preset Replaces
 
@@ -68,13 +68,13 @@ To see an event without waiting:
 
 `/za bloodmoon start` begins now if it is night, otherwise at the next nightfall. Blood moons end at dawn. There is no `stop`, but `/za bloodmoon off` clears an active or queued one; run `/za bloodmoon on` afterward to allow random ones again.
 
-To try a later day, set the clock first and the day second, because `/time set` resets the day:
+On 26.1.2, use `/za day set 20` and wait for dusk. On 1.21.1 and 1.20.1, set the clock first and the day second so the clock change does not undo the day change.
 
 ```mcfunction
 /time set 11900
 /za day set 20
 ```
 
-This puts you just before dusk on day 20. A scheduled horde rolls at dusk on days that divide evenly by the horde interval (day 20 with interval 5 or 10), once the `daylightstart` grace period has passed. Jumping the clock across dusk with `/time add` skips that day's roll; use `/za events start` instead.
+The two commands above put you just before dusk on day 20. A scheduled horde rolls at dusk on days that divide evenly by the horde interval (day 20 with interval 5 or 10), once the `daylightstart` grace period has passed. Jumping the clock across dusk with `/time add` skips that day's roll; use `/za events start` instead.
 
 Creative and Spectator players do not attract custom waves. Test in Survival.

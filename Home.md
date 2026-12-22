@@ -8,15 +8,27 @@ New here? Read [what a fresh install does](#what-a-fresh-install-does), then the
 
 [Download on Modrinth](https://modrinth.com/mod/apocolypseaddon/versions) | [Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files) | [Report a problem](https://github.com/Riqqqque/ZombieApocalypseAddon/issues/new/choose)
 
-## Current Builds
+## Current builds
 
 | Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.12.1 | `zombieapocalypseaddon-2.12.1.jar` |
-| NeoForge | 1.20.1 | 1.15.1 | `zombieapocalypseaddon-neoforge-1.20.1-1.15.1.jar` |
-| Forge | 1.20.1 | 1.15.1 | `zombieapocalypseaddon-forge-1.20.1-1.15.1.jar` |
+| NeoForge | 1.21.1 | 2.13.1 | `zombieapocalypseaddon-2.13.1.jar` |
+| NeoForge | 1.20.1 | 1.16.1 | `zombieapocalypseaddon-neoforge-1.20.1-1.16.1.jar` |
+| Forge | 1.20.1 | 1.16.1 | `zombieapocalypseaddon-forge-1.20.1-1.16.1.jar` |
 
-Do not install more than one loader version.
+Install only the file matching your game and loader.
+
+## Minecraft 26.1.2
+
+Version 3.0.1 targets **NeoForge 26.1.2.130 and Java 25**. Its file is `zombieapocalypseaddon-neoforge-26.1.2-3.0.1.jar`. The three builds above remain available for older worlds.
+
+### Upgrading from 1.21.1
+
+1. On Minecraft 1.21.1, record the day, event settings, block list and kill totals. Stop the server or close the world. Back up the entire instance, including the world, config, mods and loader. Keep that backup untouched.
+2. Prepare a separate 26.1.2 instance with Java 25, NeoForge 26.1.2.130 and matching versions of your other mods and data packs. Copy the world and config into it. Replace the 1.21.1 jar with the 3.0.1 jar in the new instance only.
+3. Open the copy. Compare `/za day status`, `/za events status`, `/za breaking blocks list` and `/za stats status` with your original settings. Check player progress and builds, save, restart and check again.
+
+**Rollback** requires the original instance. Stop the 26.1.2 copy and restore the untouched 1.21.1 world, config, loader and mods together. Never open a converted world in 1.21.1. Changes made after the backup stay in the newer copy.
 
 ## What A Fresh Install Does
 
@@ -125,7 +137,7 @@ Most questions are one command away:
 | Stop custom spawns during the day | `/za spawn daytime off` |
 | Have hordes arrive at dawn instead of nightfall | `/za events dusk off` (hordes arrive at dusk by default) |
 | Make the first day dangerous too | `/za spawn daylightstart 0` (day 0 is safe in daylight by default) |
-| Skip time without resetting the apocalypse day | `/time add 12000`, or `/za day set <day>`. Vanilla `/time set` resets the day counter to 0. |
+| Skip time without resetting the apocalypse day | Use `/za day set <day>` to change the apocalypse day without moving the clock. To skip half a day, use `/time of minecraft:overworld add 12000` on 26.1.2 or `/time add 12000` on 1.21.1 and 1.20.1. Setting the clock directly can reset the day counter. |
 | Make zombies jump in strength after every horde | `/za scaling steps 10` with `/za events interval 10` |
 | Get bigger waves as the days go on | `/za scaling extrazombies 4` |
 | Keep zombies getting stronger after the last scaling day | `/za scaling endless 1` (+1% strength per day, forever; `0` is off) |
@@ -136,6 +148,7 @@ Most questions are one command away:
 | Let zombies break or build only during hordes and blood moons | `/za breaking events on` or `/za placing events on`, plus a high `startday`. See [Siege Nights](Config-Guide#siege-nights). |
 | Remove baby zombies | `/za spawn babychance 0` |
 | Make it easier or harder overall | `/za preset casual` or `/za preset hardcore` |
+| Limit damage to glass and oak planks | Start with an empty list. Run `/za breaking blocks add minecraft:glass`, `/za breaking blocks add minecraft:oak_planks` and `/za breaking duration 60` before `/za breaking on`. |
 | Let zombies break stone and ores | `/za breaking on`, then `/za breaking toolblocks on` and `/za breaking hardness 50` |
 | Have zombies hunt animals and grow stronger | `/za hunt on` |
 | Make tower zombies stand on each other instead of sitting | `/za towering pose stand` (`/za towering pose sit` goes back) |
