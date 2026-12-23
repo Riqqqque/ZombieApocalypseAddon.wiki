@@ -332,7 +332,12 @@ Block breaking is disabled by default. The safe defaults also protect containers
 | `/zblockbreak blocks add <block>` | Adds an exact registered block ID such as `minecraft:glass`. Existing protections still apply. |
 | `/zblockbreak blocks remove <block>` | Removes an ID. Removing the final ID lifts the filter. |
 | `/zblockbreak blocks clear` | Clears the filter. To stop all breaking, use `/za breaking off`. |
-| `/zblockbreak duration` | Shows how long a successful attempt takes. |
+| `/zblockbreak profiles` | Lists break times by exact entity ID. |
+| `/zblockbreak profiles list` | Same as `/za breaking profiles list`. |
+| `/zblockbreak profiles set <entity> <ticks>` | Sets a duration of 0 to 72000 ticks. For example, `/za breaking profiles set minecraft:husk 40` gives husks two seconds at 20 ticks per second. |
+| `/zblockbreak profiles remove <entity>` | Restores the global duration for one type. |
+| `/zblockbreak profiles clear` | Restores the global duration for all types. |
+| `/zblockbreak duration` | Shows the global duration for types without a profile. |
 | `/zblockbreak duration <0-72000>` | Sets ticks of continuous work on one block. Default `0` means instant. At 20 ticks per second, `60` takes three seconds. |
 | `/zblockbreak interval <20-72000>` | Sets ticks between attempts for each zombie. `20` ticks = 1 second. |
 | `/zblockbreak chance <0.0-1.0>` | Sets the chance that a scheduled attempt runs. |

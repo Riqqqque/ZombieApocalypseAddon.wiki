@@ -16,6 +16,12 @@ Compatible `Zombie` subclasses can also use sunlight protection and the optional
 
 The addon's own custom waves still choose its normal Zombie, Husk, Drowned, and Zombie Villager variants. Other mods remain responsible for spawning their own custom entities.
 
+## Break times for modded zombies
+
+Check `/za compatibility` and use tab completion after `/za breaking profiles set` to find the exact entity ID. Replace `minecraft:husk` in `/za breaking profiles set minecraft:husk 40` with that ID. At 20 ticks per second, 40 ticks means two seconds of continuous work after a successful attempt.
+
+Tab completion lists all registered entities. A profile only affects an eligible `Zombie` subclass when breaking is enabled. Adding a mob to an include list cannot give it the required base class. Existing exclusions, external AI rules and block protections still apply.
+
 ## Built-In Support
 
 - Zombie Awareness

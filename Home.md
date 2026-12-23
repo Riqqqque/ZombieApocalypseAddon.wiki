@@ -12,20 +12,20 @@ New here? Read [what a fresh install does](#what-a-fresh-install-does), then the
 
 | Loader | Minecraft | Mod version | File name |
 |---|---:|---:|---|
-| NeoForge | 1.21.1 | 2.13.1 | `zombieapocalypseaddon-2.13.1.jar` |
-| NeoForge | 1.20.1 | 1.16.1 | `zombieapocalypseaddon-neoforge-1.20.1-1.16.1.jar` |
-| Forge | 1.20.1 | 1.16.1 | `zombieapocalypseaddon-forge-1.20.1-1.16.1.jar` |
+| NeoForge | 1.21.1 | 2.14.0 | `zombieapocalypseaddon-2.14.0.jar` |
+| NeoForge | 1.20.1 | 1.17.0 | `zombieapocalypseaddon-neoforge-1.20.1-1.17.0.jar` |
+| Forge | 1.20.1 | 1.17.0 | `zombieapocalypseaddon-forge-1.20.1-1.17.0.jar` |
 
 Install only the file matching your game and loader.
 
 ## Minecraft 26.1.2
 
-Version 3.0.1 targets **NeoForge 26.1.2.130 and Java 25**. Its file is `zombieapocalypseaddon-neoforge-26.1.2-3.0.1.jar`. The three builds above remain available for older worlds.
+Version 3.1.0 targets **NeoForge 26.1.2.130 and Java 25**. Its file is `zombieapocalypseaddon-neoforge-26.1.2-3.1.0.jar`. The three builds above remain available for older worlds.
 
 ### Upgrading from 1.21.1
 
 1. On Minecraft 1.21.1, record the day, event settings, block list and kill totals. Stop the server or close the world. Back up the entire instance, including the world, config, mods and loader. Keep that backup untouched.
-2. Prepare a separate 26.1.2 instance with Java 25, NeoForge 26.1.2.130 and matching versions of your other mods and data packs. Copy the world and config into it. Replace the 1.21.1 jar with the 3.0.1 jar in the new instance only.
+2. Prepare a separate 26.1.2 instance with Java 25, NeoForge 26.1.2.130 and matching versions of your other mods and data packs. Copy the world and config into it. Replace the 1.21.1 jar with the 3.1.0 jar in the new instance only.
 3. Open the copy. Compare `/za day status`, `/za events status`, `/za breaking blocks list` and `/za stats status` with your original settings. Check player progress and builds, save, restart and check again.
 
 **Rollback** requires the original instance. Stop the 26.1.2 copy and restore the untouched 1.21.1 world, config, loader and mods together. Never open a converted world in 1.21.1. Changes made after the backup stay in the newer copy.
@@ -148,6 +148,7 @@ Most questions are one command away:
 | Let zombies break or build only during hordes and blood moons | `/za breaking events on` or `/za placing events on`, plus a high `startday`. See [Siege Nights](Config-Guide#siege-nights). |
 | Remove baby zombies | `/za spawn babychance 0` |
 | Make it easier or harder overall | `/za preset casual` or `/za preset hardcore` |
+| Give husks a faster break time | Run `/za breaking profiles set minecraft:husk 40` for two seconds at 20 ticks per second. Check `/za breaking profiles list`. |
 | Limit damage to glass and oak planks | Start with an empty list. Run `/za breaking blocks add minecraft:glass`, `/za breaking blocks add minecraft:oak_planks` and `/za breaking duration 60` before `/za breaking on`. |
 | Let zombies break stone and ores | `/za breaking on`, then `/za breaking toolblocks on` and `/za breaking hardness 50` |
 | Have zombies hunt animals and grow stronger | `/za hunt on` |

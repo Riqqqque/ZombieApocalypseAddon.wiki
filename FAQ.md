@@ -8,7 +8,7 @@ Short answers to the questions people ask most. Commands that change settings ne
 
 | Minecraft | Loader | File |
 |---|---|---|
-| 26.1.2 | NeoForge 26.1.2.130 | `zombieapocalypseaddon-neoforge-26.1.2-3.0.1.jar` |
+| 26.1.2 | NeoForge 26.1.2.130 | `zombieapocalypseaddon-neoforge-26.1.2-3.1.0.jar` |
 | 1.21.1 | NeoForge | `zombieapocalypseaddon-<version>.jar` |
 | 1.20.1 | NeoForge | `zombieapocalypseaddon-neoforge-1.20.1-<version>.jar` |
 | 1.20.1 | Forge | `zombieapocalypseaddon-forge-1.20.1-<version>.jar` |
@@ -17,7 +17,7 @@ Forge and NeoForge files are not interchangeable. The [[Home]] page lists the cu
 
 ### Can I upgrade a 1.21.1 world?
 
-Try 3.0.1 on a separate copy with Java 25. Keep the entire original 1.21.1 instance for rollback. See the [upgrade steps](Home#upgrading-from-1211) before opening the world.
+Try 3.1.0 on a separate copy with Java 25. Keep the entire original 1.21.1 instance for rollback. See the [upgrade steps](Home#upgrading-from-1211) before opening the world.
 
 ### Do players need the mod too?
 
@@ -108,6 +108,10 @@ Yes, but all three are off by default. Turn them on with `/za breaking on`, `/za
 Yes. With breaking off and the list empty, run `/za breaking blocks add minecraft:glass` and `/za breaking blocks add minecraft:oak_planks`. Add each additional wood species or glass variant separately. Set `/za breaking duration 60` for three seconds per block at 20 ticks per second, then run `/za breaking on`.
 
 Check the list with `/za breaking blocks list`. Clearing it or removing its last entry restores all otherwise eligible blocks. Use `/za breaking off` to disable breaking.
+
+### Can large modded zombies break blocks faster than ordinary zombies?
+
+Yes, if they use the addon's breaking AI. Set `/za breaking profiles set minecraft:zombie 1000` for ordinary zombies. Run `/za breaking profiles set minecraft:husk 40` with the modded zombie's exact ID in place of `minecraft:husk`. At 20 ticks per second, ordinary zombies take 50 seconds and the modded type takes two. Check [[Compatibility]] for eligibility and `/za breaking profiles list` for saved times. Enable breaking separately with `/za breaking on`.
 
 ### Zombies break wood but not stone. Why?
 

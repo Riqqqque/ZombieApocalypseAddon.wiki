@@ -153,7 +153,7 @@ Remember this only checks block light from torches, lanterns, and similar blocks
 1. Check `/za breaking status` for the start day, event rules and protections.
 2. Run `/za breaking blocks list`. Glass panes need `minecraft:glass_pane`, even if `minecraft:glass` is listed. Invalid IDs never match. Correct malformed entries in the config.
 3. Check hardness, tool requirements, light, block entities, claims and `mobGriefing`. Listing an ID cannot override a protection.
-4. Check the interval, chance and duration. Once a zombie starts, it needs uninterrupted time on the same block. Set `/za breaking duration 0` to restore instant breaks on successful attempts.
+4. Check the interval, chance and duration. Once a zombie starts, it needs uninterrupted time on the same block. Check `/za breaking profiles list` for a duration that overrides the global setting. To restore instant breaks for husks, for example, use `/za breaking profiles set minecraft:husk 0`. The interval and chance checks still apply.
 
 To stop all damage from this feature, run `/za breaking off`. Clearing the list or removing the last ID removes the restriction.
 

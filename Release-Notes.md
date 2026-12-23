@@ -1,5 +1,11 @@
 # Release Notes
 
+## 3.1.0 (NeoForge 26.1.2) / 2.14.0 (NeoForge 1.21.1) / 1.17.0 (Forge and NeoForge 1.20.1)
+
+- Set break times by entity type. For example, `/za breaking profiles set minecraft:husk 40` gives husks two seconds per block at 20 ticks per second.
+- Use `/za breaking profiles list` to see overrides, `/za breaking profiles remove minecraft:husk` to remove one or `/za breaking profiles clear` to remove them all.
+- Existing worlds keep their global duration until you add profiles. The new `zombieBlockBreakingProfiles` setting defaults to an empty string. Compatibility rules and block protections still apply.
+
 ## 3.0.1 (NeoForge 26.1.2)
 
 [GitHub release](https://github.com/Riqqqque/ZombieApocalypseAddon/releases/tag/v3.0.1) | [Modrinth versions](https://modrinth.com/mod/apocolypseaddon/versions) | [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/zombieapocalypseaddon/files)

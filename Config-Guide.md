@@ -180,6 +180,7 @@ zombieBlockBreakingStartDay = 10
 zombieBlockBreakingDuringEvents = false
 zombieBlockBreakingAllowedBlocks = ""
 zombieBlockBreakingDuration = 0
+zombieBlockBreakingProfiles = ""
 zombieBlockBreakingInterval = 100
 zombieBlockBreakingChance = 0.2
 zombieBlockBreakingRange = 1
@@ -205,6 +206,14 @@ zombieBlockBreakingDuration = 60
 Use one comma-separated string of exact block IDs. Invalid IDs never match. A blank string removes the filter. Listed blocks must still pass all protection checks.
 
 The duration accepts 0 to 72000 ticks. A successful attempt breaks immediately at 0. At 60 the zombie must keep working on the same block for three seconds at 20 ticks per second. Chance applies once at the start. Existing configs use a blank filter and 0 ticks by default.
+
+To give ordinary zombies 50 seconds and husks two seconds per block at 20 ticks per second, edit this line under `[blockbreaking]`.
+
+```toml
+zombieBlockBreakingProfiles = "minecraft:zombie=1000,minecraft:husk=40"
+```
+
+Each entry pairs an exact entity ID with a duration of 0 to 72000 ticks. The last valid entry for each ID wins. The addon ignores invalid entries. Other eligible zombies use `zombieBlockBreakingDuration`. Leave the string empty to use that duration for every type. Check `/za breaking profiles list` after editing.
 
 For the safest setup, keep range at `1`, keep drops disabled, and keep the container, tool and light permissions false. Protection mods can cancel the loader block-break event when `zombieBlockBreakingRespectMobGriefing` is true.
 
